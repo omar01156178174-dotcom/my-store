@@ -60,7 +60,7 @@ async function calculateAiSize() {
 - ستايل اللبس المفضل: ${fitNames[fitPreference] || fitPreference}
 
 المطلوب:
-1. حدد بدقة المقاس الأنسب للعميل من بين: (S أو M أو L أو XL أو XXL). ضع في اعتبارك أن قصة الهودي واسعة بالفعل (Oversized Cut)، لذلك الطول 170 سم ووزن 75-82 كجم مقاسه المثالي هو L (وليس XXL نهائياً).
+1. حدد بدقة المقاس الأنسب للعميل من بين: (M أو L أو XL أو XXL). ضع في اعتبارك أن قصة الهودي واسعة بالفعل (Oversized Cut)، لذلك الطول 170 سم ووزن 75-82 كجم مقاسه المثالي هو L (وليس XXL نهائياً).
 2. اكتب نصيحة سريعة وأنيقة باللهجة المصرية الراقية تشرح له ليه المقاس ده هو الأنسب لطوله ووزنه وعرض أكتافه، بحيث ما يكونش طويل زيادة عن اللازم ولا يغرقه.
 3. ابدأ إجابتك مباشرة بسطر مكتوب فيه: المقاس: [المقاس هنا مثل L أو XL]`;
 
@@ -83,7 +83,6 @@ async function calculateAiSize() {
     else if (rawText.includes('المقاس: XL') || rawText.includes('مقاس XL')) detectedSize = 'XL';
     else if (rawText.includes('المقاس: L') || rawText.includes('مقاس L')) detectedSize = 'L';
     else if (rawText.includes('المقاس: M') || rawText.includes('مقاس M')) detectedSize = 'M';
-    else if (rawText.includes('المقاس: S') || rawText.includes('مقاس S')) detectedSize = 'S';
 
     let cleanText = rawText
       .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
@@ -94,7 +93,7 @@ async function calculateAiSize() {
 
   } catch (err) {
     console.warn("Falling back to local sizing algorithm:", err);
-    let fallbackSize = (weight <= 62) ? 'S' : (weight <= 72 ? 'M' : (weight <= 83 ? 'L' : (weight <= 95 ? 'XL' : 'XXL')));
+    let fallbackSize = (weight <= 72) ? 'M' : (weight <= 83 ? 'L' : (weight <= 95 ? 'XL' : 'XXL'));
     displayAiResult(fallbackSize, `بناءً على طولك (${height} سم) ووزنك (${weight} كجم)، المقاس الأنسب هو <b>${fallbackSize}</b> لمظهر مريح ومتناسق.`, false);
   } finally {
     btn.innerHTML = originalBtnText;
@@ -181,7 +180,7 @@ async function handleGeminiFittingUpload(event) {
     const prompt = `أنت خبير مظهر واستايليست أزياء شخصي VIP في غرفة قياسات براند Driply المصري المتخصص في ملابس الستريت وير والأزياء الشبابية.
 افحص صورة هذا العميل المرفقة بدقة واحترافية:
 1. علق على بنيته ووقفته وعرض كتافه بأسلوب مصري راقي ومحفز في سطرين.
-2. حدد مقاس الهودي الأنسب له بالظبط من بين (S, M, L, XL, XXL) مع مراعاة أن الهودي قصة واسعة (Oversized)، فلا يجب أن يغرق العميل أو يكون طويلاً على ركبه.
+2. حدد مقاس الهودي الأنسب له بالظبط من بين (M, L, XL, XXL) مع مراعاة أن الهودي قصة واسعة (Oversized)، فلا يجب أن يغرق العميل أو يكون طويلاً على ركبه.
 3. اقترح له أفضل لون هودي يليق على بشرته ولَبسه الحالي من بين: (أسود، رمادي ميلانج، كحلي داكن، بيج، أو نبيتي).
 4. اكتب نصيحة سريعة لتنسيق الطقم (نوع البنطلون أو الشوز اللي هيكمل الشياكة).
 
@@ -219,7 +218,6 @@ async function handleGeminiFittingUpload(event) {
       else if (analysisText.includes('المقاس الموصى به: XL') || analysisText.includes('مقاس XL')) detectedSize = 'XL';
       else if (analysisText.includes('المقاس الموصى به: L') || analysisText.includes('مقاس L')) detectedSize = 'L';
       else if (analysisText.includes('المقاس الموصى به: M') || analysisText.includes('مقاس M')) detectedSize = 'M';
-      else if (analysisText.includes('المقاس الموصى به: S') || analysisText.includes('مقاس S')) detectedSize = 'S';
 
       window.lastRecommendedSize = detectedSize;
 
