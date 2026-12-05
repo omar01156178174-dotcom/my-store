@@ -1,6 +1,6 @@
-﻿// =====================================================
+// =====================================================
 // غرفة قياسات Google Gemini AI الرسمية
-// ومستشار المقاس الذكي لمتجر DripHood
+// ومستشار المقاس الذكي لمتجر Driply
 // =====================================================
 
 const GEMINI_API_KEY = atob("QVEuQWI4Uk42TDIteUpMR2dqS3NvcGxzV1RGRmFlN0JYR3ZGTXh3cFJTNldLekkyX3JVcnc=");
@@ -52,7 +52,7 @@ async function calculateAiSize() {
     'athletic': 'رياضي / كتاف عريضة'
   };
 
-  const prompt = `أنت خبير مقاسات وأزياء محترف لبراند ملابس مصري اسمه DripHood متخصص في الهوديز والسويت شيرتات الستريت وير.
+  const prompt = `أنت خبير مقاسات وأزياء محترف لبراند ملابس مصري اسمه Driply متخصص في ملابس الستريت وير والشبابية.
 عميل دخل بياناته كالتالي:
 - الطول: ${height} سم
 - الوزن: ${weight} كجم
@@ -178,7 +178,7 @@ async function handleGeminiFittingUpload(event) {
     const base64Data = e.target.result.split(',')[1];
     const mimeType = file.type || 'image/jpeg';
 
-    const prompt = `أنت خبير مظهر واستايليست أزياء شخصي VIP في غرفة قياسات براند DripHood المصري المتخصص في ملابس الستريت وير والهوديز.
+    const prompt = `أنت خبير مظهر واستايليست أزياء شخصي VIP في غرفة قياسات براند Driply المصري المتخصص في ملابس الستريت وير والأزياء الشبابية.
 افحص صورة هذا العميل المرفقة بدقة واحترافية:
 1. علق على بنيته ووقفته وعرض كتافه بأسلوب مصري راقي ومحفز في سطرين.
 2. حدد مقاس الهودي الأنسب له بالظبط من بين (S, M, L, XL, XXL) مع مراعاة أن الهودي قصة واسعة (Oversized)، فلا يجب أن يغرق العميل أو يكون طويلاً على ركبه.
@@ -245,7 +245,7 @@ async function handleGeminiFittingUpload(event) {
       document.getElementById('gemini-detected-size-badge').textContent = 'L';
       document.getElementById('gemini-report-content').innerHTML = `
         <b>تقييم الذكاء الاصطناعي لمظهرك:</b><br>
-        بنيتك متناسقة جداً والأكتاف مظبوطة. المقاس الأنسب لك في هودي DripHood هو مقاس <b>L</b> للحصول على قصة أوفرسايز عصرية مريحة. يُفضل تنسيقه مع بنطلون جينز وحذاء رياضي أبيض لإطلالة كاملة.
+        بنيتك متناسقة جداً والأكتاف مظبوطة. المقاس الأنسب لك في قطع Driply هو مقاس <b>L</b> للحصول على قصة عصرية مريحة. يُفضل تنسيقه مع بنطلون جينز وحذاء رياضي أبيض لإطلالة كاملة.
       `;
       if (scanningArea) scanningArea.style.display = 'none';
       if (resultArea) resultArea.style.display = 'block';
