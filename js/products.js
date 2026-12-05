@@ -36,15 +36,6 @@ const products = [
     rating: 4.3, reviews: 67, badge: 'جديد', badgeType: 'new', featured: false, isNew: true
   },
   {
-    id: 6, name: 'قميص أزرق رسمي', category: 'shirts', categoryName: 'قمصان',
-    price: 399, oldPrice: null,
-    image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80'],
-    sizes: ['M','L','XL','XXL'], colors: ['أزرق فاتح','أبيض','أزرق داكن'],
-    description: 'قميص رسمي بقماش قطن عالي الجودة. مثالي للعمل والمناسبات الرسمية.',
-    rating: 4.7, reviews: 152, badge: 'جديد', badgeType: 'new', featured: true, isNew: true
-  },
-  {
     id: 7, name: 'هودي رمادي بريميوم', category: 'tshirts', categoryName: 'تيشيرتات',
     price: 549, oldPrice: 699,
     image: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500&q=80',
@@ -52,15 +43,6 @@ const products = [
     sizes: ['M','L','XL','XXL'], colors: ['رمادي','أسود','كحلي'],
     description: 'هودي بريميوم دافئ ومريح. مصنوع من قماش فليس عالي الجودة مع هود وجيب كنغر.',
     rating: 4.6, reviews: 89, badge: 'خصم 21%', badgeType: 'sale', featured: false, isNew: false
-  },
-  {
-    id: 10, name: 'قميص كاروهات كاجوال', category: 'shirts', categoryName: 'قمصان',
-    price: 449, oldPrice: null,
-    image: 'https://images.unsplash.com/photo-1587552532688-d0b2a5c3a61f?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1587552532688-d0b2a5c3a61f?w=500&q=80'],
-    sizes: ['M','L','XL'], colors: ['أحمر/أسود','أزرق/أبيض','أخضر/أسود'],
-    description: 'قميص كاروهات كاجوال بتصميم عصري. مصنوع من قماش فلانيل دافئ ومريح.',
-    rating: 4.5, reviews: 58, badge: 'جديد', badgeType: 'new', featured: false, isNew: true
   }
 ];
 
