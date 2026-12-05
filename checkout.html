@@ -325,19 +325,28 @@ function initCheckoutPage() {
       };
 
       try {
-        await fetch(SHEETS_URL, {
+        const sendPromise = fetch(SHEETS_URL, {
           method: 'POST',
           mode: 'no-cors',
+          keepalive: true,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
+        await Promise.race([
+          sendPromise,
+          new Promise(resolve => setTimeout(resolve, 2500))
+        ]);
       } catch(err) {
         console.warn('Sheets fetch warning:', err);
       }
 
       // Show success modal
       document.getElementById("order-number-display").textContent = '#' + orderNum;
-      document.getElementById("success-modal").style.display = "flex";
+      const modal = document.getElementById("success-modal");
+      modal.style.display = "flex";
+      modal.classList.add("active");
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> تأكيد الطلب';
 
       // Clear cart
       localStorage.removeItem("store-cart");
