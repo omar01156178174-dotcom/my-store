@@ -36,15 +36,6 @@ const products = [
     rating: 4.3, reviews: 67, badge: 'جديد', badgeType: 'new', featured: false, isNew: true
   },
   {
-    id: 5, name: 'جاكيت جلد أسود', category: 'jackets', categoryName: 'جاكيتات',
-    price: 899, oldPrice: 1200,
-    image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80'],
-    sizes: ['S','M','L','XL'], colors: ['أسود','بني'],
-    description: 'جاكيت جلد أصلي بتصميم كلاسيك. مثالي للمناسبات الرسمية وغير الرسمية على حد سواء.',
-    rating: 4.9, reviews: 45, badge: 'خصم 25%', badgeType: 'sale', featured: true, isNew: false
-  },
-  {
     id: 6, name: 'قميص أزرق رسمي', category: 'shirts', categoryName: 'قمصان',
     price: 399, oldPrice: null,
     image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80',
@@ -70,15 +61,6 @@ const products = [
     sizes: ['S','M','L','XL'], colors: ['رمادي','أسود','كحلي'],
     description: 'بنطلون رياضي فاخر من قماش سويتشيرت ناعم. مثالي للرياضة والجلسات المريحة.',
     rating: 4.4, reviews: 113, badge: null, badgeType: null, featured: false, isNew: true
-  },
-  {
-    id: 9, name: 'جاكيت شتوي بافر', category: 'jackets', categoryName: 'جاكيتات',
-    price: 799, oldPrice: 999,
-    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80'],
-    sizes: ['S','M','L','XL','XXL'], colors: ['أسود','كحلي','زيتي'],
-    description: 'جاكيت شتوي بافر دافئ ومقاوم للرياح. مثالي للطقس البارد مع تصميم عصري.',
-    rating: 4.8, reviews: 76, badge: 'خصم 20%', badgeType: 'sale', featured: true, isNew: false
   },
   {
     id: 10, name: 'قميص كاروهات كاجوال', category: 'shirts', categoryName: 'قمصان',
