@@ -4,7 +4,7 @@ const products = [
     price: 299, oldPrice: 399,
     image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80',
     images: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80','https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=500&q=80'],
-    sizes: ['S','M','L','XL','XXL'], colors: ['أبيض','أسود','رمادي'],
+    sizes: ['M','L','XL','XXL'], colors: ['أبيض','أسود','رمادي'],
     description: 'تيشيرت كلاسيك بريميوم مصنوع من أجود أنواع القطن المصري 100٪. تصميم بسيط وأنيق مناسب لكل المناسبات اليومية والكاجوال.',
     rating: 4.5, reviews: 128, badge: 'خصم 25%', badgeType: 'sale', featured: true, isNew: false
   },
@@ -13,7 +13,7 @@ const products = [
     price: 349, oldPrice: null,
     image: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&q=80',
     images: ['https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&q=80'],
-    sizes: ['S','M','L','XL'], colors: ['أسود'],
+    sizes: ['M','L','XL'], colors: ['أسود'],
     description: 'تيشيرت أسود بطبعة عصرية حصرية. مصنوع من قماش ناعم ومريح للاستخدام اليومي.',
     rating: 4.8, reviews: 95, badge: 'جديد', badgeType: 'new', featured: true, isNew: true
   },
@@ -40,7 +40,7 @@ const products = [
     price: 399, oldPrice: null,
     image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80',
     images: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80'],
-    sizes: ['S','M','L','XL','XXL'], colors: ['أزرق فاتح','أبيض','أزرق داكن'],
+    sizes: ['M','L','XL','XXL'], colors: ['أزرق فاتح','أبيض','أزرق داكن'],
     description: 'قميص رسمي بقماش قطن عالي الجودة. مثالي للعمل والمناسبات الرسمية.',
     rating: 4.7, reviews: 152, badge: 'جديد', badgeType: 'new', featured: true, isNew: true
   },
@@ -49,7 +49,7 @@ const products = [
     price: 549, oldPrice: 699,
     image: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500&q=80',
     images: ['https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500&q=80'],
-    sizes: ['S','M','L','XL','XXL'], colors: ['رمادي','أسود','كحلي'],
+    sizes: ['M','L','XL','XXL'], colors: ['رمادي','أسود','كحلي'],
     description: 'هودي بريميوم دافئ ومريح. مصنوع من قماش فليس عالي الجودة مع هود وجيب كنغر.',
     rating: 4.6, reviews: 89, badge: 'خصم 21%', badgeType: 'sale', featured: false, isNew: false
   },
@@ -58,7 +58,7 @@ const products = [
     price: 299, oldPrice: null,
     image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80',
     images: ['https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80'],
-    sizes: ['S','M','L','XL'], colors: ['رمادي','أسود','كحلي'],
+    sizes: ['M','L','XL'], colors: ['رمادي','أسود','كحلي'],
     description: 'بنطلون رياضي فاخر من قماش سويتشيرت ناعم. مثالي للرياضة والجلسات المريحة.',
     rating: 4.4, reviews: 113, badge: null, badgeType: null, featured: false, isNew: true
   },
@@ -67,7 +67,7 @@ const products = [
     price: 449, oldPrice: null,
     image: 'https://images.unsplash.com/photo-1587552532688-d0b2a5c3a61f?w=500&q=80',
     images: ['https://images.unsplash.com/photo-1587552532688-d0b2a5c3a61f?w=500&q=80'],
-    sizes: ['S','M','L','XL'], colors: ['أحمر/أسود','أزرق/أبيض','أخضر/أسود'],
+    sizes: ['M','L','XL'], colors: ['أحمر/أسود','أزرق/أبيض','أخضر/أسود'],
     description: 'قميص كاروهات كاجوال بتصميم عصري. مصنوع من قماش فلانيل دافئ ومريح.',
     rating: 4.5, reviews: 58, badge: 'جديد', badgeType: 'new', featured: false, isNew: true
   }
