@@ -101,9 +101,27 @@ function initShopFilters() {
   if (!container) return;
   let filtered = [...products];
 
+  // Update dynamic category counts
+  document.querySelectorAll('[data-cat-count]').forEach(el => {
+    const cat = el.dataset.catCount;
+    el.textContent = products.filter(p => p.category === cat).length;
+  });
+
+  // Read category from URL (?cat=...)
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCat = urlParams.get('cat');
+  if (initialCat) {
+    const cb = document.querySelector(`.filter-option input[data-cat="${initialCat}"]`);
+    if (cb) cb.checked = true;
+  }
+
   function render() {
     const countEl = document.getElementById('products-count');
     if (countEl) countEl.textContent = filtered.length;
+    if (filtered.length === 0) {
+      container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px 20px;color:#777">لا توجد منتجات مطابقة للتصفية الحالية.</div>';
+      return;
+    }
     container.innerHTML = filtered.map(p => createProductCard(p)).join('');
   }
 
@@ -111,6 +129,19 @@ function initShopFilters() {
   document.querySelectorAll('.filter-option input[type=checkbox]').forEach(cb => {
     cb.addEventListener('change', applyFilters);
   });
+
+  // Price range slider
+  const priceSlider = document.getElementById('price-range');
+  const maxInput = document.getElementById('price-max');
+  const priceLabel = document.getElementById('price-label');
+  if (priceSlider) {
+    priceSlider.addEventListener('input', function() {
+      const val = parseInt(this.value, 10);
+      if (maxInput) maxInput.value = val;
+      if (priceLabel) priceLabel.textContent = '0 - ' + val.toLocaleString('ar-EG') + ' ج.م';
+      applyFilters();
+    });
+  }
 
   // Sort
   const sortSel = document.getElementById('sort-select');
@@ -141,15 +172,28 @@ function initShopFilters() {
     clearBtn.addEventListener('click', () => {
       document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
       document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      if (priceSlider) {
+        priceSlider.value = priceSlider.max || 2000;
+        if (maxInput) maxInput.value = priceSlider.value;
+        if (priceLabel) priceLabel.textContent = '0 - ' + parseInt(priceSlider.value, 10).toLocaleString('ar-EG') + ' ج.م';
+      }
       if (sortSel) sortSel.value = 'default';
-      filtered = [...products];
-      render();
+      applyFilters();
     });
   }
 
   function applyFilters() {
     const checkedCats = [...document.querySelectorAll('.filter-option input[data-cat]:checked')].map(c => c.dataset.cat);
-    filtered = checkedCats.length > 0 ? products.filter(p => checkedCats.includes(p.category)) : [...products];
+    const activeSizes = [...document.querySelectorAll('.size-btn.active')].map(b => b.textContent.trim());
+    const maxPrice = priceSlider ? parseInt(priceSlider.value, 10) : Infinity;
+
+    filtered = products.filter(p => {
+      if (checkedCats.length > 0 && !checkedCats.includes(p.category)) return false;
+      if (p.price > maxPrice) return false;
+      if (activeSizes.length > 0 && (!p.sizes || !activeSizes.some(s => p.sizes.includes(s)))) return false;
+      return true;
+    });
+
     const sort = sortSel ? sortSel.value : 'default';
     if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
     else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
@@ -158,17 +202,17 @@ function initShopFilters() {
     render();
   }
 
-  render();
+  applyFilters();
 }
 
 // Product detail page
 function initProductPage() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id') || 1;
-  const product = getProductById(id);
+  const product = getProductById(id) || products[0];
   if (!product) return;
 
-  document.title = product.name + ' - متجر ستايل مان';
+  document.title = product.name + ' - Driply';
 
   const mainImg = document.getElementById('main-product-img');
   if (mainImg) mainImg.src = product.image;
@@ -180,6 +224,7 @@ function initProductPage() {
     ).join('');
   }
 
+  document.getElementById('product-header-name') && (document.getElementById('product-header-name').textContent = product.name);
   document.getElementById('product-detail-name') && (document.getElementById('product-detail-name').textContent = product.name);
   document.getElementById('product-detail-category') && (document.getElementById('product-detail-category').textContent = product.categoryName);
   document.getElementById('product-detail-rating-stars') && (document.getElementById('product-detail-rating-stars').innerHTML = generateStars(product.rating));
@@ -199,6 +244,8 @@ function initProductPage() {
     sizesContainer.innerHTML = product.sizes.map((s, i) =>
       `<div class="size-option ${i === 0 ? 'selected' : ''}" onclick="selectOption(this, 'size')">${s}</div>`
     ).join('');
+    const sizeLbl = document.getElementById('selected-size-label');
+    if (sizeLbl && product.sizes.length) sizeLbl.textContent = product.sizes[0];
   }
 
   const colorsContainer = document.getElementById('colors-container');
@@ -206,15 +253,31 @@ function initProductPage() {
     colorsContainer.innerHTML = product.colors.map((c, i) =>
       `<div class="color-option ${i === 0 ? 'selected' : ''}" onclick="selectOption(this, 'color')">${c}</div>`
     ).join('');
+    const colorLbl = document.getElementById('selected-color-label');
+    if (colorLbl && product.colors.length) colorLbl.textContent = product.colors[0];
+  }
+
+  function getSelectedOptions() {
+    const size = document.querySelector('.size-option.selected') ? document.querySelector('.size-option.selected').textContent.trim() : null;
+    const color = document.querySelector('.color-option.selected') ? document.querySelector('.color-option.selected').textContent.trim() : null;
+    const qty = parseInt(document.getElementById('qty-input') ? document.getElementById('qty-input').value : 1, 10) || 1;
+    return { size, color, qty };
   }
 
   const addBtn = document.getElementById('add-to-cart-btn');
   if (addBtn) {
     addBtn.addEventListener('click', () => {
-      const size = document.querySelector('.size-option.selected') ? document.querySelector('.size-option.selected').textContent : null;
-      const color = document.querySelector('.color-option.selected') ? document.querySelector('.color-option.selected').textContent : null;
-      const qty = parseInt(document.getElementById('qty-input') ? document.getElementById('qty-input').value : 1);
+      const { size, color, qty } = getSelectedOptions();
       addToCart(product.id, qty, size, color);
+    });
+  }
+
+  const buyNowBtn = document.getElementById('buy-now-btn');
+  if (buyNowBtn) {
+    buyNowBtn.addEventListener('click', () => {
+      const { size, color, qty } = getSelectedOptions();
+      addToCart(product.id, qty, size, color);
+      window.location.href = 'checkout.html';
     });
   }
 }
@@ -228,6 +291,8 @@ function changeMainImg(el, src) {
 function selectOption(el, type) {
   el.parentElement.querySelectorAll('.' + (type === 'size' ? 'size-option' : 'color-option')).forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
+  const label = document.getElementById(type === 'size' ? 'selected-size-label' : 'selected-color-label');
+  if (label) label.textContent = el.textContent.trim();
 }
 
 function changeQty(delta) {
