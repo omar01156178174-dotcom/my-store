@@ -57,7 +57,7 @@ input,select,textarea{font-family:'Cairo',sans-serif;outline:none}
 .hero-image-badge .badge-text span{font-size:0.78rem;color:var(--text-light)}
 .hero-dot-badge{position:absolute;top:40px;left:-10px;background:var(--accent);color:var(--primary);border-radius:var(--radius);padding:12px 18px;font-weight:800;font-size:0.9rem;z-index:2}
 .categories{padding:80px 0;background:var(--light)}
-.categories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .category-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);cursor:pointer;text-decoration:none;display:block}
 .category-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
 .category-img-wrap{height:200px;overflow:hidden}
