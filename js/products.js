@@ -54,15 +54,6 @@ const products = [
     rating: 4.6, reviews: 89, badge: 'خصم 21%', badgeType: 'sale', featured: false, isNew: false
   },
   {
-    id: 8, name: 'بنطلون رياضي سويت', category: 'pants', categoryName: 'بناطيل',
-    price: 299, oldPrice: null,
-    image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80'],
-    sizes: ['M','L','XL'], colors: ['رمادي','أسود','كحلي'],
-    description: 'بنطلون رياضي فاخر من قماش سويتشيرت ناعم. مثالي للرياضة والجلسات المريحة.',
-    rating: 4.4, reviews: 113, badge: null, badgeType: null, featured: false, isNew: true
-  },
-  {
     id: 10, name: 'قميص كاروهات كاجوال', category: 'shirts', categoryName: 'قمصان',
     price: 449, oldPrice: null,
     image: 'https://images.unsplash.com/photo-1587552532688-d0b2a5c3a61f?w=500&q=80',
