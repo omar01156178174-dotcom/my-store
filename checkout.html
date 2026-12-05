@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>إتمام الطلب - DripHood</title>
-<link rel="stylesheet" href="css/style.css?v=30">
+<title>إتمام الطلب - Driply</title>
+<link rel="stylesheet" href="css/style.css?v=31">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
     <div class="navbar-inner">
       <a href="index.html" class="navbar-logo">
         <div class="logo-icon"><i class="fas fa-tshirt"></i></div>
-        <div class="logo-text"><strong>DripHood</strong><span>دريب هود</span></div>
+        <div class="logo-text"><strong>Driply</strong><span>DRIPLY EG</span></div>
       </a>
       <div class="navbar-actions">
         <a href="cart.html" class="nav-icon-btn">
@@ -77,13 +77,30 @@
                   <option>القاهرة</option>
                   <option>الجيزة</option>
                   <option>الإسكندرية</option>
-                  <option>المنصورة</option>
+                  <option>القليوبية</option>
+                  <option>الدقهلية (المنصورة)</option>
+                  <option>الشرقية</option>
+                  <option>الغربية</option>
+                  <option>المنوفية</option>
+                  <option>البحيرة</option>
+                  <option>كفر الشيخ</option>
+                  <option>دمياط</option>
+                  <option>بورسعيد</option>
                   <option>الإسماعيلية</option>
+                  <option>السويس</option>
+                  <option>الفيوم</option>
+                  <option>بني سويف</option>
+                  <option>المنيا</option>
                   <option>أسيوط</option>
                   <option>سوهاج</option>
+                  <option>قنا</option>
                   <option>الأقصر</option>
                   <option>أسوان</option>
-                  <option>شرم الشيخ</option>
+                  <option>البحر الأحمر (الغردقة)</option>
+                  <option>جنوب سيناء (شرم الشيخ)</option>
+                  <option>شمال سيناء</option>
+                  <option>مطروح</option>
+                  <option>الوادي الجديد</option>
                 </select>
               </div>
               <div class="form-group">
@@ -163,7 +180,7 @@
   <div class="success-modal-content">
     <div class="success-icon"><i class="fas fa-check"></i></div>
     <h2>تم تأكيد طلبك! 🎉</h2>
-    <p>شكراً لثقتك في DripHood! تم استلام طلبك وتسجيله بنجاح، وسيتم التواصل معك لتأكيد موعد التوصيل.</p>
+    <p>شكراً لثقتك في Driply! تم استلام طلبك وتسجيله بنجاح، وسيتم التواصل معك لتأكيد موعد التوصيل.</p>
     <div class="order-number">
       <strong>رقم الطلب: </strong>
       <span id="order-number-display">#000000</span>
@@ -174,9 +191,9 @@
   </div>
 </div>
 
-<script src="js/products.js?v=30"></script>
-<script src="js/cart.js?v=30"></script>
-<script src="js/main.js?v=30"></script>
+<script src="js/products.js?v=31"></script>
+<script src="js/cart.js?v=31"></script>
+<script src="js/main.js?v=31"></script>
 <script>
 const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxsMhPhFp7dlLmQGovp3YDz-nmsGvEHBSm5UMTqjVZ7P_XbkDkltCffDs4CA20UwY8r/exec';
 
@@ -300,7 +317,7 @@ function initCheckoutPage() {
         return `${idx + 1}- ${i.name}${detailsStr} [الكمية: ${q}] = ${(p * q).toLocaleString('ar-EG')} ج.م`;
       }).join('\n');
 
-      const orderNum = 'DH' + Date.now().toString().slice(-6);
+      const orderNum = 'DR' + Date.now().toString().slice(-6);
 
       const payload = {
         name: firstName + ' ' + lastName,
