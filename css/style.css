@@ -160,7 +160,7 @@ footer{background:var(--dark);color:rgba(255,255,255,0.8);padding:60px 0 30px}
 #products-container{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .product-page{padding:50px 0}
 .product-detail{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.product-gallery .main-img{width:100%;height:520px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:15px}
+.product-gallery .main-img{width:100%;height:520px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:15px;transition:opacity 0.18s ease}
 .product-thumbnails{display:flex;gap:10px}
 .product-thumbnails img{width:80px;height:80px;object-fit:cover;border-radius:var(--radius-sm);cursor:pointer;border:2px solid transparent;transition:var(--transition)}
 .product-thumbnails img:hover,.product-thumbnails img.active{border-color:var(--primary)}
@@ -176,8 +176,10 @@ footer{background:var(--dark);color:rgba(255,255,255,0.8);padding:60px 0 30px}
 .size-option{width:48px;height:48px;border:2px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;cursor:pointer;transition:var(--transition);color:var(--text)}
 .size-option:hover,.size-option.selected{border-color:var(--primary);background:var(--primary);color:var(--white)}
 .colors-selector{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.color-option{padding:8px 18px;border:2px solid var(--border);border-radius:50px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:var(--transition);color:var(--text)}
+.color-option{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:2px solid var(--border);border-radius:50px;font-size:0.85rem;font-weight:600;cursor:pointer;transition:var(--transition);color:var(--text)}
 .color-option:hover,.color-option.selected{border-color:var(--primary);background:var(--primary);color:var(--white)}
+.color-swatch{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,0.22);flex-shrink:0}
+.color-option.selected .color-swatch{border-color:rgba(255,255,255,0.65)}
 .quantity-selector{display:flex;align-items:center;border:2px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;width:fit-content;margin-bottom:25px}
 .qty-btn{width:44px;height:44px;background:var(--light);border:none;font-size:1.3rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;color:var(--text)}
 .qty-btn:hover{background:var(--primary);color:var(--white)}
