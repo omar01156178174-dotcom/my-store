@@ -192,14 +192,35 @@ function initShopFilters() {
   applyFilters();
 }
 
+const COLOR_SWATCH_MAP = {
+  'أسود': '#111111',
+  'رمادي': '#9ca3af',
+  'رمادي فاتح': '#cbd5e1',
+  'كحلي': '#13223b',
+  'أبيض': '#ffffff',
+  'أزرق داكن': '#1e3a5f',
+  'بيج': '#d6c7b2',
+  'كاكي': '#8f8362',
+  'نبيتي': '#6b1d2f'
+};
+
 // Product detail page
 function initProductPage() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get('id') || 1;
   const product = getProductById(id) || products[0];
   if (!product) return;
+  window.currentProduct = product;
 
   document.title = product.name + ' - Driply';
+
+  // Preload colorway images for instant color switching
+  if (product.colorImages) {
+    Object.values(product.colorImages).forEach(src => {
+      const preload = new Image();
+      preload.src = src;
+    });
+  }
 
   const mainImg = document.getElementById('main-product-img');
   if (mainImg) mainImg.src = product.image;
@@ -207,7 +228,7 @@ function initProductPage() {
   const thumbsContainer = document.getElementById('product-thumbs');
   if (thumbsContainer) {
     thumbsContainer.innerHTML = product.images.map((img, i) =>
-      `<img src="${img}" alt="" class="${i === 0 ? 'active' : ''}" onclick="changeMainImg(this, '${img}')">`
+      `<img src="${img}" data-src="${img}" alt="" class="${i === 0 ? 'active' : ''}" onclick="changeMainImg(this, '${img}')">`
     ).join('');
   }
 
@@ -237,9 +258,11 @@ function initProductPage() {
 
   const colorsContainer = document.getElementById('colors-container');
   if (colorsContainer) {
-    colorsContainer.innerHTML = product.colors.map((c, i) =>
-      `<div class="color-option ${i === 0 ? 'selected' : ''}" onclick="selectOption(this, 'color')">${c}</div>`
-    ).join('');
+    colorsContainer.innerHTML = product.colors.map((c, i) => {
+      const hex = COLOR_SWATCH_MAP[c];
+      const swatch = hex ? `<span class="color-swatch" style="background:${hex}"></span>` : '';
+      return `<div class="color-option ${i === 0 ? 'selected' : ''}" data-color="${c}" onclick="selectOption(this, 'color')">${swatch}<span>${c}</span></div>`;
+    }).join('');
     const colorLbl = document.getElementById('selected-color-label');
     if (colorLbl && product.colors.length) colorLbl.textContent = product.colors[0];
   }
@@ -270,16 +293,43 @@ function initProductPage() {
 }
 
 function changeMainImg(el, src) {
-  document.getElementById('main-product-img').src = src;
+  const mainImg = document.getElementById('main-product-img');
+  if (mainImg) mainImg.src = src;
   document.querySelectorAll('#product-thumbs img').forEach(i => i.classList.remove('active'));
   el.classList.add('active');
+
+  if (window.currentProduct && window.currentProduct.colorImages) {
+    const matchedColor = Object.keys(window.currentProduct.colorImages).find(
+      c => window.currentProduct.colorImages[c] === src
+    );
+    if (matchedColor) {
+      document.querySelectorAll('#colors-container .color-option').forEach(opt => {
+        const val = (opt.dataset.color || opt.textContent).trim();
+        opt.classList.toggle('selected', val === matchedColor);
+      });
+      const label = document.getElementById('selected-color-label');
+      if (label) label.textContent = matchedColor;
+    }
+  }
 }
 
 function selectOption(el, type) {
   el.parentElement.querySelectorAll('.' + (type === 'size' ? 'size-option' : 'color-option')).forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
+  const value = (el.dataset.color || el.textContent).trim();
   const label = document.getElementById(type === 'size' ? 'selected-size-label' : 'selected-color-label');
-  if (label) label.textContent = el.textContent.trim();
+  if (label) label.textContent = value;
+
+  if (type === 'color' && window.currentProduct && window.currentProduct.colorImages) {
+    const colorImg = window.currentProduct.colorImages[value];
+    if (colorImg) {
+      const mainImg = document.getElementById('main-product-img');
+      if (mainImg) mainImg.src = colorImg;
+      document.querySelectorAll('#product-thumbs img').forEach(thumb => {
+        thumb.classList.toggle('active', thumb.dataset.src === colorImg || thumb.getAttribute('src') === colorImg);
+      });
+    }
+  }
 }
 
 function changeQty(delta) {
