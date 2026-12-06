@@ -38,7 +38,7 @@ async function calculateAiSize() {
 
   const btn = document.querySelector('#ai-fit-modal .btn-primary');
   const originalBtnText = btn.innerHTML;
-  btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري استشارة Google Gemini AI...`;
+  btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> جاري حساب المقاس...`;
   btn.disabled = true;
 
   const fitNames = {
@@ -109,7 +109,7 @@ function displayAiResult(recommendedSize, explanationHtml, isGeminiPowered) {
 
   sizeBadge.textContent = recommendedSize;
   confidenceText.innerHTML = isGeminiPowered 
-    ? `<i class="fas fa-sparkles"></i> استشارة ذكية من Google Gemini AI` 
+    ? `<i class="fas fa-check-circle"></i> توصية ذكية لمقاسك` 
     : `دقة التطابق 97%`;
 
   explanationText.innerHTML = explanationHtml;
@@ -130,7 +130,7 @@ function applyAiSizeToProduct() {
   });
   closeAiFitModal();
   closeGeminiFittingRoom();
-  showToast(`<i class="fas fa-robot"></i> تم تطبيق مقاس (${targetSize}) الموصى به من Google Gemini!`);
+  showToast(`<i class="fas fa-check-circle"></i> تم تطبيق مقاس (${targetSize}) الأنسب لك!`);
 }
 
 // --- 2. غرفة قياسات Google Gemini AI بالرؤية الحاسوبية (Gemini Vision Fitting Room) ---
