@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <title>إتمام الطلب - Driply</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=37">
+<link rel="stylesheet" href="css/style.css?v=38">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -210,9 +210,9 @@
   </div>
 </div>
 
-<script src="js/products.js?v=37"></script>
-<script src="js/cart.js?v=37"></script>
-<script src="js/main.js?v=37"></script>
+<script src="js/products.js?v=38"></script>
+<script src="js/cart.js?v=38"></script>
+<script src="js/main.js?v=38"></script>
 <script>
 const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbz2zuzyjpkHQtUc_-jSHu1WLaxb9txTqATGe_-eRVXTfEoWowcll7FALwx4di-w_gbF/exec';
 const WALLET_NUMBER = '01017535072';
@@ -329,9 +329,9 @@ function initCheckoutPage() {
       rowsHtml += `
         <div style="margin-bottom:8px;">
           <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-bottom:4px;">📱 فودافون كاش / المحفظة:</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(232,255,58,0.4);">
-            <strong style="color:#E8FF3A;font-size:1.05rem;direction:ltr;letter-spacing:1px;">${WALLET_NUMBER}</strong>
-            <button type="button" class="copy-pay-btn" data-copy="${WALLET_NUMBER}" data-label="نسخ الرقم" style="background:#E8FF3A;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);">
+            <strong style="color:#ffffff;font-size:1.05rem;direction:ltr;letter-spacing:1px;">${WALLET_NUMBER}</strong>
+            <button type="button" class="copy-pay-btn" data-copy="${WALLET_NUMBER}" data-label="نسخ الرقم" style="background:#ffffff;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
               <i class="fas fa-copy"></i> نسخ الرقم
             </button>
           </div>
@@ -341,9 +341,9 @@ function initCheckoutPage() {
       rowsHtml += `
         <div>
           <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-bottom:4px;">⚡ انستا باي (InstaPay):</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(232,255,58,0.4);">
-            <strong style="color:#E8FF3A;font-size:0.95rem;direction:ltr;word-break:break-all;">${INSTAPAY_ADDRESS}</strong>
-            <button type="button" class="copy-pay-btn" data-copy="${INSTAPAY_ADDRESS}" data-label="نسخ العنوان" style="background:#E8FF3A;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);">
+            <strong style="color:#ffffff;font-size:0.95rem;direction:ltr;word-break:break-all;">${INSTAPAY_ADDRESS}</strong>
+            <button type="button" class="copy-pay-btn" data-copy="${INSTAPAY_ADDRESS}" data-label="نسخ العنوان" style="background:#ffffff;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
               <i class="fas fa-copy"></i> نسخ العنوان
             </button>
           </div>
