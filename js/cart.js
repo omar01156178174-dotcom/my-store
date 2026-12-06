@@ -23,9 +23,10 @@ function addToCart(productId, qty = 1, size = null, color = null) {
   if (existing) {
     existing.qty += qty;
   } else {
+    const itemImage = (product.colorImages && selectedColor && product.colorImages[selectedColor]) || product.image;
     cart.push({
       key, id: product.id, name: product.name, price: product.price,
-      image: product.image, size: selectedSize, color: selectedColor, qty
+      image: itemImage, size: selectedSize, color: selectedColor, qty
     });
   }
   saveCart();
