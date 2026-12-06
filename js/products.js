@@ -91,7 +91,9 @@ function createProductCard(product) {
     <div class="product-card" data-id="${product.id}">
       <div class="product-img-wrap">
         ${badgeHtml}
-        <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy">
+        <a href="product.html?id=${product.id}" class="product-img-link" aria-label="${product.name}">
+          <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy">
+        </a>
         <div class="product-actions">
           <button class="btn btn-primary" onclick="addToCart(${product.id})"><i class="fas fa-shopping-cart"></i> أضف للسلة</button>
           <button class="product-wishlist" title="أضف للمفضلة"><i class="far fa-heart"></i></button>
