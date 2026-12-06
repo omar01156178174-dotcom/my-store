@@ -216,6 +216,7 @@
 <script>
 const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbz2zuzyjpkHQtUc_-jSHu1WLaxb9txTqATGe_-eRVXTfEoWowcll7FALwx4di-w_gbF/exec';
 const WALLET_NUMBER = '01017535072';
+const INSTAPAY_ADDRESS = 'omar5072mohamed@instapay';
 let uploadedProof = null;
 
 function compressProofImage(file) {
@@ -322,35 +323,54 @@ function initCheckoutPage() {
   // Highlight payment method on click & toggle proof box
   const proofBox = document.getElementById("payment-proof-box");
   const instapayBanner = document.getElementById("instapay-info-banner");
-  if (WALLET_NUMBER && instapayBanner) {
-    instapayBanner.innerHTML = `
-      <div style="margin-bottom:8px;">حوّل إجمالي الطلب عبر <strong>فودافون كاش / انستا باي</strong> على الرقم ده، وبعدين ارفع صورة التحويل بالأسفل:</div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(232,255,58,0.4);">
-        <strong style="color:#E8FF3A;font-size:1.1rem;direction:ltr;letter-spacing:1px;">${WALLET_NUMBER}</strong>
-        <button type="button" id="copy-wallet-btn" style="background:#E8FF3A;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.82rem;font-weight:800;cursor:pointer;">
-          <i class="fas fa-copy"></i> نسخ الرقم
-        </button>
-      </div>`;
-    const copyBtn = document.getElementById("copy-wallet-btn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async function() {
+  if ((WALLET_NUMBER || INSTAPAY_ADDRESS) && instapayBanner) {
+    let rowsHtml = '<div style="margin-bottom:10px;">حوّل إجمالي الطلب على أحد الحسابين التاليين، وبعدين ارفع صورة التحويل بالأسفل:</div>';
+    if (WALLET_NUMBER) {
+      rowsHtml += `
+        <div style="margin-bottom:8px;">
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-bottom:4px;">📱 فودافون كاش / المحفظة:</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(232,255,58,0.4);">
+            <strong style="color:#E8FF3A;font-size:1.05rem;direction:ltr;letter-spacing:1px;">${WALLET_NUMBER}</strong>
+            <button type="button" class="copy-pay-btn" data-copy="${WALLET_NUMBER}" data-label="نسخ الرقم" style="background:#E8FF3A;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
+              <i class="fas fa-copy"></i> نسخ الرقم
+            </button>
+          </div>
+        </div>`;
+    }
+    if (INSTAPAY_ADDRESS) {
+      rowsHtml += `
+        <div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-bottom:4px;">⚡ انستا باي (InstaPay):</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(232,255,58,0.4);">
+            <strong style="color:#E8FF3A;font-size:0.95rem;direction:ltr;word-break:break-all;">${INSTAPAY_ADDRESS}</strong>
+            <button type="button" class="copy-pay-btn" data-copy="${INSTAPAY_ADDRESS}" data-label="نسخ العنوان" style="background:#E8FF3A;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
+              <i class="fas fa-copy"></i> نسخ العنوان
+            </button>
+          </div>
+        </div>`;
+    }
+    instapayBanner.innerHTML = rowsHtml;
+
+    instapayBanner.querySelectorAll(".copy-pay-btn").forEach(btn => {
+      btn.addEventListener("click", async function() {
+        const val = this.dataset.copy;
+        const origLabel = this.dataset.label;
         try {
-          await navigator.clipboard.writeText(WALLET_NUMBER);
-          copyBtn.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
+          await navigator.clipboard.writeText(val);
         } catch (err) {
           const tmp = document.createElement("input");
-          tmp.value = WALLET_NUMBER;
+          tmp.value = val;
           document.body.appendChild(tmp);
           tmp.select();
           document.execCommand("copy");
           document.body.removeChild(tmp);
-          copyBtn.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
         }
+        this.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
         setTimeout(() => {
-          copyBtn.innerHTML = '<i class="fas fa-copy"></i> نسخ الرقم';
+          this.innerHTML = '<i class="fas fa-copy"></i> ' + origLabel;
         }, 2000);
       });
-    }
+    });
   }
 
   function syncPaymentProofBox() {
