@@ -250,7 +250,7 @@ function initProductPage() {
   const sizesContainer = document.getElementById('sizes-container');
   if (sizesContainer) {
     sizesContainer.innerHTML = product.sizes.map((s, i) =>
-      `<div class="size-option ${i === 0 ? 'selected' : ''}" onclick="selectOption(this, 'size')">${s}</div>`
+      `<button type="button" class="size-option ${i === 0 ? 'selected' : ''}" onclick="selectOption(this, 'size')">${s}</button>`
     ).join('');
     const sizeLbl = document.getElementById('selected-size-label');
     if (sizeLbl && product.sizes.length) sizeLbl.textContent = product.sizes[0];
@@ -261,7 +261,7 @@ function initProductPage() {
     colorsContainer.innerHTML = product.colors.map((c, i) => {
       const hex = COLOR_SWATCH_MAP[c];
       const swatch = hex ? `<span class="color-swatch" style="background:${hex}"></span>` : '';
-      return `<div class="color-option ${i === 0 ? 'selected' : ''}" data-color="${c}" onclick="selectOption(this, 'color')">${swatch}<span>${c}</span></div>`;
+      return `<button type="button" class="color-option ${i === 0 ? 'selected' : ''}" data-color="${c}" onclick="selectOption(this, 'color')">${swatch}<span>${c}</span></button>`;
     }).join('');
     const colorLbl = document.getElementById('selected-color-label');
     if (colorLbl && product.colors.length) colorLbl.textContent = product.colors[0];
