@@ -72,14 +72,15 @@ input,select,textarea{font-family:'Cairo',sans-serif;outline:none}
 .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
 .product-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);position:relative}
 .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
-.product-card:hover .product-actions{opacity:1;transform:translateY(0)}
+.product-card:hover .product-actions{opacity:1;transform:translateY(0);pointer-events:auto}
 .product-card:hover .product-img{transform:scale(1.05)}
 .product-img-wrap{position:relative;height:280px;overflow:hidden;background:var(--light)}
+.product-img-link{display:block;width:100%;height:100%;cursor:pointer}
 .product-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
-.product-badge{position:absolute;top:12px;right:12px;background:var(--danger);color:var(--white);font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:50px;z-index:1}
+.product-badge{position:absolute;top:12px;right:12px;background:var(--danger);color:var(--white);font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:50px;z-index:1;pointer-events:none}
 .product-badge.new{background:var(--success)}
 .product-badge.best{background:var(--primary);color:var(--white)}
-.product-actions{position:absolute;bottom:0;right:0;left:0;background:rgba(17,17,17,0.92);padding:15px;display:flex;gap:10px;opacity:0;transform:translateY(100%);transition:var(--transition)}
+.product-actions{position:absolute;bottom:0;right:0;left:0;background:rgba(17,17,17,0.92);padding:15px;display:flex;gap:10px;opacity:0;transform:translateY(100%);pointer-events:none;transition:var(--transition)}
 .product-actions .btn{flex:1;justify-content:center;padding:10px;font-size:0.88rem}
 .product-wishlist{width:42px;height:42px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);flex-shrink:0;font-size:1rem}
 .product-wishlist:hover{background:var(--white);color:var(--primary);border-color:var(--white)}
