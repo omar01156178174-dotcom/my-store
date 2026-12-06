@@ -2,8 +2,13 @@ const products = [
   {
     id: 1, name: 'تيشيرت كلاسيك بريميوم', category: 'tshirts', categoryName: 'تيشيرتات',
     price: 299, oldPrice: 399,
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80','https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=500&q=80'],
+    image: 'images/tee-white.jpg',
+    images: ['images/tee-white.jpg', 'images/tee-black.jpg', 'images/tee-grey.jpg'],
+    colorImages: {
+      'أبيض': 'images/tee-white.jpg',
+      'أسود': 'images/tee-black.jpg',
+      'رمادي': 'images/tee-grey.jpg'
+    },
     sizes: ['M','L','XL','XXL'], colors: ['أبيض','أسود','رمادي'],
     description: 'تيشيرت كلاسيك بريميوم مصنوع من أجود أنواع القطن المصري 100٪. تصميم بسيط وأنيق مناسب لكل المناسبات اليومية والكاجوال.',
     rating: 4.5, reviews: 128, badge: 'خصم 25%', badgeType: 'sale', featured: true, isNew: false
@@ -20,17 +25,27 @@ const products = [
   {
     id: 3, name: 'بنطلون جينز سليم فيت', category: 'pants', categoryName: 'بناطيل',
     price: 499, oldPrice: 650,
-    image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80'],
+    image: 'images/jeans-darkblue.jpg',
+    images: ['images/jeans-darkblue.jpg', 'images/jeans-black.jpg', 'images/jeans-grey.jpg'],
+    colorImages: {
+      'أزرق داكن': 'images/jeans-darkblue.jpg',
+      'أسود': 'images/jeans-black.jpg',
+      'رمادي': 'images/jeans-grey.jpg'
+    },
     sizes: ['28','30','32','34','36'], colors: ['أزرق داكن','أسود','رمادي'],
     description: 'بنطلون جينز سليم فيت من أجود أنواع الجينز. تصميم عصري يناسب جميع الاستخدامات اليومية.',
     rating: 4.6, reviews: 200, badge: 'الأكثر مبيعاً', badgeType: 'best', featured: true, isNew: false
   },
   {
-    id: 4, name: 'بنطلون كاجوال بيج', category: 'pants', categoryName: 'بناطيل',
+    id: 4, name: 'بنطلون كاجوال', category: 'pants', categoryName: 'بناطيل',
     price: 449, oldPrice: null,
-    image: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&q=80',
-    images: ['https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500&q=80'],
+    image: 'images/chino-beige.jpg',
+    images: ['images/chino-beige.jpg', 'images/chino-khaki.jpg', 'images/chino-lightgrey.jpg'],
+    colorImages: {
+      'بيج': 'images/chino-beige.jpg',
+      'كاكي': 'images/chino-khaki.jpg',
+      'رمادي فاتح': 'images/chino-lightgrey.jpg'
+    },
     sizes: ['28','30','32','34','36'], colors: ['بيج','كاكي','رمادي فاتح'],
     description: 'بنطلون كاجوال أنيق مثالي للإطلالات العصرية المريحة. مصنوع من قماش خفيف الوزن.',
     rating: 4.3, reviews: 67, badge: 'جديد', badgeType: 'new', featured: false, isNew: true
