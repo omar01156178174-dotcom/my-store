@@ -36,10 +36,15 @@ const products = [
     rating: 4.3, reviews: 67, badge: 'جديد', badgeType: 'new', featured: false, isNew: true
   },
   {
-    id: 7, name: 'هودي رمادي بريميوم', category: 'tshirts', categoryName: 'هوديز وتيشيرتات',
+    id: 7, name: 'هودي بريميوم', category: 'tshirts', categoryName: 'هوديز وتيشيرتات',
     price: 549, oldPrice: 699,
     image: 'images/hoodie-grey.jpg',
-    images: ['images/hoodie-grey.jpg'],
+    images: ['images/hoodie-grey.jpg', 'images/hoodie-black.jpg', 'images/hoodie-navy.jpg'],
+    colorImages: {
+      'رمادي': 'images/hoodie-grey.jpg',
+      'أسود': 'images/hoodie-black.jpg',
+      'كحلي': 'images/hoodie-navy.jpg'
+    },
     sizes: ['M','L','XL','XXL'], colors: ['رمادي','أسود','كحلي'],
     description: 'هودي بريميوم دافئ ومريح. مصنوع من قماش فليس عالي الجودة مع هود وجيب كنغر.',
     rating: 4.6, reviews: 89, badge: 'خصم 21%', badgeType: 'sale', featured: true, isNew: false
