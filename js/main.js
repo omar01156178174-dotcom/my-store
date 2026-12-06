@@ -303,7 +303,83 @@ function changeQty(delta) {
   }
 }
 
+const DRIPLY_WHATSAPP_URL = 'https://wa.me/message/FAYCQLNKMCLCD1';
+
+function initSupportWidget() {
+  if (document.getElementById('driply-support-widget')) return;
+  const widget = document.createElement('div');
+  widget.id = 'driply-support-widget';
+  widget.className = 'support-widget';
+  widget.innerHTML = `
+    <div class="support-card" id="support-card" role="dialog" aria-label="الدعم الفني Driply">
+      <div class="support-card-header">
+        <div class="support-card-title">
+          <div class="support-card-avatar"><i class="fas fa-headset"></i></div>
+          <div>
+            <strong>الدعم الفني — Driply</strong>
+            <span>رد سريع عبر واتساب لخدمتك</span>
+          </div>
+        </div>
+        <button type="button" class="support-card-close" id="support-close-btn" aria-label="إغلاق">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="support-card-body">
+        <div class="support-greeting">
+          أهلاً بيك في Driply! اختر موضوع استفسارك وهنحولك فوراً للدعم الفني على واتساب:
+        </div>
+        <div class="support-topics">
+          <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-topic-btn">
+            <span class="support-topic-main"><i class="fas fa-ruler-combined"></i><span>استفسار عن المقاسات والخامات</span></span>
+            <i class="fas fa-arrow-left"></i>
+          </a>
+          <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-topic-btn">
+            <span class="support-topic-main"><i class="fas fa-shipping-fast"></i><span>متابعة أو تعديل طلب حالي</span></span>
+            <i class="fas fa-arrow-left"></i>
+          </a>
+          <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-topic-btn">
+            <span class="support-topic-main"><i class="fas fa-exchange-alt"></i><span>الاستبدال أو المساعدة في الدفع</span></span>
+            <i class="fas fa-arrow-left"></i>
+          </a>
+        </div>
+        <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-wa-cta">
+          <i class="fab fa-whatsapp"></i> تواصل مباشرة عبر واتساب
+        </a>
+      </div>
+    </div>
+    <button type="button" class="support-fab" id="support-fab" aria-expanded="false" aria-controls="support-card">
+      <span class="support-fab-dot" aria-hidden="true"></span>
+      <i class="fab fa-whatsapp"></i>
+      <span>الدعم الفني</span>
+    </button>
+  `;
+  document.body.appendChild(widget);
+
+  const fab = document.getElementById('support-fab');
+  const card = document.getElementById('support-card');
+  const closeBtn = document.getElementById('support-close-btn');
+
+  function setOpen(open) {
+    card.classList.toggle('open', open);
+    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  fab.addEventListener('click', () => setOpen(!card.classList.contains('open')));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  document.addEventListener('click', (e) => {
+    if (card.classList.contains('open') && !widget.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && card.classList.contains('open')) {
+      setOpen(false);
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+  initSupportWidget();
   if (document.getElementById('products-container')) initShopFilters();
   if (document.getElementById('product-detail-name')) initProductPage();
 });
