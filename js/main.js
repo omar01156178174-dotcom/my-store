@@ -46,19 +46,6 @@ document.addEventListener('DOMContentLoaded', function() {
     setInterval(updateCountdown, 1000);
   }
 
-  // Newsletter
-  const newsletterForm = document.querySelector('.newsletter-form');
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const input = this.querySelector('input');
-      if (input && input.value.trim()) {
-        showToast('<i class="fas fa-check-circle"></i> شكراً! تم اشتراكك في النشرة البريدية.');
-        input.value = '';
-      }
-    });
-  }
-
   // Coupon
   const couponBtn = document.getElementById('apply-coupon');
   if (couponBtn) {
