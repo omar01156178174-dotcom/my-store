@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Scroll to top button
   const scrollBtn = document.createElement('button');
   scrollBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-  scrollBtn.style.cssText = 'position:fixed;bottom:25px;right:25px;width:45px;height:45px;background:#111111;color:#E8FF3A;border:none;border-radius:50%;cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,0.25);transition:all 0.3s;';
+  scrollBtn.style.cssText = 'position:fixed;bottom:25px;right:25px;width:45px;height:45px;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,0.2);border-radius:50%;cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,0.25);transition:all 0.3s;';
   document.body.appendChild(scrollBtn);
   window.addEventListener('scroll', () => {
     scrollBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
