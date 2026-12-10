@@ -54,32 +54,55 @@ function doPost(e) {
   }
 }
 
-// إشعار على الموبايل: إيميل لصاحب الشيت، وتطبيق Gmail بيطلّع إشعار
+// إشعار على الموبايل عن طريق بوت Telegram
+// حط هنا التوكن اللي BotFather بعتهولك (بين العلامتين '')
+const TELEGRAM_TOKEN = '';
+
+function tgChatId_() {
+  const props = PropertiesService.getScriptProperties();
+  let id = props.getProperty('TG_CHAT_ID');
+  if (id) return id;
+  // أول مرة: بنجيب الـ chat id من آخر رسالة إنت بعتها للبوت (اضغط Start في البوت)
+  const r = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_TOKEN + '/getUpdates').getContentText());
+  const msgs = (r.result || []).filter(function (u) { return u.message && u.message.chat; });
+  if (!msgs.length) throw new Error('ابعت أي رسالة للبوت على Telegram الأول');
+  id = String(msgs[msgs.length - 1].message.chat.id);
+  props.setProperty('TG_CHAT_ID', id);
+  return id;
+}
+
+function sendTelegram_(text) {
+  if (!TELEGRAM_TOKEN) return;
+  UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_TOKEN + '/sendMessage', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    payload: JSON.stringify({ chat_id: tgChatId_(), text: text, disable_web_page_preview: true })
+  });
+}
+
 function notify_(d, proofUrl, codeStatus) {
   try {
-    const to = Session.getEffectiveUser().getEmail();
-    const subject = '🛒 طلب جديد ' + d.orderNum + ' — ' + d.total + ' — ' + d.name;
-    const body = [
-      'رقم الطلب: ' + d.orderNum,
-      'الاسم: ' + d.name,
-      'الموبايل: ' + d.phone,
-      'العنوان: ' + d.city + ' - ' + d.address,
+    sendTelegram_([
+      '🛒 طلب جديد ' + d.orderNum,
+      '💰 ' + d.total + ' · ' + d.payment,
+      '👤 ' + d.name + ' · ' + d.phone,
+      '📍 ' + d.city + ' - ' + d.address,
       '',
       d.products,
-      '',
-      'الشحن: ' + (Number(d.shipping) === 0 ? 'مجاني' : d.shipping + ' ج.م'),
-      d.discountCode ? 'كود الخصم: ' + d.discountCode + ' (' + codeStatus + ')' : '',
-      'الإجمالي: ' + d.total,
-      'الدفع: ' + d.payment + (d.senderRef ? ' (من: ' + d.senderRef + ')' : ''),
+      d.discountCode ? '🏷 كود: ' + d.discountCode + ' (' + codeStatus + ')' : '',
+      d.senderRef ? 'محوّل من: ' + d.senderRef : '',
       proofUrl ? 'صورة التحويل: ' + proofUrl : '',
-      d.notes ? 'ملاحظات: ' + d.notes : '',
+      d.notes ? '📝 ' + d.notes : '',
       '',
-      'كلّم العميل على واتساب: https://wa.me/2' + String(d.phone).replace(/^0/, '0')
-    ].filter(function (x) { return x !== ''; }).join('\n');
-    MailApp.sendEmail(to, subject, body);
+      'واتساب العميل: https://wa.me/2' + String(d.phone)
+    ].filter(function (x, i, arr) { return x !== '' || (arr[i - 1] && arr[i - 1] !== ''); }).join('\n'));
   } catch (err) {
     console.error('notify failed', err);
   }
+}
+
+// شغّل الدالة دي مرة من Apps Script عشان تجرب الإشعار
+function testNotify() {
+  sendTelegram_('✅ إشعارات طلبات Driply شغالة');
 }
 
 function findCode_(code) {
