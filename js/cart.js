@@ -6,8 +6,12 @@ const DISCOUNT_VALUE = 100;  // قيمة الخصم
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('store-cart')) || []; } catch (e) { cart = []; }
 // نشيل المنتجات اللي مبقتش موجودة ونحدّث الأسعار من الكتالوج
+const OLD_COLORS = { 'أسود': 'Black', 'رمادي': 'Gray', 'نبيتي': 'Burgundy' };
 cart = cart.filter(item => getProductById(item.id)).map(item => {
   const p = getProductById(item.id);
+  item.color = String(item.color || '').split('+').map(c => OLD_COLORS[c.trim()] || c.trim()).join(' + ');
+  if (!p.colors.includes(item.color)) item.color = p.colors[0];
+  item.key = `${item.id}-${item.size}-${item.color}`;
   const image = (p.colorImages && p.colorImages[item.color]) || p.image;
   return Object.assign({}, item, { name: p.name, price: p.price, image });
 });
@@ -94,10 +98,10 @@ function getUpsell() {
   const hasPants = cart.find(i => (getProductById(i.id) || {}).category === 'pants');
   if (cartHasSet() || (!hasTop && !hasPants)) return null;
   if (hasTop && hasPants && hasTop.qty === 1 && hasPants.qty === 1 && hasTop.size === hasPants.size) {
-    return { text: 'معاك كرو نيك وسويت بانتس، يعني طقم! حوّلهم لطقم بـ1,399 ووفّر 99 ج.م والشحن مجاني.', action: 'merge', top: hasTop, pants: hasPants };
+    return { text: 'معاك Crewneck و Sweatpants، يعني Set! حوّلهم لطقم بـ1,399 ووفّر 99 ج.م والشحن مجاني.', action: 'merge', top: hasTop, pants: hasPants };
   }
   if (hasTop && hasPants) return null;
-  return { text: hasTop ? 'كمّل الطقم بسويت بانتس: الطقم بـ1,399 بدل 1,498 والشحن مجاني.' : 'كمّل الطقم بكرو نيك: الطقم بـ1,399 بدل 1,498 والشحن مجاني.', action: 'link' };
+  return { text: hasTop ? 'كمّل الطقم بـ Sweatpants: الطقم بـ1,399 بدل 1,498 والشحن مجاني.' : 'كمّل الطقم بـ Crewneck: الطقم بـ1,399 بدل 1,498 والشحن مجاني.', action: 'link' };
 }
 
 function applyUpsell() {
@@ -117,7 +121,7 @@ function lineHtml(item) {
       <img src="${item.image}" alt="${item.name}">
       <div>
         <div class="n">${item.name}</div>
-        <div class="m">${item.color} · مقاس ${item.size}</div>
+        <div class="m">${item.color} · Size ${item.size}</div>
         <div class="ctl">
           <div class="qty"><button type="button" onclick="updateQty('${item.key}', -1)" aria-label="أقل">−</button><span>${item.qty}</span><button type="button" onclick="updateQty('${item.key}', 1)" aria-label="أكتر">+</button></div>
           <button type="button" class="rm" onclick="removeFromCart('${item.key}')">شيل</button>

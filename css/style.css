@@ -323,4 +323,6 @@ button{cursor:pointer;background:none;border:0}
   .hero-ctas .btn{flex:1}
   .hero-ctas{width:100%}
   .sec-h{flex-direction:column;align-items:flex-start}
+  .toolbar{flex-wrap:wrap;gap:10px}
+  .chips{width:100%}
 }
