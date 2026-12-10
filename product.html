@@ -2,120 +2,133 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="منتجات Driply: سويت شيرت وسويت بانتس وأطقم شتوية بخامة تقيلة.">
-<title>تفاصيل المنتج - Driply</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>سويت شيرت Driply كرو نيك — Driply</title>
+<meta name="description" content="منتجات Driply: سويت شيرت وسويت بانتس وأطقم بخامة تقيلة.">
+
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:site_name" content="Driply">
+<meta property="og:title" content="سويت شيرت Driply كرو نيك — Driply">
+<meta property="og:description" content="منتجات Driply: سويت شيرت وسويت بانتس وأطقم بخامة تقيلة.">
+<meta property="og:image" content="https://driplyeg.com/images/look-black-gray.jpg">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css?v=51">
+
 </head>
 <body>
-<div class="top-bar">🚚 <span>شحن مجاني على أي طقم</span> · الدفع عند الاستلام لكل محافظات مصر</div>
-<nav class="navbar">
-  <div class="container">
-    <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo" aria-label="Driply">
-        <img src="images/logo.png" alt="Driply" class="brand-logo-img">
-      </a>
-      <ul class="navbar-nav">
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="shop.html">المتجر</a></li>
-      </ul>
-      <div class="navbar-actions">
-        <a href="cart.html" class="nav-icon-btn">
-          <i class="fas fa-shopping-cart"></i>
-          <span class="cart-badge cart-count">0</span>
-        </a>
-        <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+<div class="announce">شحن مجاني على أي طقم · الدفع عند الاستلام لكل المحافظات · استبدال المقاس خلال 7 أيام</div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <nav class="hdr-nav" aria-label="القائمة">
+      <a href="shop.html">تسوق الكل</a>
+      <a href="shop.html?cat=tops">سويت شيرت</a>
+      <a href="shop.html?cat=pants">سويت بانتس</a>
+      <a href="shop.html?cat=sets">أطقم</a>
+    </nav>
+    <button class="icon-btn menu-toggle" data-open="menu-drawer" aria-label="القائمة"><i class="fas fa-bars"></i></button>
+    <a href="index.html" class="logo" aria-label="Driply"><img src="images/logo.png" alt="Driply" width="96" height="26"></a>
+    <div class="hdr-act">
+      <a class="icon-btn" href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+      <button class="icon-btn" data-open="cart-drawer" aria-label="السلة"><i class="fas fa-bag-shopping"></i><span class="cart-count">0</span></button>
+    </div>
+  </div>
+</header>
+<div class="scrim"></div>
+<aside class="drawer right" id="menu-drawer" aria-label="القائمة">
+  <div class="drawer-h"><span>القائمة</span><button class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-xmark"></i></button></div>
+  <div class="drawer-b menu-links">
+    <a href="shop.html">تسوق الكل</a>
+    <a href="shop.html?cat=tops">سويت شيرت</a>
+    <a href="shop.html?cat=pants">سويت بانتس</a>
+    <a href="shop.html?cat=sets">أطقم</a>
+    <a href="size-guide.html">دليل المقاسات</a>
+    <a href="policy.html">الاستبدال والشحن</a>
+    <a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener">كلمنا واتساب</a>
+  </div>
+</aside>
+<aside class="drawer left" id="cart-drawer" aria-label="السلة">
+  <div class="drawer-h"><span>السلة (<span id="mini-cart-count">0</span>)</span><button class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-xmark"></i></button></div>
+  <div class="drawer-b" id="mini-cart-body"></div>
+  <div class="drawer-f" id="mini-cart-foot"></div>
+</aside>
+
+<main class="wrap">
+  <div class="pdp">
+    <div class="pdp-gallery" id="pdp-gallery"><img src="images/crew-black.jpg" alt="منتج Driply"></div>
+    <div class="pdp-info">
+      <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="shop.html">تسوق</a></div>
+      <div class="cat" id="product-detail-category">سويت شيرت</div>
+      <h1 id="product-detail-name">سويت شيرت Driply كرو نيك</h1>
+      <div class="pdp-price" id="product-detail-price">799 ج.م</div>
+      <div class="pdp-note" id="pdp-note"></div>
+
+      <div class="opt">
+        <div class="opt-h"><span><b>اللون</b><span class="val" id="selected-color-label"></span></span></div>
+        <div class="colors" id="colors-container"></div>
+      </div>
+      <div class="opt">
+        <div class="opt-h"><span><b>المقاس</b><span class="val" id="selected-size-label"></span></span><a href="size-guide.html" class="link">دليل المقاسات</a></div>
+        <div class="sizes" id="sizes-container"></div>
+        <p style="font-size:12px;color:var(--mute);margin-top:8px">القصة واسعة. لو بين مقاسين اختار الأصغر، أو <a class="link" href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener">ابعتلنا طولك ووزنك</a>.</p>
+      </div>
+      <div class="opt">
+        <div class="opt-h"><b>الكمية</b></div>
+        <div class="qty"><button type="button" onclick="changeQty(-1)" aria-label="أقل">−</button><input id="qty-input" type="number" value="1" min="1" max="10" aria-label="الكمية"><button type="button" onclick="changeQty(1)" aria-label="أكتر">+</button></div>
+      </div>
+      <div class="buy">
+        <button id="add-to-cart-btn" class="btn block">أضف للسلة</button>
+        <button id="buy-now-btn" class="btn block ghost">اشتري دلوقتي</button>
+      </div>
+      <div class="perks">
+        <div><i class="fas fa-money-bill-wave"></i>الدفع عند الاستلام</div>
+        <div><i class="fas fa-arrows-rotate"></i>استبدال 7 أيام</div>
+        <div><i class="fas fa-truck-fast"></i>لكل المحافظات</div>
+      </div>
+      <div class="acc">
+        <details open><summary>الوصف</summary><div class="body"><p id="product-detail-desc"></p></div></details>
+        <details><summary>الخامة والعناية</summary><div class="body"><ul><li>اغسله مقلوب على مياه باردة، ومتحطوش في النشافة عشان يحافظ على مقاسه.</li><li>متكويش على الطباعة أو التيكيت.</li></ul></div></details>
+        <details><summary>الشحن والاستبدال</summary><div class="body"><ul><li>الشحن 50 ج.م لأي محافظة، ومجاني على الأطقم.</li><li>بنكلمك نأكد الطلب وميعاد التوصيل.</li><li>استبدال المقاس خلال 7 أيام لو القطعة بحالتها والتيكيت عليها. <a class="link" href="policy.html">التفاصيل</a></li></ul></div></details>
       </div>
     </div>
   </div>
-</nav>
-<div class="mobile-menu-overlay"></div>
-<div class="mobile-menu">
-  <div class="mobile-menu-header">
-    <div class="navbar-logo">
-      <img src="images/logo.png" alt="Driply" class="brand-logo-img brand-logo-img--light">
-    </div>
-    <button class="mobile-menu-close"><i class="fas fa-times"></i></button>
-  </div>
-  <nav>
-    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
-    <a href="shop.html"><i class="fas fa-store"></i> المتجر</a>
-    <a href="shop.html?cat=tops"><i class="fas fa-tshirt"></i> سويت شيرت</a>
-    <a href="shop.html?cat=pants"><i class="fas fa-male"></i> سويت بانتس</a>
-    <a href="shop.html?cat=sets"><i class="fas fa-layer-group"></i> أطقم</a>
-    <a href="cart.html"><i class="fas fa-shopping-cart"></i> السلة</a>
-  </nav>
-</div>
+  <section class="sec">
+    <div class="sec-h"><div><div class="kicker lat">Complete the look</div><h2>كمّل اللوك</h2></div></div>
+    <div class="grid" id="related-grid"></div>
+  </section>
+</main>
+<div class="sticky-buy" id="sticky-buy"><span class="p" id="sticky-price"></span><button class="btn" id="sticky-add">أضف للسلة</button></div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><button class="icon-btn" aria-label="إغلاق"><i class="fas fa-xmark"></i></button><img src="" alt=""></div>
 
-<div class="page-header">
-  <div class="container">
-    <h1 id="product-header-name" style="font-size:1.8rem">تفاصيل المنتج</h1>
-    <div class="breadcrumb">
-      <a href="index.html">الرئيسية</a>
-      <i class="fas fa-chevron-left" style="font-size:0.7rem"></i>
-      <a href="shop.html">المتجر</a>
-      <i class="fas fa-chevron-left" style="font-size:0.7rem"></i>
-      <span>المنتج</span>
-    </div>
-  </div>
-</div>
-
-<section class="product-page">
-  <div class="container">
-    <div class="product-detail">
-      <div class="product-gallery">
-        <img id="main-product-img" src="images/crew-black.jpg" alt="منتج Driply" class="main-img">
-        <div class="product-thumbnails" id="product-thumbs"></div>
-        
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="Driply" width="96" height="24"></a>
+        <p style="max-width:360px">براند مصري للأساسيات التقيلة: سويت شيرت وسويت بانتس بقصات واسعة، معمولين يتلبسوا كل يوم.</p>
       </div>
-      <div class="product-detail-info">
-        <div class="product-category" id="product-detail-category">سويت شيرت</div>
-        <h1 id="product-detail-name">سويت شيرت Driply كرو نيك</h1>
-        <div class="detail-price">
-          <span class="price-current" id="product-detail-price">٧٩٩ ج.م</span>
-        </div>
-        <p id="product-detail-desc" style="color:#666;line-height:1.8;margin-bottom:25px"></p>
-        <div class="size-header-wrapper">
-          <div class="option-label" style="margin-bottom:0">المقاس: <span id="selected-size-label"></span></div>
-          <a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener noreferrer" class="btn-ai-fit-trigger">
-            <i class="fab fa-whatsapp"></i> مش متأكد من مقاسك؟ ابعتلنا طولك ووزنك
-          </a>
-        </div>
-        <div class="sizes-selector" id="sizes-container"></div>
-        <div class="option-label">اللون: <span id="selected-color-label"></span></div>
-        <div class="colors-selector" id="colors-container"></div>
-        <div class="option-label">الكمية:</div>
-        <div class="quantity-selector">
-          <button class="qty-btn" onclick="changeQty(-1)">−</button>
-          <input type="number" id="qty-input" class="qty-input" value="1" min="1" max="10">
-          <button class="qty-btn" onclick="changeQty(1)">+</button>
-        </div>
-        <div class="add-to-cart-section">
-          <button id="add-to-cart-btn" class="btn btn-primary btn-lg"><i class="fas fa-shopping-cart"></i> أضف للسلة</button>
-          <button id="buy-now-btn" class="btn btn-outline"><i class="fas fa-credit-card"></i> اشتري الآن</button>
-        </div>
-        <ul class="product-features-list">
-          <li><i class="fas fa-check-circle"></i> شحن مجاني على أي طقم، وغير كده 50 ج.م لأي محافظة</li>
-          <li><i class="fas fa-check-circle"></i> استبدال المقاس لو القطعة بحالتها والتيكيت عليها (<a href="policy.html" style="text-decoration:underline">التفاصيل</a>)</li>
-          <li><i class="fas fa-check-circle"></i> الدفع عند الاستلام أو فودافون كاش / إنستاباي</li>
-        </ul>
+      <div>
+        <h4>تسوق</h4>
+        <ul><li><a href="shop.html?cat=tops">سويت شيرت</a></li><li><a href="shop.html?cat=pants">سويت بانتس</a></li><li><a href="shop.html?cat=sets">أطقم</a></li></ul>
+      </div>
+      <div>
+        <h4>مساعدة</h4>
+        <ul><li><a href="size-guide.html">دليل المقاسات</a></li><li><a href="policy.html">الاستبدال والشحن والخصوصية</a></li><li><a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener">واتساب</a></li></ul>
       </div>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="footer-bottom" style="padding-top:30px;border-top:1px solid rgba(255,255,255,0.08)">
-      <p>© 2026 <span>Driply</span>. جميع الحقوق محفوظة.</p>
+    <div class="ftr-bot">
+      <span>© 2026 Driply</span>
+      <div class="pay"><span>الدفع عند الاستلام</span><span>فودافون كاش</span><span>إنستاباي</span></div>
     </div>
   </div>
 </footer>
+<script src="js/products.js?v=51"></script>
+<script src="js/cart.js?v=51"></script>
+<script src="js/main.js?v=51"></script>
 
-<script src="js/products.js?v=48"></script>
-<script src="js/cart.js?v=48"></script>
-<script src="js/main.js?v=48"></script>
 </body>
 </html>

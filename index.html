@@ -2,223 +2,175 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Driply براند ستريت وير مصري: سويت شيرت كرو نيك 799 ج.م، سويت بانتس 699 ج.م، والطقم كامل 1,399 ج.م بشحن مجاني. الدفع عند الاستلام لكل المحافظات.">
-<title>Driply - ستريت وير شتاء 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Driply — سويت شيرت وسويت بانتس تقيل</title>
+<meta name="description" content="Driply براند مصري: سويت شيرت كرو نيك 799 ج.م، سويت بانتس 699 ج.م، والطقم 1,399 ج.م بشحن مجاني. الدفع عند الاستلام لكل المحافظات.">
+
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:site_name" content="Driply">
+<meta property="og:title" content="Driply — سويت شيرت وسويت بانتس تقيل">
+<meta property="og:description" content="Driply براند مصري: سويت شيرت كرو نيك 799 ج.م، سويت بانتس 699 ج.م، والطقم 1,399 ج.م بشحن مجاني. الدفع عند الاستلام لكل المحافظات.">
+<meta property="og:image" content="https://driplyeg.com/images/look-black-gray.jpg">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css?v=51">
+<link rel="preload" as="image" href="images/look-black-gray.jpg">
 </head>
 <body>
-<div class="top-bar">🚚 <span>شحن مجاني على أي طقم</span> · الدفع عند الاستلام لكل محافظات مصر</div>
-
-<nav class="navbar">
-  <div class="container">
-    <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo" aria-label="Driply">
-        <img src="images/logo.png" alt="Driply" class="brand-logo-img">
-      </a>
-      <ul class="navbar-nav">
-        <li><a href="index.html" class="active">الرئيسية</a></li>
-        <li><a href="shop.html">المتجر</a></li>
-        <li><a href="shop.html?cat=tops">سويت شيرت</a></li>
-        <li><a href="shop.html?cat=pants">سويت بانتس</a></li>
-        <li><a href="shop.html?cat=sets">أطقم</a></li>
-      </ul>
-      <div class="navbar-actions">
-        <a href="cart.html" class="nav-icon-btn" aria-label="سلة الشراء">
-          <i class="fas fa-shopping-cart"></i>
-          <span class="cart-badge cart-count">0</span>
-        </a>
-        <button class="menu-toggle" aria-label="القائمة"><i class="fas fa-bars"></i></button>
-      </div>
+<div class="announce">شحن مجاني على أي طقم · الدفع عند الاستلام لكل المحافظات · استبدال المقاس خلال 7 أيام</div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <nav class="hdr-nav" aria-label="القائمة">
+      <a href="shop.html">تسوق الكل</a>
+      <a href="shop.html?cat=tops">سويت شيرت</a>
+      <a href="shop.html?cat=pants">سويت بانتس</a>
+      <a href="shop.html?cat=sets">أطقم</a>
+    </nav>
+    <button class="icon-btn menu-toggle" data-open="menu-drawer" aria-label="القائمة"><i class="fas fa-bars"></i></button>
+    <a href="index.html" class="logo" aria-label="Driply"><img src="images/logo.png" alt="Driply" width="96" height="26"></a>
+    <div class="hdr-act">
+      <a class="icon-btn" href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+      <button class="icon-btn" data-open="cart-drawer" aria-label="السلة"><i class="fas fa-bag-shopping"></i><span class="cart-count">0</span></button>
     </div>
   </div>
-</nav>
-
-<div class="mobile-menu-overlay"></div>
-<div class="mobile-menu">
-  <div class="mobile-menu-header">
-    <div class="navbar-logo">
-      <img src="images/logo.png" alt="Driply" class="brand-logo-img brand-logo-img--light">
-    </div>
-    <button class="mobile-menu-close" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+</header>
+<div class="scrim"></div>
+<aside class="drawer right" id="menu-drawer" aria-label="القائمة">
+  <div class="drawer-h"><span>القائمة</span><button class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-xmark"></i></button></div>
+  <div class="drawer-b menu-links">
+    <a href="shop.html">تسوق الكل</a>
+    <a href="shop.html?cat=tops">سويت شيرت</a>
+    <a href="shop.html?cat=pants">سويت بانتس</a>
+    <a href="shop.html?cat=sets">أطقم</a>
+    <a href="size-guide.html">دليل المقاسات</a>
+    <a href="policy.html">الاستبدال والشحن</a>
+    <a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener">كلمنا واتساب</a>
   </div>
-  <nav>
-    <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
-    <a href="shop.html"><i class="fas fa-store"></i> المتجر</a>
-    <a href="shop.html?cat=tops"><i class="fas fa-tshirt"></i> سويت شيرت</a>
-    <a href="shop.html?cat=pants"><i class="fas fa-male"></i> سويت بانتس</a>
-    <a href="shop.html?cat=sets"><i class="fas fa-layer-group"></i> أطقم</a>
-    <a href="cart.html"><i class="fas fa-shopping-cart"></i> السلة</a>
-  </nav>
-</div>
+</aside>
+<aside class="drawer left" id="cart-drawer" aria-label="السلة">
+  <div class="drawer-h"><span>السلة (<span id="mini-cart-count">0</span>)</span><button class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-xmark"></i></button></div>
+  <div class="drawer-b" id="mini-cart-body"></div>
+  <div class="drawer-f" id="mini-cart-foot"></div>
+</aside>
 
+<main>
 <section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-text">
-        <div class="hero-badge">❄️ WINTER 26 · إصدار الإطلاق</div>
-        <h1>ستريت وير الشتا <span class="highlight">بستايل تقيل.</span></h1>
-        <p>سويت شيرت كرو نيك وسويت بانتس بخامة تقيلة لشتا مصر. السويت شيرت 799 ج.م، السويت بانتس 699 ج.م، والطقم كامل 1,399 ج.م بشحن مجاني.</p>
-        <div class="hero-buttons">
-          <a href="shop.html" class="btn btn-primary btn-lg"><i class="fas fa-shopping-bag"></i> تسوق الكولكشن</a>
-          <a href="shop.html?cat=sets" class="btn btn-outline btn-lg"><i class="fas fa-layer-group"></i> الأطقم</a>
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat"><h3>M – XXL</h3><p>مقاسات كاملة</p></div>
-          <div class="hero-stat"><h3>1,399</h3><p>الطقم بشحن مجاني</p></div>
-          <div class="hero-stat"><h3>استبدال</h3><p>لو المقاس مش مظبوط</p></div>
-        </div>
-      </div>
-      <div class="hero-image">
-        <img src="images/look-black-gray.jpg" alt="طقم Driply سويت شيرت أسود وسويت بانتس رمادي" class="hero-image-main">
-        <div class="hero-lookbook-pill">
-          <span></span>
-          DRIPLY WINTER '26 LOOKBOOK
-        </div>
-      </div>
+  <div class="hero-media">
+    <img src="images/look-black-gray.jpg" alt="طقم Driply: سويت شيرت أسود وسويت بانتس رمادي" fetchpriority="high">
+    <img src="images/look-burgundy-black.jpg" alt="سويت شيرت نبيتي وسويت بانتس أسود">
+    <img src="images/look-gray-gray.jpg" alt="طقم رمادي كامل">
+  </div>
+  <div class="hero-copy wrap">
+    <div>
+      <div class="kicker lat">Winter 26 · Drop 01</div>
+      <h1>تقيل.<br>سادة.<br>كل يوم.</h1>
+      <p>سويت شيرت كرو نيك وسويت بانتس بخامة تقيلة وقصة واسعة. الطقم كامل بـ1,399 والشحن علينا.</p>
+    </div>
+    <div class="hero-ctas">
+      <a href="shop.html?cat=sets" class="btn light">تسوق الأطقم</a>
+      <a href="shop.html" class="btn light" style="background:transparent;color:#fff">كل المنتجات</a>
     </div>
   </div>
 </section>
 
-<section class="categories">
-  <div class="container">
-    <div class="section-title">
-      <h2>تشكيلة شتاء 2026</h2>
-      <p>اختار القطعة أو الطقم اللي يكمل الستايل بتاعك</p>
-    </div>
-    <div class="categories-grid">
-      <a href="shop.html?cat=tops" class="category-card">
-        <div class="category-img-wrap">
-          <img src="images/crew-gray.jpg" alt="سويت شيرت" class="category-img" loading="lazy">
-        </div>
-        <div class="category-info"><h3>سويت شيرت</h3><span>قصات أوفرسايز وخامات تقيلة</span></div>
-      </a>
-      <a href="shop.html?cat=pants" class="category-card">
-        <div class="category-img-wrap">
-          <img src="images/pants-gray.jpg" alt="سويت بانتس" class="category-img" loading="lazy">
-        </div>
-        <div class="category-info"><h3>سويت بانتس</h3><span>راحة عملية طول اليوم</span></div>
-      </a>
-      <a href="shop.html?cat=sets" class="category-card">
-        <div class="category-img-wrap">
-          <img src="images/look-burgundy-gray.jpg" alt="أطقم Driply" class="category-img" loading="lazy">
-        </div>
-        <div class="category-info"><h3>أطقم</h3><span>سويت شيرت + سويت بانتس بـ1,399 وشحن مجاني</span></div>
-      </a>
+<section class="trust wrap" aria-label="مميزات">
+  <div><strong>الدفع عند الاستلام</strong><span>لكل محافظات مصر</span></div>
+  <div><strong>شحن مجاني على الأطقم</strong><span>وغير كده 50 ج.م</span></div>
+  <div><strong>استبدال المقاس</strong><span>خلال 7 أيام من الاستلام</span></div>
+  <div><strong>رد على واتساب</strong><span>لأي سؤال قبل أو بعد الطلب</span></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h rv"><div><div class="kicker lat">Shop by category</div><h2>اختار قطعتك</h2></div><a href="shop.html" class="link">تسوق الكل</a></div>
+    <div class="split">
+      <a href="shop.html?cat=tops" class="tile rv"><img src="images/look-burgundy-gray.jpg" alt="سويت شيرت" loading="lazy"><div class="tile-cap"><div><strong>سويت شيرت</strong><span>3 ألوان · 799 ج.م</span></div><i class="fas fa-arrow-left"></i></div></a>
+      <a href="shop.html?cat=pants" class="tile rv"><img src="images/look-black-gray.jpg" alt="سويت بانتس" loading="lazy" style="object-position:50% 85%"><div class="tile-cap"><div><strong>سويت بانتس</strong><span>لونين · 699 ج.م</span></div><i class="fas fa-arrow-left"></i></div></a>
+      <a href="shop.html?cat=sets" class="tile rv"><img src="images/look-gray-black.jpg" alt="أطقم" loading="lazy"><div class="tile-cap"><div><strong>أطقم</strong><span>6 تنسيقات · 1,399 ج.م</span></div><i class="fas fa-arrow-left"></i></div></a>
     </div>
   </div>
 </section>
 
-
-
-<section class="featured-products">
-  <div class="container">
-    <div class="section-title">
-      <h2>إصدارات Driply</h2>
-      <p>أبرز القطع المتاحة دلوقتي بسعر الإطلاق</p>
-    </div>
-    <div class="products-grid" id="featured-grid"></div>
-    <div style="text-align:center;margin-top:40px">
-      <a href="shop.html" class="btn btn-dark btn-lg"><i class="fas fa-store"></i> تصفح المتجر بالكامل</a>
-    </div>
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv"><div><div class="kicker lat">Drop 01</div><h2>الكولكشن</h2></div></div>
+    <div class="grid" id="featured-grid"></div>
   </div>
 </section>
 
-<section class="promo-banner">
-  <div class="container">
-    <div class="promo-content">
-      <div class="promo-text">
-        <h2>طقم الشتا كامل<span>1,399 ج.م بدل 1,498 · وشحن مجاني</span></h2>
-        <p>سويت شيرت كرو نيك + سويت بانتس بنفس الخامة التقيلة، 6 تنسيقات ألوان، يوصلك لحد باب البيت والشحن علينا.</p>
-        <a href="product.html?id=3" class="btn btn-primary btn-lg"><i class="fas fa-bolt"></i> اطلب الآن</a>
-      </div>
-      <div class="promo-image">
-        <img src="images/look-gray-gray.jpg" alt="طقم Driply رمادي">
-      </div>
-    </div>
+<section class="band">
+  <div class="band-media">
+    <img src="images/look-black-black.jpg" alt="طقم أسود كامل" loading="lazy">
+    <img src="images/look-burgundy-black.jpg" alt="سويت شيرت نبيتي مع بنطلون أسود" loading="lazy">
+  </div>
+  <div class="band-copy rv">
+    <div class="lat" style="font-size:11px;opacity:.7">The set</div>
+    <h2>القطعتين مع بعض.<br>أرخص وأشيك.</h2>
+    <p>سويت شيرت + سويت بانتس من نفس الخامة. اختار لون التوب ولون البنطلون من 6 تنسيقات، ووفّر 99 ج.م عن شرا كل قطعة لوحدها، والشحن مجاني.</p>
+    <div class="band-price">1,399 ج.م بدل 1,498 ج.م</div>
+    <div><a href="product.html?id=3" class="btn light">اختار طقمك</a></div>
   </div>
 </section>
 
-<section class="features">
-  <div class="container">
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
-        <h3>خامات شتوية تقيلة</h3>
-        <p>قطن وميلتون تقيل يحافظ على شكله وثبات لونه مع الاستخدام.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
-        <h3>استبدال المقاس</h3>
-        <p>المقاس طلع مش مظبوط؟ بنستبدلهولك، بشرط القطعة تكون بحالتها والتيكيت عليها.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
-        <h3>شحن لكل مصر</h3>
-        <p>بنوصل لكل محافظات مصر، وبنكلمك نأكد معاك ميعاد التوصيل.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
-        <h3>الدفع عند الاستلام</h3>
-        <p>اطلب أونلاين بسهولة وادفع لما الأوردر يوصلك لحد بابك.</p>
-      </div>
-    </div>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-h rv"><div><div class="kicker lat">6 Looks</div><h2>نسّقها زي ما تحب</h2></div><a href="product.html?id=3" class="link">تسوق الطقم</a></div>
+  </div>
+  <div class="looks">
+    <a href="product.html?id=3" aria-label="أسود + رمادي"><img src="images/look-black-gray.jpg" alt="أسود + رمادي" loading="lazy"></a>
+    <a href="product.html?id=3" aria-label="رمادي + رمادي"><img src="images/look-gray-gray.jpg" alt="رمادي + رمادي" loading="lazy"></a>
+    <a href="product.html?id=3" aria-label="أسود + أسود"><img src="images/look-black-black.jpg" alt="أسود + أسود" loading="lazy"></a>
+    <a href="product.html?id=3" aria-label="رمادي + أسود"><img src="images/look-gray-black.jpg" alt="رمادي + أسود" loading="lazy"></a>
+    <a href="product.html?id=3" aria-label="نبيتي + رمادي"><img src="images/look-burgundy-gray.jpg" alt="نبيتي + رمادي" loading="lazy"></a>
+    <a href="product.html?id=3" aria-label="نبيتي + أسود"><img src="images/look-burgundy-black.jpg" alt="نبيتي + أسود" loading="lazy"></a>
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="navbar-logo">
-          <img src="images/logo.png" alt="Driply" class="brand-logo-img brand-logo-img--light">
-        </div>
-        <p>براند مصري للستريت وير: سويت شيرت وسويت بانتس بخامات تقيلة وقصات أوفرسايز.</p>
-        <div class="social-links">
-          <a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        </div>
+<section class="sec" style="background:var(--paper-2)">
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:center">
+    <div>
+      <div class="lat" style="font-size:11px;color:var(--mute);margin-bottom:8px">Next drop</div>
+      <h2 style="font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.15">الدروب الجاي بكميات محدودة.<br>اعرف قبل الناس.</h2>
+    </div>
+    <form id="signup-form" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input name="phone" type="tel" inputmode="numeric" placeholder="رقم الموبايل (واتساب)" aria-label="رقم الموبايل" style="flex:1;min-width:200px;height:52px;border:1px solid #cfcfcf;padding:0 14px;background:#fff">
+      <button class="btn" type="submit">ابعتلي</button>
+      <p style="width:100%;font-size:12px;color:var(--mute)">رسالة واحدة لما ينزل جديد. مفيش سبام، وتقدر تلغي في أي وقت.</p>
+    </form>
+  </div>
+</section>
+</main>
+<a class="wa-fab" href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="Driply" width="96" height="24"></a>
+        <p style="max-width:360px">براند مصري للأساسيات التقيلة: سويت شيرت وسويت بانتس بقصات واسعة، معمولين يتلبسوا كل يوم.</p>
       </div>
-      <div class="footer-col">
-        <h4>روابط سريعة</h4>
-        <ul>
-          <li><a href="index.html">الرئيسية</a></li>
-          <li><a href="shop.html">المتجر</a></li>
-          <li><a href="cart.html">سلة الشراء</a></li>
-          <li><a href="policy.html">الاستبدال والخصوصية</a></li>
-          <li><a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener noreferrer">الدعم الفني (واتساب)</a></li>
-        </ul>
+      <div>
+        <h4>تسوق</h4>
+        <ul><li><a href="shop.html?cat=tops">سويت شيرت</a></li><li><a href="shop.html?cat=pants">سويت بانتس</a></li><li><a href="shop.html?cat=sets">أطقم</a></li></ul>
       </div>
-      <div class="footer-col">
-        <h4>الأقسام</h4>
-        <ul>
-          <li><a href="shop.html?cat=tops">سويت شيرت</a></li>
-          <li><a href="shop.html?cat=pants">سويت بانتس</a></li>
-          <li><a href="shop.html?cat=sets">أطقم</a></li>
-        </ul>
+      <div>
+        <h4>مساعدة</h4>
+        <ul><li><a href="size-guide.html">دليل المقاسات</a></li><li><a href="policy.html">الاستبدال والشحن والخصوصية</a></li><li><a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener">واتساب</a></li></ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 <span>Driply</span>. جميع الحقوق محفوظة.</p>
-      <div class="payment-icons">
-        <span>الدفع عند الاستلام</span><span>فودافون كاش</span><span>انستا باي</span>
-      </div>
+    <div class="ftr-bot">
+      <span>© 2026 Driply</span>
+      <div class="pay"><span>الدفع عند الاستلام</span><span>فودافون كاش</span><span>إنستاباي</span></div>
     </div>
   </div>
 </footer>
-
-<script src="js/products.js?v=48"></script>
-<script src="js/cart.js?v=48"></script>
-<script src="js/main.js?v=48"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  const grid = document.getElementById("featured-grid");
-  if (grid) {
-    const featured = getFeaturedProducts().slice(0, 8);
-    grid.innerHTML = featured.map(p => createProductCard(p)).join("");
-  }
-});
-</script>
+<script src="js/products.js?v=51"></script>
+<script src="js/cart.js?v=51"></script>
+<script src="js/main.js?v=51"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Driply","url":"https://driplyeg.com/","logo":"https://driplyeg.com/images/logo.png"}</script>
 </body>
 </html>

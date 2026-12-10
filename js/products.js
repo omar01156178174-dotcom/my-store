@@ -19,7 +19,7 @@ const products = [
     },
     sizes: ['M','L','XL','XXL'], colors: ['أسود','رمادي','نبيتي'],
     description: 'سويت شيرت سادة رقبة كرو نيك بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
-    badge: 'جديد', badgeType: 'new', featured: true, isNew: true
+    badge: 'جديد', featured: true, isNew: true
   },
   {
     id: 2, name: 'سويت بانتس Driply', category: 'pants', categoryName: CATEGORY_NAMES.pants,
@@ -32,7 +32,7 @@ const products = [
     },
     sizes: ['M','L','XL','XXL'], colors: ['رمادي','أسود'],
     description: 'سويت بانتس سادة بقصة واسعة وخامة تقيلة، وسط أستك ورباط وجيوب جانبية.',
-    badge: 'جديد', badgeType: 'new', featured: true, isNew: true
+    badge: 'جديد', featured: true, isNew: true
   },
   {
     id: 3, name: 'طقم Driply (سويت شيرت + سويت بانتس)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
@@ -50,7 +50,7 @@ const products = [
     sizes: ['M','L','XL','XXL'],
     colors: ['أسود + رمادي','رمادي + رمادي','أسود + أسود','رمادي + أسود','نبيتي + رمادي','نبيتي + أسود'],
     description: 'الطقم الكامل: سويت شيرت كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
-    badge: 'شحن مجاني', badgeType: 'best', featured: true, isNew: true
+    badge: 'شحن مجاني · وفّر 99', featured: true, isNew: true
   }
 ];
 
@@ -68,31 +68,33 @@ function getFeaturedProducts() {
 }
 
 function formatPrice(price) {
-  return price.toLocaleString('ar-EG') + ' ج.م';
+  return Number(price).toLocaleString('en-US') + ' ج.م';
+}
+
+const COLOR_HEX = { 'أسود': '#0a0a0a', 'رمادي': '#b9b9b9', 'نبيتي': '#5e1222' };
+
+function swatchHtml(color) {
+  const parts = String(color).split('+').map(c => c.trim());
+  const dots = parts.map(c => `<span class="color-swatch" style="background:${COLOR_HEX[c] || '#ddd'}"></span>`).join('');
+  return parts.length > 1 ? `<span class="swatch-duo">${dots}</span>` : dots;
 }
 
 function createProductCard(product) {
-  const badgeHtml = product.badge
-    ? `<span class="product-badge ${product.badgeType === 'new' ? 'new' : product.badgeType === 'best' ? 'best' : ''}">${product.badge}</span>`
-    : '';
+  const alt = product.images[1] || product.image;
+  const sw = product.category === 'sets'
+    ? `<span style="font-size:12px;color:var(--mute)">${product.colors.length} تنسيقات ألوان</span>`
+    : product.colors.map(c => `<i style="background:${COLOR_HEX[c] || '#ddd'}" title="${c}"></i>`).join('');
   return `
-    <div class="product-card" data-id="${product.id}">
-      <div class="product-img-wrap">
-        ${badgeHtml}
-        <a href="product.html?id=${product.id}" class="product-img-link" aria-label="${product.name}">
-          <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy">
-        </a>
-        <div class="product-actions">
-          <a href="product.html?id=${product.id}" class="btn btn-primary"><i class="fas fa-ruler"></i> اختار المقاس</a>
-        </div>
+    <a class="card rv" href="product.html?id=${product.id}">
+      <div class="card-media">
+        ${product.badge ? `<span class="card-tag">${product.badge}</span>` : ''}
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <img class="alt" src="${alt}" alt="" loading="lazy">
       </div>
-      <div class="product-info">
-        <span class="product-category">${product.categoryName}</span>
-        <a href="product.html?id=${product.id}" class="product-name">${product.name}</a>
-        <div class="product-price">
-          <span class="price-current">${formatPrice(product.price)}</span>
-        </div>
+      <div class="card-info">
+        <span class="name">${product.name}</span>
+        <span class="price">${formatPrice(product.price)}</span>
       </div>
-    </div>
-  `;
+      <div class="card-sw">${sw}</div>
+    </a>`;
 }
