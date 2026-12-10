@@ -287,10 +287,18 @@ button{cursor:pointer;background:none;border:0}
   .menu-toggle{display:inline-flex}
   .hdr-in{grid-template-columns:auto 1fr auto}
   .logo{justify-self:center}
-  .hero-media{grid-template-columns:1fr}
-  .hero-media img:not(:first-child){display:none}
-  .split{grid-template-columns:1fr 1fr}
-  .split .tile:last-child{grid-column:1/-1;aspect-ratio:4/3}
+  .hero{height:auto;min-height:0;max-height:none}
+  .hero::after{display:none}
+  .hero-media{position:relative;grid-template-columns:1fr 1fr;gap:2px}
+  .hero-media img{aspect-ratio:3/4;height:auto}
+  .hero-media img:nth-child(3){display:none}
+  .hero-copy{position:relative;padding-top:28px}
+  .split .tile:last-child{aspect-ratio:3/4}
+  .split{grid-template-columns:1fr 1fr 1fr}
+  .tile-cap{inset-inline:10px;bottom:10px}
+  .tile-cap strong{font-size:15px}
+  .tile-cap span,.tile-cap i{display:none}
+  .pdp-gallery img{flex:0 0 72%}
   .pdp{grid-template-columns:1fr;padding-top:0}
   .pdp-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:2px;margin-inline:calc(var(--pad)*-1);scrollbar-width:none}
   .pdp-gallery::-webkit-scrollbar{display:none}

@@ -88,16 +88,16 @@ function updateQty(key, delta) {
   saveCart();
 }
 
-// "كمّل الطقم": لو معاه سويت شيرت من غير بنطلون (أو العكس) نقترح الطقم
+// "كمّل الطقم": لو معاه كرو نيك من غير بنطلون (أو العكس) نقترح الطقم
 function getUpsell() {
   const hasTop = cart.find(i => (getProductById(i.id) || {}).category === 'tops');
   const hasPants = cart.find(i => (getProductById(i.id) || {}).category === 'pants');
   if (cartHasSet() || (!hasTop && !hasPants)) return null;
   if (hasTop && hasPants && hasTop.qty === 1 && hasPants.qty === 1 && hasTop.size === hasPants.size) {
-    return { text: 'معاك سويت شيرت وسويت بانتس، يعني طقم! حوّلهم لطقم بـ1,399 ووفّر 99 ج.م والشحن مجاني.', action: 'merge', top: hasTop, pants: hasPants };
+    return { text: 'معاك كرو نيك وسويت بانتس، يعني طقم! حوّلهم لطقم بـ1,399 ووفّر 99 ج.م والشحن مجاني.', action: 'merge', top: hasTop, pants: hasPants };
   }
   if (hasTop && hasPants) return null;
-  return { text: hasTop ? 'كمّل الطقم بسويت بانتس: الطقم بـ1,399 بدل 1,498 والشحن مجاني.' : 'كمّل الطقم بسويت شيرت: الطقم بـ1,399 بدل 1,498 والشحن مجاني.', action: 'link' };
+  return { text: hasTop ? 'كمّل الطقم بسويت بانتس: الطقم بـ1,399 بدل 1,498 والشحن مجاني.' : 'كمّل الطقم بكرو نيك: الطقم بـ1,399 بدل 1,498 والشحن مجاني.', action: 'link' };
 }
 
 function applyUpsell() {

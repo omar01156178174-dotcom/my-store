@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>دليل المقاسات — Driply</title>
-<meta name="description" content="إزاي تختار مقاسك في Driply: سويت شيرت وسويت بانتس بقصة واسعة من M لـ XXL.">
+<meta name="description" content="إزاي تختار مقاسك في Driply: كرو نيك وسويت بانتس بقصة واسعة من M لـ XXL.">
 
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:site_name" content="Driply">
 <meta property="og:title" content="دليل المقاسات — Driply">
-<meta property="og:description" content="إزاي تختار مقاسك في Driply: سويت شيرت وسويت بانتس بقصة واسعة من M لـ XXL.">
+<meta property="og:description" content="إزاي تختار مقاسك في Driply: كرو نيك وسويت بانتس بقصة واسعة من M لـ XXL.">
 <meta property="og:image" content="https://driplyeg.com/images/look-black-gray.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="images/favicon.png">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="css/style.css?v=51">
+<link rel="stylesheet" href="css/style.css?v=55">
 
 </head>
 <body>
@@ -26,7 +26,7 @@
   <div class="wrap hdr-in">
     <nav class="hdr-nav" aria-label="القائمة">
       <a href="shop.html">تسوق الكل</a>
-      <a href="shop.html?cat=tops">سويت شيرت</a>
+      <a href="shop.html?cat=tops">كرو نيك</a>
       <a href="shop.html?cat=pants">سويت بانتس</a>
       <a href="shop.html?cat=sets">أطقم</a>
     </nav>
@@ -43,7 +43,7 @@
   <div class="drawer-h"><span>القائمة</span><button class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-xmark"></i></button></div>
   <div class="drawer-b menu-links">
     <a href="shop.html">تسوق الكل</a>
-    <a href="shop.html?cat=tops">سويت شيرت</a>
+    <a href="shop.html?cat=tops">كرو نيك</a>
     <a href="shop.html?cat=pants">سويت بانتس</a>
     <a href="shop.html?cat=sets">أطقم</a>
     <a href="size-guide.html">دليل المقاسات</a>
@@ -60,6 +60,7 @@
 <main class="wrap prose">
   <div class="phead"><h1>دليل المقاسات</h1></div>
   <p>كل القطع قصتها <strong>واسعة (Oversized)</strong>، والمقاسات من M لـ XXL.</p>
+  <button type="button" class="btn" data-size-calc>احسب مقاسك بطولك ووزنك</button>
   <h2>إزاي تختار</h2>
   <ul>
     <li>لو عايزها واسعة زي الصور: اختار مقاسك العادي.</li>
@@ -72,16 +73,31 @@
   <p style="color:var(--mute)">جدول القياسات (العرض والطول لكل مقاس) هيتضاف هنا قريب.</p>
 </main>
 
+<div class="success-modal" id="size-calc" role="dialog" aria-modal="true" aria-label="احسب مقاسك" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="success-modal-content" style="text-align:right">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">احسب مقاسك</h2><button type="button" class="icon-btn" aria-label="إغلاق" onclick="document.getElementById('size-calc').classList.remove('active')">✕</button></div>
+    <p style="margin:8px 0 16px">اكتب طولك ووزنك ونقولك المقاس المناسب.</p>
+    <form id="size-calc-form">
+      <div class="form-grid">
+        <div class="form-group"><label>الطول (سم)</label><input name="height" type="number" inputmode="numeric" placeholder="175" required></div>
+        <div class="form-group"><label>الوزن (كجم)</label><input name="weight" type="number" inputmode="numeric" placeholder="75" required></div>
+        <div class="form-group full"><label>بتحبها إزاي؟</label><select name="fit"><option value="normal">واسعة زي الصور</option><option value="closer">أظبط شوية</option><option value="bigger">أوسع كمان</option></select></div>
+      </div>
+      <button class="btn block" type="submit" style="margin-top:14px">اعرف مقاسي</button>
+    </form>
+    <div id="size-calc-out"></div>
+  </div>
+</div>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">
       <div>
         <a href="index.html" class="logo"><img src="images/logo.png" alt="Driply" width="96" height="24"></a>
-        <p style="max-width:360px">براند مصري للأساسيات التقيلة: سويت شيرت وسويت بانتس بقصات واسعة، معمولين يتلبسوا كل يوم.</p>
+        <p style="max-width:360px">براند مصري للأساسيات التقيلة: كرو نيك وسويت بانتس بقصات واسعة، معمولين يتلبسوا كل يوم.</p>
       </div>
       <div>
         <h4>تسوق</h4>
-        <ul><li><a href="shop.html?cat=tops">سويت شيرت</a></li><li><a href="shop.html?cat=pants">سويت بانتس</a></li><li><a href="shop.html?cat=sets">أطقم</a></li></ul>
+        <ul><li><a href="shop.html?cat=tops">كرو نيك</a></li><li><a href="shop.html?cat=pants">سويت بانتس</a></li><li><a href="shop.html?cat=sets">أطقم</a></li></ul>
       </div>
       <div>
         <h4>مساعدة</h4>
@@ -94,9 +110,9 @@
     </div>
   </div>
 </footer>
-<script src="js/products.js?v=51"></script>
-<script src="js/cart.js?v=51"></script>
-<script src="js/main.js?v=51"></script>
+<script src="js/products.js?v=55"></script>
+<script src="js/cart.js?v=55"></script>
+<script src="js/main.js?v=55"></script>
 
 </body>
 </html>
