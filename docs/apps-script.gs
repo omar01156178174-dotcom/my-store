@@ -42,6 +42,7 @@ function doPost(e) {
       'المجموع', 'الشحن', 'الخصم', 'كود الخصم', 'حالة الكود', 'الإجمالي', 'الدفع', 'محوّل من', 'صورة التحويل', 'ملاحظات', 'كود الطلب الجاي', 'الحالة'])
       .appendRow([new Date(), d.orderNum, d.name, "'" + d.phone, d.email, d.city, d.address, d.products,
         d.subtotal, d.shipping, d.discount, d.discountCode || '', codeStatus, d.total, d.payment, d.senderRef || '', proofUrl, d.notes || '', d.nextCode || '', 'جديد']);
+    notify_(d, proofUrl, codeStatus);
     if (d.nextCode) {
       const exp = new Date(Date.now() + CODE_DAYS * 864e5);
       sheet_('Codes', ['الكود', 'الموبايل', 'من طلب', 'اتعمل', 'ينتهي', 'اتستخدم في'])
@@ -50,6 +51,34 @@ function doPost(e) {
     return out_({ ok: true });
   } finally {
     lock.releaseLock();
+  }
+}
+
+// إشعار على الموبايل: إيميل لصاحب الشيت، وتطبيق Gmail بيطلّع إشعار
+function notify_(d, proofUrl, codeStatus) {
+  try {
+    const to = Session.getEffectiveUser().getEmail();
+    const subject = '🛒 طلب جديد ' + d.orderNum + ' — ' + d.total + ' — ' + d.name;
+    const body = [
+      'رقم الطلب: ' + d.orderNum,
+      'الاسم: ' + d.name,
+      'الموبايل: ' + d.phone,
+      'العنوان: ' + d.city + ' - ' + d.address,
+      '',
+      d.products,
+      '',
+      'الشحن: ' + (Number(d.shipping) === 0 ? 'مجاني' : d.shipping + ' ج.م'),
+      d.discountCode ? 'كود الخصم: ' + d.discountCode + ' (' + codeStatus + ')' : '',
+      'الإجمالي: ' + d.total,
+      'الدفع: ' + d.payment + (d.senderRef ? ' (من: ' + d.senderRef + ')' : ''),
+      proofUrl ? 'صورة التحويل: ' + proofUrl : '',
+      d.notes ? 'ملاحظات: ' + d.notes : '',
+      '',
+      'كلّم العميل على واتساب: https://wa.me/2' + String(d.phone).replace(/^0/, '0')
+    ].filter(function (x) { return x !== ''; }).join('\n');
+    MailApp.sendEmail(to, subject, body);
+  } catch (err) {
+    console.error('notify failed', err);
   }
 }
 
