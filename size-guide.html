@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="css/style.css?v=54">
+<link rel="stylesheet" href="css/style.css?v=55">
 
 </head>
 <body>
@@ -60,6 +60,7 @@
 <main class="wrap prose">
   <div class="phead"><h1>دليل المقاسات</h1></div>
   <p>كل القطع قصتها <strong>واسعة (Oversized)</strong>، والمقاسات من M لـ XXL.</p>
+  <button type="button" class="btn" data-size-calc>احسب مقاسك بطولك ووزنك</button>
   <h2>إزاي تختار</h2>
   <ul>
     <li>لو عايزها واسعة زي الصور: اختار مقاسك العادي.</li>
@@ -72,6 +73,21 @@
   <p style="color:var(--mute)">جدول القياسات (العرض والطول لكل مقاس) هيتضاف هنا قريب.</p>
 </main>
 
+<div class="success-modal" id="size-calc" role="dialog" aria-modal="true" aria-label="احسب مقاسك" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="success-modal-content" style="text-align:right">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">احسب مقاسك</h2><button type="button" class="icon-btn" aria-label="إغلاق" onclick="document.getElementById('size-calc').classList.remove('active')">✕</button></div>
+    <p style="margin:8px 0 16px">اكتب طولك ووزنك ونقولك المقاس المناسب.</p>
+    <form id="size-calc-form">
+      <div class="form-grid">
+        <div class="form-group"><label>الطول (سم)</label><input name="height" type="number" inputmode="numeric" placeholder="175" required></div>
+        <div class="form-group"><label>الوزن (كجم)</label><input name="weight" type="number" inputmode="numeric" placeholder="75" required></div>
+        <div class="form-group full"><label>بتحبها إزاي؟</label><select name="fit"><option value="normal">واسعة زي الصور</option><option value="closer">أظبط شوية</option><option value="bigger">أوسع كمان</option></select></div>
+      </div>
+      <button class="btn block" type="submit" style="margin-top:14px">اعرف مقاسي</button>
+    </form>
+    <div id="size-calc-out"></div>
+  </div>
+</div>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">
@@ -94,9 +110,9 @@
     </div>
   </div>
 </footer>
-<script src="js/products.js?v=54"></script>
-<script src="js/cart.js?v=54"></script>
-<script src="js/main.js?v=54"></script>
+<script src="js/products.js?v=55"></script>
+<script src="js/cart.js?v=55"></script>
+<script src="js/main.js?v=55"></script>
 
 </body>
 </html>

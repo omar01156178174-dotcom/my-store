@@ -178,3 +178,53 @@ document.addEventListener('DOMContentLoaded', () => {
   initSignup();
   initReveal();
 });
+
+// ===== حاسبة المقاس (تقريبية، من غير AI) =====
+// عدّل الأرقام دي لما تبقى معاك قياسات القطع الحقيقية.
+// كل مقاس: أقصى وزن (كجم) وأقصى طول (سم) بيناسبه بالقصة الواسعة.
+const SIZE_RULES = [
+  { size: 'M',   maxWeight: 70,  maxHeight: 175 },
+  { size: 'L',   maxWeight: 82,  maxHeight: 181 },
+  { size: 'XL',  maxWeight: 95,  maxHeight: 188 },
+  { size: 'XXL', maxWeight: 999, maxHeight: 999 }
+];
+
+function recommendSize(height, weight, fit) {
+  const byW = SIZE_RULES.findIndex(r => weight <= r.maxWeight);
+  const byH = SIZE_RULES.findIndex(r => height <= r.maxHeight);
+  let i = Math.max(byW, byH);
+  if (fit === 'bigger') i += 1;
+  if (fit === 'closer') i -= 1;
+  i = Math.max(0, Math.min(SIZE_RULES.length - 1, i));
+  const edge = (weight > SIZE_RULES[Math.max(byW, 0)].maxWeight - 3) || (height > SIZE_RULES[Math.max(byH, 0)].maxHeight - 2);
+  return { size: SIZE_RULES[i].size, edge };
+}
+
+function initSizeCalc() {
+  document.querySelectorAll('[data-size-calc]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('size-calc').classList.add('active');
+  }));
+  const form = document.getElementById('size-calc-form');
+  if (!form) return;
+  const out = document.getElementById('size-calc-out');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const h = parseInt(form.height.value, 10), w = parseInt(form.weight.value, 10);
+    if (!(h >= 140 && h <= 215) || !(w >= 40 && w <= 180)) { out.innerHTML = '<p style="color:var(--err)">اكتب طولك بالسنتي (140–215) ووزنك بالكيلو (40–180).</p>'; return; }
+    const r = recommendSize(h, w, form.fit.value);
+    out.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ink);padding:16px;margin-top:16px">
+        <div><div style="font-size:12px;color:var(--mute)">المقاس المقترح</div><div style="font-size:13px;margin-top:4px">${r.edge ? 'إنت على الحد بين مقاسين، فلو شاكك كلمنا واتساب.' : 'بالقصة الواسعة زي الصور.'}</div></div>
+        <strong class="lat" style="font-size:34px">${r.size}</strong>
+      </div>
+      ${document.getElementById('sizes-container') ? `<button type="button" class="btn block" style="margin-top:10px" id="use-size">اختار ${r.size}</button>` : ''}
+      <p style="font-size:12px;color:var(--mute);margin-top:10px">ده اقتراح تقريبي حسب الطول والوزن. ولو المقاس طلع مش مظبوط، بنستبدله خلال 7 أيام.</p>`;
+    const use = document.getElementById('use-size');
+    if (use) use.addEventListener('click', () => {
+      const btn = document.querySelector(`.size-option[data-v="${r.size}"]`);
+      if (btn) btn.click();
+      document.getElementById('size-calc').classList.remove('active');
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', initSizeCalc);
