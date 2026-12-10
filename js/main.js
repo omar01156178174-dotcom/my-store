@@ -156,7 +156,9 @@ function initSignup() {
     btn.disabled = true;
     try {
       await fetch(SHEETS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ type: 'signup', phone, source: location.pathname }) });
+        // بيتبعت بنفس شكل الطلب عشان يوصل الشيت والبوت من غير تعديل في Apps Script
+        body: JSON.stringify({ type: 'signup', orderNum: 'تسجيل', name: '🔔 تسجيل للدروب الجاي', phone, email: '', city: '-', address: '-',
+          products: '(مش طلب) عايز يعرف لما الدروب الجاي ينزل', total: '-', payment: '-', notes: 'ابعتله واتساب أول ما الدروب ينزل', senderRef: '', proofBase64: '', proofMime: '' }) });
     } catch (err) {}
     localStorage.setItem('driply-signed-up', '1');
     form.innerHTML = '<p style="font-size:15px">تمام! هنبعتلك على واتساب أول ما الدروب الجاي ينزل.</p>';

@@ -49,7 +49,7 @@ function checkCodeRemote(code) {
     const done = r => { delete window[cb]; s.remove(); resolve(r); };
     window[cb] = r => done(r);
     s.onerror = () => done(null);
-    setTimeout(() => done(null), 8000);
+    setTimeout(() => done(null), 4000);
     s.src = `${SHEETS_URL}?action=check&code=${encodeURIComponent(code)}&callback=${cb}`;
     document.head.appendChild(s);
   });
@@ -72,19 +72,33 @@ async function applyCode() {
     msg.textContent = `✓ اتطبق خصم ${formatPrice(verifiedDiscount.amount)}`;
   } else if (r) {
     msg.textContent = r.reason || 'الكود ده مش صالح أو اتستخدم قبل كده.';
+  } else if (isWellFormedCode(code)) {
+    // الشيت مش بيرد على التحقق: نطبق الخصم ونكتب الكود في الطلب، وعمر بيراجعه وهو بيأكد
+    verifiedDiscount = { code, amount: DISCOUNT_VALUE, manual: true };
+    msg.textContent = `✓ اتطبق خصم ${formatPrice(DISCOUNT_VALUE)} (هنأكد الكود لما نكلمك)`;
   } else {
-    msg.textContent = 'مقدرناش نتأكد من الكود دلوقتي. هيتبعت مع طلبك وهنراجعه لما نكلمك.';
+    msg.textContent = 'الكود ده مش صحيح.';
   }
   renderCheckoutSummary();
 }
 
+// الكود: DR- + 4 حروف عشوائية + حرف تحقق (عشان الأكواد المتألفة تترفض)
+const CODE_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function codeCheckChar(body) {
+  let h = 7;
+  for (const ch of 'DRP' + body) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+  return CODE_ABC[h % CODE_ABC.length];
+}
+function isWellFormedCode(code) {
+  const m = /^DR-([A-Z2-9]{4})([A-Z2-9])$/.exec(code);
+  return !!m && codeCheckChar(m[1]) === m[2];
+}
 function makeNextCode() {
-  const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  let s = '';
-  const arr = new Uint32Array(5);
+  let body = '';
+  const arr = new Uint32Array(4);
   (window.crypto || window.msCrypto).getRandomValues(arr);
-  arr.forEach(n => { s += abc[n % abc.length]; });
-  return 'DR-' + s;
+  arr.forEach(n => { body += CODE_ABC[n % CODE_ABC.length]; });
+  return 'DR-' + body + codeCheckChar(body);
 }
 
 function compressProofImage(file) {
@@ -186,7 +200,14 @@ async function submitOrder(e) {
     products: productsStr,
     subtotal: t.subtotal, shipping: t.shipping, discount: t.discount,
     discountCode: typedCode, discountVerified: !!verifiedDiscount,
-    total: formatPrice(t.total), payment, notes: v('inp-notes'), orderNum, senderRef,
+    total: formatPrice(t.total), payment, orderNum, senderRef,
+    // بيانات الكود بتتكتب في الملاحظات عشان تظهر في الشيت والبوت مع الـ Apps Script الحالي
+    notes: [
+      v('inp-notes'),
+      t.shipping === 0 ? 'الشحن: مجاني' : 'الشحن: ' + formatPrice(t.shipping),
+      typedCode ? `كود خصم: ${typedCode}${t.discount ? ' (−' + formatPrice(t.discount) + (verifiedDiscount && verifiedDiscount.manual ? '، راجع إنه متستخدمش قبل كده' : '') + ')' : ' (مش متطبق)'}` : '',
+      'كود الطلب الجاي اللي اتدى للعميل: ' + nextCode
+    ].filter(Boolean).join(' | '),
     nextCode,
     proofBase64: uploadedProof ? uploadedProof.base64 : '', proofMime: uploadedProof ? uploadedProof.mimeType : ''
   };
