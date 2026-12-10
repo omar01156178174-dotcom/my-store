@@ -1,4 +1,27 @@
-let cart = JSON.parse(localStorage.getItem('store-cart')) || [];
+// الشحن: ثابت لكل المحافظات، ومجاني لو السلة فيها طقم
+const SHIPPING_FEE = 50;
+
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('store-cart')) || []; } catch (e) { cart = []; }
+// نشيل أي منتج مبقاش موجود ونحدّث السعر من الكتالوج (عشان السلال القديمة)
+cart = cart.filter(item => getProductById(item.id)).map(item => {
+  const p = getProductById(item.id);
+  return Object.assign({}, item, { name: p.name, price: p.price });
+});
+localStorage.setItem('store-cart', JSON.stringify(cart));
+
+function cartHasSet(items) {
+  return (items || cart).some(item => {
+    const p = getProductById(item.id);
+    return p && p.category === 'sets';
+  });
+}
+
+function getShippingCost(items) {
+  items = items || cart;
+  if (!items.length) return 0;
+  return cartHasSet(items) ? 0 : SHIPPING_FEE;
+}
 
 function saveCart() {
   localStorage.setItem('store-cart', JSON.stringify(cart));
@@ -63,7 +86,7 @@ function renderCart() {
       <div class="empty-cart">
         <i class="fas fa-shopping-cart"></i>
         <h3>سلتك فارغة!</h3>
-        <p>لم تضف أي منتجات بعد. ابدأ التسوق الآن!</p>
+        <p>لسه مضفتش أي حاجة. ابدأ التسوق دلوقتي!</p>
         <a href="shop.html" class="btn btn-primary"><i class="fas fa-store"></i> تسوق الآن</a>
       </div>`;
   } else {
@@ -94,7 +117,7 @@ function renderCart() {
 
 function updateSummary() {
   const subtotal = getCartTotal();
-  const shipping = subtotal > 0 ? (subtotal >= 500 ? 0 : 50) : 0;
+  const shipping = getShippingCost();
   const total = subtotal + shipping;
   const el = id => document.getElementById(id);
   if (el('summary-subtotal')) el('summary-subtotal').textContent = formatPrice(subtotal);
