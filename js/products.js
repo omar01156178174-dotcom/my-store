@@ -1,42 +1,55 @@
 // منتجات Driply — الأسعار الرسمية لأول دفعة
 // ملاحظة: الصور الحالية مؤقتة لحد ما تتصور القطع الحقيقية.
 const CATEGORY_NAMES = {
-  tops: 'هوديز وسويت شيرت',
+  tops: 'سويت شيرت',
   pants: 'سويت بانتس',
   sets: 'أطقم'
 };
 
 const products = [
   {
-    id: 1, name: 'هودي Driply أوفرسايز', category: 'tops', categoryName: CATEGORY_NAMES.tops,
+    id: 1, name: 'سويت شيرت Driply كرو نيك', category: 'tops', categoryName: CATEGORY_NAMES.tops,
     price: 799,
-    image: 'images/hoodie-black.jpg',
-    images: ['images/hoodie-black.jpg', 'images/hoodie-grey.jpg', 'images/hoodie-navy.jpg'],
+    image: 'images/crew-black.jpg',
+    images: ['images/crew-black.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg'],
     colorImages: {
-      'أسود': 'images/hoodie-black.jpg',
-      'رمادي': 'images/hoodie-grey.jpg',
-      'كحلي': 'images/hoodie-navy.jpg'
+      'أسود': 'images/crew-black.jpg',
+      'رمادي': 'images/crew-gray.jpg',
+      'نبيتي': 'images/crew-burgundy.jpg'
     },
-    sizes: ['M','L','XL','XXL'], colors: ['أسود','رمادي','كحلي'],
-    description: 'هودي سادة بقصة أوفرسايز وخامة تقيلة للشتا، بهود وجيب كنغر. البراند على التيكيت والتغليف.',
+    sizes: ['M','L','XL','XXL'], colors: ['أسود','رمادي','نبيتي'],
+    description: 'سويت شيرت سادة رقبة كرو نيك بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
     badge: 'جديد', badgeType: 'new', featured: true, isNew: true
   },
   {
     id: 2, name: 'سويت بانتس Driply', category: 'pants', categoryName: CATEGORY_NAMES.pants,
     price: 699,
-    image: 'images/sweatpants-placeholder.svg',
-    images: ['images/sweatpants-placeholder.svg'],
-    sizes: ['M','L','XL','XXL'], colors: ['أسود','رمادي'],
-    description: 'سويت بانتس سادة بخامة تقيلة ووسط أستك ورباط، مريح طول اليوم.',
+    image: 'images/pants-gray.jpg',
+    images: ['images/pants-gray.jpg', 'images/pants-black.jpg'],
+    colorImages: {
+      'رمادي': 'images/pants-gray.jpg',
+      'أسود': 'images/pants-black.jpg'
+    },
+    sizes: ['M','L','XL','XXL'], colors: ['رمادي','أسود'],
+    description: 'سويت بانتس سادة بقصة واسعة وخامة تقيلة، وسط أستك ورباط وجيوب جانبية.',
     badge: 'جديد', badgeType: 'new', featured: true, isNew: true
   },
   {
-    id: 3, name: 'طقم Driply (هودي + سويت بانتس)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
+    id: 3, name: 'طقم Driply (سويت شيرت + سويت بانتس)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
     price: 1399,
-    image: 'images/hero-streetwear.jpg',
-    images: ['images/hero-streetwear.jpg', 'images/hoodie-black.jpg', 'images/sweatpants-placeholder.svg'],
-    sizes: ['M','L','XL','XXL'], colors: ['أسود','رمادي'],
-    description: 'الطقم الكامل: هودي أوفرسايز + سويت بانتس. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
+    image: 'images/look-black-gray.jpg',
+    images: ['images/look-black-gray.jpg', 'images/look-gray-gray.jpg', 'images/look-black-black.jpg', 'images/look-gray-black.jpg', 'images/look-burgundy-gray.jpg', 'images/look-burgundy-black.jpg'],
+    colorImages: {
+      'أسود + رمادي': 'images/look-black-gray.jpg',
+      'رمادي + رمادي': 'images/look-gray-gray.jpg',
+      'أسود + أسود': 'images/look-black-black.jpg',
+      'رمادي + أسود': 'images/look-gray-black.jpg',
+      'نبيتي + رمادي': 'images/look-burgundy-gray.jpg',
+      'نبيتي + أسود': 'images/look-burgundy-black.jpg'
+    },
+    sizes: ['M','L','XL','XXL'],
+    colors: ['أسود + رمادي','رمادي + رمادي','أسود + أسود','رمادي + أسود','نبيتي + رمادي','نبيتي + أسود'],
+    description: 'الطقم الكامل: سويت شيرت كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
     badge: 'شحن مجاني', badgeType: 'best', featured: true, isNew: true
   }
 ];
