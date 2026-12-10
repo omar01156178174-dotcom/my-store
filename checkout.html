@@ -2,80 +2,73 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>إتمام الطلب — Driply</title>
 <meta name="description" content="إتمام الطلب - Driply">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<title>إتمام الطلب - Driply</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:site_name" content="Driply">
+<meta property="og:title" content="إتمام الطلب — Driply">
+<meta property="og:description" content="إتمام الطلب - Driply">
+<meta property="og:image" content="https://driplyeg.com/images/look-black-gray.jpg">
+<meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css?v=50">
+
 </head>
 <body>
-<div class="top-bar">🚚 <span>شحن مجاني على أي طقم</span> · الدفع عند الاستلام لكل محافظات مصر</div>
-<nav class="navbar">
-  <div class="container">
-    <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo" aria-label="Driply">
-        <img src="images/logo.png" alt="Driply" class="brand-logo-img">
-      </a>
-      <div class="navbar-actions">
-        <a href="cart.html" class="nav-icon-btn">
-          <i class="fas fa-shopping-cart"></i>
-          <span class="cart-badge cart-count">0</span>
-        </a>
-      </div>
+<div class="announce">شحن مجاني على أي طقم · الدفع عند الاستلام لكل المحافظات · استبدال المقاس خلال 7 أيام</div>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <nav class="hdr-nav" aria-label="القائمة">
+      <a href="shop.html">تسوق الكل</a>
+      <a href="shop.html?cat=tops">سويت شيرت</a>
+      <a href="shop.html?cat=pants">سويت بانتس</a>
+      <a href="shop.html?cat=sets">أطقم</a>
+    </nav>
+    <button class="icon-btn menu-toggle" data-open="menu-drawer" aria-label="القائمة"><i class="fas fa-bars"></i></button>
+    <a href="index.html" class="logo" aria-label="Driply"><img src="images/logo.png" alt="Driply" width="96" height="26"></a>
+    <div class="hdr-act">
+      <a class="icon-btn" href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+      <button class="icon-btn" data-open="cart-drawer" aria-label="السلة"><i class="fas fa-bag-shopping"></i><span class="cart-count">0</span></button>
     </div>
   </div>
-</nav>
-
-<div class="page-header">
-  <div class="container">
-    <h1>إتمام الطلب</h1>
-    <div class="breadcrumb">
-      <a href="index.html">الرئيسية</a>
-      <i class="fas fa-chevron-left" style="font-size:0.7rem"></i>
-      <a href="cart.html">السلة</a>
-      <i class="fas fa-chevron-left" style="font-size:0.7rem"></i>
-      <span>الدفع</span>
-    </div>
+</header>
+<div class="scrim"></div>
+<aside class="drawer right" id="menu-drawer" aria-label="القائمة">
+  <div class="drawer-h"><span>القائمة</span><button class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-xmark"></i></button></div>
+  <div class="drawer-b menu-links">
+    <a href="shop.html">تسوق الكل</a>
+    <a href="shop.html?cat=tops">سويت شيرت</a>
+    <a href="shop.html?cat=pants">سويت بانتس</a>
+    <a href="shop.html?cat=sets">أطقم</a>
+    <a href="size-guide.html">دليل المقاسات</a>
+    <a href="policy.html">الاستبدال والشحن</a>
+    <a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener">كلمنا واتساب</a>
   </div>
-</div>
+</aside>
+<aside class="drawer left" id="cart-drawer" aria-label="السلة">
+  <div class="drawer-h"><span>السلة (<span id="mini-cart-count">0</span>)</span><button class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-xmark"></i></button></div>
+  <div class="drawer-b" id="mini-cart-body"></div>
+  <div class="drawer-f" id="mini-cart-foot"></div>
+</aside>
 
-<section class="checkout-page">
-  <div class="container">
-    <form id="checkout-form">
-    <div class="checkout-layout">
-      <div class="checkout-form-section">
-        <div class="checkout-step">
-          <div class="step-header">
-            <div class="step-num">1</div>
-            <h3>بيانات الشحن</h3>
-          </div>
-          <div class="step-body">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>الاسم الأول *</label>
-                <input id="inp-firstname" type="text" placeholder="محمد" required>
-              </div>
-              <div class="form-group">
-                <label>الاسم الأخير *</label>
-                <input id="inp-lastname" type="text" placeholder="أحمد" required>
-              </div>
-              <div class="form-group">
-                <label>رقم الهاتف *</label>
-                <input id="inp-phone" type="tel" placeholder="01xxxxxxxxx" required>
-              </div>
-              <div class="form-group">
-                <label>البريد الإلكتروني</label>
-                <input id="inp-email" type="email" placeholder="example@email.com">
-              </div>
-              <div class="form-group">
-                <label>المحافظة *</label>
-                <select id="inp-gov" required>
-                  <option value="">اختر المحافظة</option>
+<main class="wrap">
+  <div class="phead"><div class="crumbs"><a href="cart.html">السلة</a> / إتمام الطلب</div><h1>إتمام الطلب</h1></div>
+  <form id="checkout-form" class="co" novalidate>
+    <div>
+      <div class="co-step">
+        <h3><span>1</span> بيانات التوصيل</h3>
+        <div class="form-grid">
+          <div class="form-group"><label for="inp-firstname">الاسم الأول *</label><input id="inp-firstname" autocomplete="given-name" required></div>
+          <div class="form-group"><label for="inp-lastname">الاسم الأخير *</label><input id="inp-lastname" autocomplete="family-name" required></div>
+          <div class="form-group"><label for="inp-phone">رقم الموبايل *</label><input id="inp-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right" required></div>
+          <div class="form-group"><label for="inp-email">الإيميل (اختياري)</label><input id="inp-email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+          <div class="form-group"><label for="inp-gov">المحافظة *</label><select id="inp-gov" required><option value="">اختر المحافظة</option>
                   <option>القاهرة</option>
                   <option>الجيزة</option>
                   <option>الإسكندرية</option>
@@ -103,487 +96,88 @@
                   <option>شمال سيناء</option>
                   <option>مطروح</option>
                   <option>الوادي الجديد</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>المدينة / المنطقة *</label>
-                <input id="inp-city" type="text" placeholder="المدينة" required>
-              </div>
-              <div class="form-group full-width">
-                <label>العنوان بالتفصيل *</label>
-                <input id="inp-address" type="text" placeholder="اسم الشارع، رقم المبنى، الشقة" required>
-              </div>
-              <div class="form-group full-width">
-                <label>ملاحظات إضافية</label>
-                <textarea id="inp-notes" rows="3" placeholder="أي تعليمات خاصة للتوصيل..."></textarea>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="checkout-step" style="border-top:1px solid #eee">
-          <div class="step-header">
-            <div class="step-num">2</div>
-            <h3>طريقة الدفع</h3>
-          </div>
-          <div class="step-body">
-            <div class="payment-methods">
-              <label class="payment-method selected">
-                <input type="radio" name="payment" value="الدفع عند الاستلام" checked>
-                <span class="payment-icon">💵</span>
-                <div class="payment-method-info">
-                  <strong>الدفع عند الاستلام</strong>
-                  <span>ادفع نقداً عند وصول الطلب لبابك</span>
-                </div>
-              </label>
-              <label class="payment-method">
-                <input type="radio" name="payment" value="فودافون كاش / انستا باي">
-                <span class="payment-icon">📱</span>
-                <div class="payment-method-info">
-                  <strong>فودافون كاش / انستا باي</strong>
-                  <span>تحويل مباشر ورفع صورة إيصال الدفع</span>
-                </div>
-              </label>
-            </div>
-
-            <div id="payment-proof-box" style="display:none;margin-top:18px;padding:18px;background:#f8fafc;border:1.5px solid #111111;border-radius:10px;">
-              <div style="font-weight:800;color:#111111;margin-bottom:8px;font-size:0.95rem;">
-                <i class="fas fa-receipt" style="margin-left:6px;"></i> بيانات إثبات الدفع
-              </div>
-              <div id="instapay-info-banner" style="background:#111111;color:#fff;padding:12px 14px;border-radius:8px;font-size:0.86rem;margin-bottom:14px;line-height:1.7;">
-                حوّل إجمالي الطلب عبر <strong>InstaPay / المحفظة</strong> ثم ارفع صورة التحويل (سكرين شوت) بالأسفل لتأكيد طلبك فوراً.
-              </div>
-              <div class="form-group" style="margin-bottom:14px;">
-                <label for="inp-sender-ref">الحساب أو الرقم المحوّل منه *</label>
-                <input id="inp-sender-ref" type="text" placeholder="مثال: name@instapay أو 010xxxxxxxx">
-              </div>
-              <div class="form-group">
-                <label for="inp-proof-file">صورة إثبات التحويل (سكرين شوت) *</label>
-                <input id="inp-proof-file" type="file" accept="image/*" style="display:none;">
-                <button type="button" id="proof-upload-btn" class="btn btn-outline" style="width:100%;justify-content:center;background:#fff;">
-                  <i class="fas fa-cloud-upload-alt"></i> اختر صورة التحويل من موبايلك
-                </button>
-                <div id="proof-preview-wrap" style="display:none;margin-top:12px;text-align:center;background:#fff;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
-                  <img id="proof-preview-img" src="" alt="معاينة إثبات الدفع" style="max-height:190px;border-radius:6px;margin:0 auto 8px;display:block;">
-                  <div id="proof-file-name" style="font-size:0.8rem;color:#555;margin-bottom:6px;"></div>
-                  <button type="button" id="proof-remove-btn" style="background:none;border:none;color:#dc2626;font-size:0.82rem;font-weight:700;cursor:pointer;">
-                    <i class="fas fa-trash"></i> تغيير الصورة
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="step-body">
-          <button type="submit" class="btn btn-primary place-order-btn" id="place-order-btn">
-            <i class="fas fa-check-circle"></i> تأكيد الطلب
-          </button>
+                </select></div>
+          <div class="form-group"><label for="inp-city">المدينة / المنطقة *</label><input id="inp-city" autocomplete="address-level2" required></div>
+          <div class="form-group full"><label for="inp-address">العنوان بالتفصيل *</label><input id="inp-address" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، الشقة" required></div>
+          <div class="form-group full"><label for="inp-notes">ملاحظات (اختياري)</label><textarea id="inp-notes" rows="2" placeholder="علامة مميزة، ميعاد مناسب للتوصيل..."></textarea></div>
         </div>
       </div>
-
-      <div class="order-summary">
-        <div class="order-summary-header">ملخص طلبك</div>
-        <div class="order-summary-body">
-          <div id="checkout-items-list" style="margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid #eee;font-size:0.9rem"></div>
-          <div class="summary-row"><span>المجموع الجزئي</span><span id="summary-subtotal">--</span></div>
-          <div class="summary-row"><span>الشحن</span><span id="summary-shipping">--</span></div>
-          <div class="summary-row total"><span>الإجمالي</span><span id="checkout-total">--</span></div>
-          <div style="margin-top:20px;padding:15px;background:#f8f8f8;border-radius:8px;font-size:0.82rem;color:#666">
-            <i class="fas fa-user-shield" style="color:#111"></i> بياناتك بنستخدمها لتوصيل الطلب بس ومش بنشاركها مع حد. <a href="policy.html" style="text-decoration:underline">سياسة الاستبدال والخصوصية</a>
+      <div class="co-step">
+        <h3><span>2</span> طريقة الدفع</h3>
+        <div class="payment-methods">
+          <label class="payment-method"><input type="radio" name="payment" value="الدفع عند الاستلام" checked><div><strong>الدفع عند الاستلام</strong><span>كاش لما الطلب يوصلك</span></div></label>
+          <label class="payment-method"><input type="radio" name="payment" value="فودافون كاش / انستا باي"><div><strong>فودافون كاش / إنستاباي</strong><span>حوّل وارفع صورة التحويل</span></div></label>
+        </div>
+        <div id="payment-proof-box" class="proof" style="display:none">
+          <div id="instapay-info-banner" class="proof-info"></div>
+          <div class="form-group" style="margin-bottom:12px"><label for="inp-sender-ref">الرقم أو الحساب اللي حوّلت منه *</label><input id="inp-sender-ref" placeholder="010xxxxxxxx أو name@instapay"></div>
+          <input id="inp-proof-file" type="file" accept="image/*" hidden>
+          <button type="button" id="proof-upload-btn" class="btn ghost block" style="display:flex">ارفع صورة التحويل</button>
+          <div id="proof-preview-wrap" style="display:none;text-align:center">
+            <img id="proof-preview-img" src="" alt="صورة التحويل" style="max-height:180px;margin:0 auto 8px">
+            <button type="button" id="proof-remove-btn" class="link" style="font-size:12px">غيّر الصورة</button>
           </div>
         </div>
+      </div>
+      <div class="co-step" style="border-bottom:0">
+        <button type="submit" class="btn block" id="place-order-btn">تأكيد الطلب</button>
+        <p class="co-note">مش هتدفع حاجة دلوقتي لو اخترت الدفع عند الاستلام. هنكلمك نأكد الطلب قبل الشحن. بياناتك بنستخدمها للتوصيل بس (<a class="link" href="policy.html">الخصوصية والاستبدال</a>).</p>
       </div>
     </div>
-    </form>
-  </div>
-</section>
-
-<div class="success-modal" id="success-modal">
+    <aside class="panel co-summary">
+      <h3>طلبك</h3>
+      <div class="co-items" id="checkout-items-list"></div>
+      <div style="display:flex;gap:6px;margin:16px 0 4px">
+        <input id="inp-code" placeholder="كود خصم" aria-label="كود خصم" dir="ltr" style="flex:1;height:44px;border:1px solid #cfcfcf;padding:0 12px;text-transform:uppercase;background:#fff">
+        <button type="button" id="apply-code" class="btn" style="height:44px;padding:0 18px">طبّق</button>
+      </div>
+      <div id="code-msg" style="font-size:12px;color:var(--mute);min-height:18px;margin-bottom:8px"></div>
+      <div id="summary-rows"></div>
+      <div style="display:none" id="mobile-total"></div>
+    </aside>
+  </form>
+</main>
+<div class="success-modal" id="success-modal" role="dialog" aria-modal="true">
   <div class="success-modal-content">
-    <div class="success-icon"><i class="fas fa-check"></i></div>
-    <h2>طلبك اتبعت! 🎉</h2>
-    <p>شكرًا لثقتك في Driply. هنكلمك على رقمك نأكد الطلب وميعاد التوصيل. ولو عايز تأكيد أسرع، ابعتلنا الطلب على واتساب.</p>
-    <div class="order-number">
-      <strong>رقم الطلب: </strong>
-      <span id="order-number-display">#000000</span>
+    <div class="lat" style="font-size:11px;color:var(--mute)">Order received</div>
+    <h2>طلبك وصلنا 🖤</h2>
+    <p>هنكلمك على رقمك نأكد الطلب وميعاد التوصيل. ولو عايز تأكيد أسرع، ابعتلنا الطلب على واتساب.</p>
+    <div class="order-number">رقم الطلب: <span id="order-number-display">#000000</span></div>
+    <div style="border:1px dashed var(--ink);padding:14px;margin-bottom:16px">
+      <div style="font-size:13px;margin-bottom:6px">هدية ليك: خصم 100 ج.م على طلبك الجاي</div>
+      <div style="display:flex;justify-content:center;gap:10px;align-items:center"><strong id="next-code" class="lat" style="font-size:18px"></strong><button type="button" id="copy-next" class="link" style="font-size:12px">نسخ</button></div>
+      <div style="font-size:11px;color:var(--mute);margin-top:6px">على طلبات من 1,200 ج.م · صالح 30 يوم · مرة واحدة</div>
     </div>
-    <a id="success-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;background:#16a34a">
-      <i class="fab fa-whatsapp"></i> ابعت الطلب على واتساب
-    </a>
-    <button id="success-btn" class="btn btn-outline" style="width:100%;justify-content:center">
-      <i class="fas fa-home"></i> العودة للرئيسية
-    </button>
+    <a id="success-wa-btn" href="#" target="_blank" rel="noopener" class="btn block">ابعت الطلب على واتساب</a>
+    <button id="success-btn" type="button" class="btn ghost block">رجوع للرئيسية</button>
   </div>
 </div>
 
-<script src="js/products.js?v=48"></script>
-<script src="js/cart.js?v=48"></script>
-<script src="js/main.js?v=48"></script>
-<script>
-const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbz2zuzyjpkHQtUc_-jSHu1WLaxb9txTqATGe_-eRVXTfEoWowcll7FALwx4di-w_gbF/exec';
-const WALLET_NUMBER = '01017535072';
-const INSTAPAY_ADDRESS = 'omar5072mohamed@instapay';
-// رقم واتساب استقبال الطلبات (بصيغة دولية من غير +)
-const ORDER_WHATSAPP_NUMBER = '201017535072';
-let uploadedProof = null;
-
-function compressProofImage(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-      const img = new Image();
-      img.onload = function() {
-        const maxDim = 800;
-        let w = img.width;
-        let h = img.height;
-        if (w > maxDim || h > maxDim) {
-          if (w >= h) {
-            h = Math.round((h * maxDim) / w);
-            w = maxDim;
-          } else {
-            w = Math.round((w * maxDim) / h);
-            h = maxDim;
-          }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
-        resolve({
-          dataUrl: dataUrl,
-          base64: dataUrl.split(',')[1],
-          mimeType: 'image/jpeg',
-          name: file.name || 'receipt.jpg'
-        });
-      };
-      img.onerror = reject;
-      img.src = ev.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function renderCheckoutSummary() {
-  let cartData = [];
-  try {
-    cartData = JSON.parse(localStorage.getItem('store-cart')) || [];
-  } catch(e) {
-    cartData = [];
-  }
-
-  const listEl = document.getElementById("checkout-items-list");
-  const subtotalEl = document.getElementById("summary-subtotal");
-  const shippingEl = document.getElementById("summary-shipping");
-  const totalEl = document.getElementById("checkout-total");
-
-  if (!cartData || cartData.length === 0) {
-    if (listEl) listEl.innerHTML = '<p style="color:#888;text-align:center;padding:15px">السلة فارغة</p>';
-    if (subtotalEl) subtotalEl.textContent = '0 ج.م';
-    if (shippingEl) shippingEl.textContent = '0 ج.م';
-    if (totalEl) totalEl.textContent = '0 ج.م';
-    return;
-  }
-
-  // Render items list
-  if (listEl) {
-    listEl.innerHTML = cartData.map(item => {
-      const priceNum = Number(item.price) || 0;
-      const qtyNum = Number(item.qty) || 1;
-      const itemTotal = priceNum * qtyNum;
-      const meta = [
-        item.size ? `مقاس: ${item.size}` : '',
-        item.color ? `لون: ${item.color}` : ''
-      ].filter(Boolean).join(' | ');
-
-      return `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #e2e8f0">
-          <div>
-            <div style="font-weight:700;color:#111111;font-size:0.95rem">${item.name}</div>
-            <div style="font-size:0.8rem;color:#64748b;margin-top:3px">
-              ${meta ? meta + ' • ' : ''}الكمية: ${qtyNum}
-            </div>
-          </div>
-          <span style="font-weight:800;color:#111111;font-size:0.95rem;white-space:nowrap">${itemTotal.toLocaleString('ar-EG')} ج.م</span>
-        </div>`;
-    }).join('');
-  }
-
-  const subtotal = cartData.reduce((sum, item) => {
-    const p = Number(item.price) || 0;
-    const q = Number(item.qty) || 1;
-    return sum + (p * q);
-  }, 0);
-
-  const shipping = getShippingCost(cartData);
-  const grandTotal = subtotal + shipping;
-
-  if (subtotalEl) subtotalEl.textContent = subtotal.toLocaleString('ar-EG') + ' ج.م';
-  if (shippingEl) shippingEl.textContent = shipping === 0 ? 'مجاني' : shipping.toLocaleString('ar-EG') + ' ج.م';
-  if (totalEl) totalEl.textContent = grandTotal.toLocaleString('ar-EG') + ' ج.م';
-}
-
-function initCheckoutPage() {
-  renderCheckoutSummary();
-
-  // Highlight payment method on click & toggle proof box
-  const proofBox = document.getElementById("payment-proof-box");
-  const instapayBanner = document.getElementById("instapay-info-banner");
-  if ((WALLET_NUMBER || INSTAPAY_ADDRESS) && instapayBanner) {
-    let rowsHtml = '<div style="margin-bottom:10px;">حوّل إجمالي الطلب على أحد الحسابين التاليين، وبعدين ارفع صورة التحويل بالأسفل:</div>';
-    if (WALLET_NUMBER) {
-      rowsHtml += `
-        <div style="margin-bottom:8px;">
-          <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-bottom:4px;">📱 فودافون كاش / المحفظة:</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);">
-            <strong style="color:#ffffff;font-size:1.05rem;direction:ltr;letter-spacing:1px;">${WALLET_NUMBER}</strong>
-            <button type="button" class="copy-pay-btn" data-copy="${WALLET_NUMBER}" data-label="نسخ الرقم" style="background:#ffffff;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
-              <i class="fas fa-copy"></i> نسخ الرقم
-            </button>
-          </div>
-        </div>`;
-    }
-    if (INSTAPAY_ADDRESS) {
-      rowsHtml += `
-        <div>
-          <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);margin-bottom:4px;">⚡ انستا باي (InstaPay):</div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);">
-            <strong style="color:#ffffff;font-size:0.95rem;direction:ltr;word-break:break-all;">${INSTAPAY_ADDRESS}</strong>
-            <button type="button" class="copy-pay-btn" data-copy="${INSTAPAY_ADDRESS}" data-label="نسخ العنوان" style="background:#ffffff;color:#111111;border:none;border-radius:6px;padding:5px 12px;font-size:0.8rem;font-weight:800;cursor:pointer;white-space:nowrap;">
-              <i class="fas fa-copy"></i> نسخ العنوان
-            </button>
-          </div>
-        </div>`;
-    }
-    instapayBanner.innerHTML = rowsHtml;
-
-    instapayBanner.querySelectorAll(".copy-pay-btn").forEach(btn => {
-      btn.addEventListener("click", async function() {
-        const val = this.dataset.copy;
-        const origLabel = this.dataset.label;
-        try {
-          await navigator.clipboard.writeText(val);
-        } catch (err) {
-          const tmp = document.createElement("input");
-          tmp.value = val;
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand("copy");
-          document.body.removeChild(tmp);
-        }
-        this.innerHTML = '<i class="fas fa-check"></i> تم النسخ';
-        setTimeout(() => {
-          this.innerHTML = '<i class="fas fa-copy"></i> ' + origLabel;
-        }, 2000);
-      });
-    });
-  }
-
-  function syncPaymentProofBox() {
-    const selected = document.querySelector('input[name="payment"]:checked');
-    if (!proofBox || !selected) return;
-    const isTransfer = selected.value !== 'الدفع عند الاستلام';
-    proofBox.style.display = isTransfer ? 'block' : 'none';
-  }
-
-  document.querySelectorAll(".payment-method").forEach(m => {
-    m.addEventListener("click", function() {
-      document.querySelectorAll(".payment-method").forEach(x => x.classList.remove("selected"));
-      this.classList.add("selected");
-      const radio = this.querySelector('input[type="radio"]');
-      if (radio) radio.checked = true;
-      syncPaymentProofBox();
-    });
-  });
-
-  // Payment proof image upload & preview
-  const proofFileInp = document.getElementById("inp-proof-file");
-  const proofUploadBtn = document.getElementById("proof-upload-btn");
-  const proofPreviewWrap = document.getElementById("proof-preview-wrap");
-  const proofPreviewImg = document.getElementById("proof-preview-img");
-  const proofFileName = document.getElementById("proof-file-name");
-  const proofRemoveBtn = document.getElementById("proof-remove-btn");
-
-  if (proofUploadBtn && proofFileInp) {
-    proofUploadBtn.addEventListener("click", () => proofFileInp.click());
-    proofFileInp.addEventListener("change", async function(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      proofUploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تجهيز الصورة...';
-      try {
-        uploadedProof = await compressProofImage(file);
-        if (proofPreviewImg) proofPreviewImg.src = uploadedProof.dataUrl;
-        if (proofFileName) proofFileName.textContent = uploadedProof.name;
-        if (proofPreviewWrap) proofPreviewWrap.style.display = 'block';
-        proofUploadBtn.style.display = 'none';
-      } catch (err) {
-        alert('تعذر قراءة الصورة، يرجى اختيار صورة أخرى.');
-        uploadedProof = null;
-      } finally {
-        proofUploadBtn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> اختر صورة التحويل من موبايلك';
-      }
-    });
-  }
-
-  if (proofRemoveBtn) {
-    proofRemoveBtn.addEventListener("click", function() {
-      uploadedProof = null;
-      if (proofFileInp) proofFileInp.value = '';
-      if (proofPreviewWrap) proofPreviewWrap.style.display = 'none';
-      if (proofUploadBtn) proofUploadBtn.style.display = 'inline-flex';
-    });
-  }
-
-  // Handle form submission
-  const checkoutForm = document.getElementById("checkout-form");
-  if (checkoutForm) {
-    checkoutForm.onsubmit = async function(e) {
-      e.preventDefault();
-
-      let cartData = [];
-      try {
-        cartData = JSON.parse(localStorage.getItem('store-cart')) || [];
-      } catch(e) {
-        cartData = [];
-      }
-
-      if (!cartData || cartData.length === 0) {
-        alert("سلتك فارغة! يرجى إضافة منتجات إلى السلة أولاً قبل إتمام الطلب.");
-        window.location.href = "shop.html";
-        return;
-      }
-
-      const btn = document.getElementById("place-order-btn");
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري حفظ الطلب في النظام...';
-
-      const firstName = document.getElementById("inp-firstname").value.trim();
-      const lastName  = document.getElementById("inp-lastname").value.trim();
-      const phone     = document.getElementById("inp-phone").value.trim();
-      const email     = document.getElementById("inp-email").value.trim();
-      const gov       = document.getElementById("inp-gov").value;
-      const city      = document.getElementById("inp-city").value.trim();
-      const address   = document.getElementById("inp-address").value.trim();
-      const notes     = document.getElementById("inp-notes").value.trim();
-      const paymentEl = document.querySelector('input[name="payment"]:checked');
-      const payment   = paymentEl ? paymentEl.value : 'الدفع عند الاستلام';
-      const senderRef = document.getElementById("inp-sender-ref") ? document.getElementById("inp-sender-ref").value.trim() : '';
-
-      if (payment !== 'الدفع عند الاستلام') {
-        if (!senderRef) {
-          alert("يرجى كتابة اسم الحساب أو الرقم اللي حوّلت منه.");
-          document.getElementById("inp-sender-ref").focus();
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-check-circle"></i> تأكيد الطلب';
-          return;
-        }
-        if (!uploadedProof) {
-          alert("يرجى رفع صورة إثبات التحويل (سكرين شوت) لإتمام الطلب.");
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-check-circle"></i> تأكيد الطلب';
-          return;
-        }
-      }
-
-      const subtotal  = cartData.reduce((s, i) => s + ((Number(i.price) || 0) * (Number(i.qty) || 1)), 0);
-      const shipping  = getShippingCost(cartData);
-      const grandTotal = subtotal + shipping;
-
-      const productsStr = cartData.map((i, idx) => {
-        let details = [];
-        if (i.size) details.push(`مقاس: ${i.size}`);
-        if (i.color) details.push(`لون: ${i.color}`);
-        const detailsStr = details.length > 0 ? ` (${details.join(' - ')})` : '';
-        const p = Number(i.price) || 0;
-        const q = Number(i.qty) || 1;
-        return `${idx + 1}- ${i.name}${detailsStr} [الكمية: ${q}] = ${(p * q).toLocaleString('ar-EG')} ج.م`;
-      }).join('\n');
-
-      const orderNum = 'DR' + Date.now().toString().slice(-6);
-
-      const payload = {
-        name: firstName + ' ' + lastName,
-        phone: phone,
-        email: email,
-        address: address,
-        city: gov + (city ? ' - ' + city : ''),
-        products: productsStr,
-        total: grandTotal.toLocaleString('ar-EG') + ' ج.م',
-        payment: payment,
-        notes: notes,
-        orderNum: orderNum,
-        senderRef: senderRef,
-        proofBase64: uploadedProof ? uploadedProof.base64 : '',
-        proofMime: uploadedProof ? uploadedProof.mimeType : ''
-      };
-
-      try {
-        const bodyStr = JSON.stringify(payload);
-        const fetchOpts = {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: bodyStr
-        };
-        if (bodyStr.length < 55000) {
-          fetchOpts.keepalive = true;
-        }
-        const sendPromise = fetch(SHEETS_URL, fetchOpts);
-        await Promise.race([
-          sendPromise,
-          new Promise(resolve => setTimeout(resolve, uploadedProof ? 8000 : 2500))
-        ]);
-      } catch(err) {
-        console.warn('Sheets fetch warning:', err);
-      }
-
-      // Show success modal
-      document.getElementById("order-number-display").textContent = '#' + orderNum;
-      const waText = [
-        'طلب جديد من موقع Driply',
-        'رقم الطلب: ' + orderNum,
-        'الاسم: ' + payload.name,
-        'الموبايل: ' + phone,
-        'العنوان: ' + payload.city + ' - ' + address,
-        '',
-        productsStr,
-        '',
-        'الشحن: ' + (shipping === 0 ? 'مجاني' : shipping + ' ج.م'),
-        'الإجمالي: ' + payload.total,
-        'الدفع: ' + payment + (senderRef ? ' (من: ' + senderRef + ')' : ''),
-        notes ? 'ملاحظات: ' + notes : ''
-      ].filter(Boolean).join('\n');
-      const waBtn = document.getElementById("success-wa-btn");
-      if (waBtn) waBtn.href = 'https://wa.me/' + ORDER_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waText);
-      const modal = document.getElementById("success-modal");
-      modal.style.display = "flex";
-      modal.classList.add("active");
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-check-circle"></i> تأكيد الطلب';
-
-      // Clear cart
-      localStorage.removeItem("store-cart");
-      if (typeof updateCartBadge === 'function') updateCartBadge();
-
-      const successBtn = document.getElementById("success-btn");
-      if (successBtn) {
-        successBtn.onclick = function() {
-          window.location.href = "index.html";
-        };
-      }
-    };
-  }
-}
-
-// Run immediately and also on events
-renderCheckoutSummary();
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCheckoutPage);
-} else {
-  initCheckoutPage();
-}
-window.addEventListener('load', renderCheckoutSummary);
-</script>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="Driply" width="96" height="24"></a>
+        <p style="max-width:360px">براند مصري للأساسيات التقيلة: سويت شيرت وسويت بانتس بقصات واسعة، معمولين يتلبسوا كل يوم.</p>
+      </div>
+      <div>
+        <h4>تسوق</h4>
+        <ul><li><a href="shop.html?cat=tops">سويت شيرت</a></li><li><a href="shop.html?cat=pants">سويت بانتس</a></li><li><a href="shop.html?cat=sets">أطقم</a></li></ul>
+      </div>
+      <div>
+        <h4>مساعدة</h4>
+        <ul><li><a href="size-guide.html">دليل المقاسات</a></li><li><a href="policy.html">الاستبدال والشحن والخصوصية</a></li><li><a href="https://wa.me/message/FAYCQLNKMCLCD1" target="_blank" rel="noopener">واتساب</a></li></ul>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <span>© 2026 Driply</span>
+      <div class="pay"><span>الدفع عند الاستلام</span><span>فودافون كاش</span><span>إنستاباي</span></div>
+    </div>
+  </div>
+</footer>
+<script src="js/products.js?v=50"></script>
+<script src="js/cart.js?v=50"></script>
+<script src="js/main.js?v=50"></script>
+<script src="js/checkout.js?v=50"></script>
 </body>
 </html>

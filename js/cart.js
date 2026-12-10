@@ -1,14 +1,32 @@
-// الشحن: ثابت لكل المحافظات، ومجاني لو السلة فيها طقم
+// السلة + الشحن + كود الخصم + الدرج الجانبي
 const SHIPPING_FEE = 50;
+const DISCOUNT_MIN = 1200;   // أقل إجمالي لاستخدام كود "الطلب الجاي"
+const DISCOUNT_VALUE = 100;  // قيمة الخصم
 
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('store-cart')) || []; } catch (e) { cart = []; }
-// نشيل أي منتج مبقاش موجود ونحدّث السعر من الكتالوج (عشان السلال القديمة)
+// نشيل المنتجات اللي مبقتش موجودة ونحدّث الأسعار من الكتالوج
 cart = cart.filter(item => getProductById(item.id)).map(item => {
   const p = getProductById(item.id);
-  return Object.assign({}, item, { name: p.name, price: p.price });
+  const image = (p.colorImages && p.colorImages[item.color]) || p.image;
+  return Object.assign({}, item, { name: p.name, price: p.price, image });
 });
 localStorage.setItem('store-cart', JSON.stringify(cart));
+
+function saveCart() {
+  localStorage.setItem('store-cart', JSON.stringify(cart));
+  updateCartBadge();
+  renderCart();
+  renderMiniCart();
+}
+
+function updateCartBadge() {
+  const total = getCartCount();
+  document.querySelectorAll('.cart-count').forEach(el => {
+    el.textContent = total;
+    el.style.display = total > 0 ? 'block' : 'none';
+  });
+}
 
 function cartHasSet(items) {
   return (items || cart).some(item => {
@@ -23,111 +41,157 @@ function getShippingCost(items) {
   return cartHasSet(items) ? 0 : SHIPPING_FEE;
 }
 
-function saveCart() {
-  localStorage.setItem('store-cart', JSON.stringify(cart));
-  updateCartBadge();
-}
-
-function updateCartBadge() {
-  const total = cart.reduce((sum, item) => sum + item.qty, 0);
-  document.querySelectorAll('.cart-count').forEach(el => {
-    el.textContent = total;
-    el.style.display = total > 0 ? 'flex' : 'none';
-  });
-}
-
-function addToCart(productId, qty = 1, size = null, color = null) {
-  const product = getProductById(productId);
-  if (!product) return;
-  const selectedSize = size || (product.sizes && product.sizes[0]) || '';
-  const selectedColor = color || (product.colors && product.colors[0]) || '';
-  const key = `${productId}-${selectedSize}-${selectedColor}`;
-  const existing = cart.find(item => item.key === key);
-  if (existing) {
-    existing.qty += qty;
-  } else {
-    const itemImage = (product.colorImages && selectedColor && product.colorImages[selectedColor]) || product.image;
-    cart.push({
-      key, id: product.id, name: product.name, price: product.price,
-      image: itemImage, size: selectedSize, color: selectedColor, qty
-    });
-  }
-  saveCart();
-  showToast(`<i class="fas fa-check-circle"></i> تم إضافة "${product.name}" للسلة!`);
-}
-
-function removeFromCart(key) {
-  cart = cart.filter(item => item.key !== key);
-  saveCart();
-  renderCart();
-}
-
-function updateQty(key, delta) {
-  const item = cart.find(i => i.key === key);
-  if (!item) return;
-  item.qty = Math.max(1, item.qty + delta);
-  saveCart();
-  renderCart();
-}
-
-function getCartTotal() {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+function getCartTotal(items) {
+  return (items || cart).reduce((sum, item) => sum + item.price * item.qty, 0);
 }
 
 function getCartCount() {
   return cart.reduce((sum, item) => sum + item.qty, 0);
 }
 
+// كود الخصم المتطبق (بيتأكد منه السيرفر في صفحة الدفع)
+function getAppliedDiscount(subtotal) {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem('driply-discount')); } catch (e) {}
+  if (!d || !d.code) return null;
+  if ((subtotal == null ? getCartTotal() : subtotal) < DISCOUNT_MIN) return Object.assign({}, d, { amount: 0, blocked: true });
+  return Object.assign({}, d, { amount: DISCOUNT_VALUE });
+}
+
+function addToCart(productId, qty = 1, size = null, color = null, opts = {}) {
+  const product = getProductById(productId);
+  if (!product) return;
+  const selectedSize = size || product.sizes[0];
+  const selectedColor = color || product.colors[0];
+  const key = `${productId}-${selectedSize}-${selectedColor}`;
+  const existing = cart.find(item => item.key === key);
+  if (existing) existing.qty += qty;
+  else {
+    const image = (product.colorImages && product.colorImages[selectedColor]) || product.image;
+    cart.push({ key, id: product.id, name: product.name, price: product.price, image, size: selectedSize, color: selectedColor, qty });
+  }
+  saveCart();
+  if (opts.silent) return;
+  if (typeof openDrawer === 'function' && document.getElementById('cart-drawer')) openDrawer('cart-drawer');
+  else showToast(`اتضاف "${product.name}" للسلة`);
+}
+
+function removeFromCart(key) {
+  cart = cart.filter(item => item.key !== key);
+  saveCart();
+}
+
+function updateQty(key, delta) {
+  const item = cart.find(i => i.key === key);
+  if (!item) return;
+  item.qty = Math.max(1, Math.min(10, item.qty + delta));
+  saveCart();
+}
+
+// "كمّل الطقم": لو معاه سويت شيرت من غير بنطلون (أو العكس) نقترح الطقم
+function getUpsell() {
+  const hasTop = cart.find(i => (getProductById(i.id) || {}).category === 'tops');
+  const hasPants = cart.find(i => (getProductById(i.id) || {}).category === 'pants');
+  if (cartHasSet() || (!hasTop && !hasPants)) return null;
+  if (hasTop && hasPants && hasTop.qty === 1 && hasPants.qty === 1 && hasTop.size === hasPants.size) {
+    return { text: 'معاك سويت شيرت وسويت بانتس، يعني طقم! حوّلهم لطقم بـ1,399 ووفّر 99 ج.م والشحن مجاني.', action: 'merge', top: hasTop, pants: hasPants };
+  }
+  if (hasTop && hasPants) return null;
+  return { text: hasTop ? 'كمّل الطقم بسويت بانتس: الطقم بـ1,399 بدل 1,498 والشحن مجاني.' : 'كمّل الطقم بسويت شيرت: الطقم بـ1,399 بدل 1,498 والشحن مجاني.', action: 'link' };
+}
+
+function applyUpsell() {
+  const u = getUpsell();
+  if (!u || u.action !== 'merge') return;
+  cart = cart.filter(i => i.key !== u.top.key && i.key !== u.pants.key);
+  const set = getProductById(3);
+  let combo = `${u.top.color} + ${u.pants.color}`;
+  if (!set.colors.includes(combo)) combo = set.colors[0];
+  addToCart(3, 1, u.top.size, combo, { silent: true });
+  showToast('اتحولوا لطقم: وفّرت 99 ج.م والشحن مجاني');
+}
+
+function lineHtml(item) {
+  return `
+    <div class="line">
+      <img src="${item.image}" alt="${item.name}">
+      <div>
+        <div class="n">${item.name}</div>
+        <div class="m">${item.color} · مقاس ${item.size}</div>
+        <div class="ctl">
+          <div class="qty"><button type="button" onclick="updateQty('${item.key}', -1)" aria-label="أقل">−</button><span>${item.qty}</span><button type="button" onclick="updateQty('${item.key}', 1)" aria-label="أكتر">+</button></div>
+          <button type="button" class="rm" onclick="removeFromCart('${item.key}')">شيل</button>
+        </div>
+      </div>
+      <div class="p">${formatPrice(item.price * item.qty)}</div>
+    </div>`;
+}
+
+function summaryHtml() {
+  const subtotal = getCartTotal();
+  const shipping = getShippingCost();
+  const d = getAppliedDiscount(subtotal);
+  const disc = d && d.amount ? d.amount : 0;
+  return `
+    <div class="sum-row"><span>المجموع</span><span>${formatPrice(subtotal)}</span></div>
+    <div class="sum-row"><span>الشحن</span><span>${shipping === 0 ? 'مجاني' : formatPrice(shipping)}</span></div>
+    ${disc ? `<div class="sum-row"><span>خصم (${d.code})</span><span>−${formatPrice(disc)}</span></div>` : ''}
+    <div class="sum-row total"><span>الإجمالي</span><span>${formatPrice(Math.max(0, subtotal + shipping - disc))}</span></div>`;
+}
+
+function upsellHtml() {
+  const u = getUpsell();
+  if (!u) return shipHint();
+  return `<div style="border:1px solid var(--ink);padding:14px;margin:14px 0;font-size:13px">
+      <div style="margin-bottom:10px">${u.text}</div>
+      ${u.action === 'merge'
+        ? `<button type="button" class="btn block" style="height:42px" onclick="applyUpsell()">حوّلهم لطقم</button>`
+        : `<a class="btn block ghost" style="height:42px" href="product.html?id=3">اختار الطقم</a>`}
+    </div>`;
+}
+
+function shipHint() {
+  if (!cart.length) return '';
+  return cartHasSet()
+    ? '<p class="ship-hint">✓ الشحن مجاني لأن طلبك فيه طقم.</p>'
+    : '<p class="ship-hint">الشحن 50 ج.م لأي محافظة، ومجاني لو طلبك فيه طقم.</p>';
+}
+
+function emptyHtml() {
+  return `<div class="empty"><p>سلتك فاضية.</p><a href="shop.html" class="btn">تسوق الكولكشن</a></div>`;
+}
+
+function renderMiniCart() {
+  const b = document.getElementById('mini-cart-body');
+  const f = document.getElementById('mini-cart-foot');
+  const c = document.getElementById('mini-cart-count');
+  if (!b) return;
+  if (c) c.textContent = getCartCount();
+  if (!cart.length) { b.innerHTML = emptyHtml(); if (f) f.style.display = 'none'; return; }
+  b.innerHTML = cart.map(lineHtml).join('') + upsellHtml();
+  if (f) {
+    f.style.display = 'block';
+    f.innerHTML = summaryHtml() + `<a href="checkout.html" class="btn block" style="margin-top:14px">إتمام الطلب</a><a href="cart.html" class="link" style="display:block;text-align:center;font-size:13px;margin-top:12px">عرض السلة</a>`;
+  }
+}
+
 function renderCart() {
   const container = document.getElementById('cart-items-list');
   if (!container) return;
-  if (cart.length === 0) {
-    container.innerHTML = `
-      <div class="empty-cart">
-        <i class="fas fa-shopping-cart"></i>
-        <h3>سلتك فارغة!</h3>
-        <p>لسه مضفتش أي حاجة. ابدأ التسوق دلوقتي!</p>
-        <a href="shop.html" class="btn btn-primary"><i class="fas fa-store"></i> تسوق الآن</a>
-      </div>`;
-  } else {
-    container.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
-        <div class="cart-item-info">
-          <div class="cart-item-name">${item.name}</div>
-          <div class="cart-item-meta">
-            <span>المقاس: ${item.size}</span>
-            <span>اللون: ${item.color}</span>
-          </div>
-          <div class="cart-item-qty">
-            <button class="cart-qty-btn" onclick="updateQty('${item.key}', -1)">-</button>
-            <span class="cart-item-quantity">${item.qty}</span>
-            <button class="cart-qty-btn" onclick="updateQty('${item.key}', 1)">+</button>
-          </div>
-        </div>
-        <div class="cart-item-price">
-          <strong>${formatPrice(item.price * item.qty)}</strong>
-          <span>${formatPrice(item.price)} / قطعة</span>
-        </div>
-        <button class="cart-item-remove" onclick="removeFromCart('${item.key}')" title="حذف"><i class="fas fa-times"></i></button>
-      </div>`).join('');
+  const panel = document.getElementById('cart-summary');
+  if (!cart.length) {
+    container.innerHTML = emptyHtml();
+    if (panel) panel.style.display = 'none';
+    return;
   }
-  updateSummary();
+  container.innerHTML = cart.map(lineHtml).join('') + upsellHtml();
+  if (panel) {
+    panel.style.display = 'block';
+    document.getElementById('cart-summary-rows').innerHTML = summaryHtml();
+  }
 }
 
-function updateSummary() {
-  const subtotal = getCartTotal();
-  const shipping = getShippingCost();
-  const total = subtotal + shipping;
-  const el = id => document.getElementById(id);
-  if (el('summary-subtotal')) el('summary-subtotal').textContent = formatPrice(subtotal);
-  if (el('summary-shipping')) el('summary-shipping').textContent = shipping === 0 ? 'مجاني' : formatPrice(shipping);
-  if (el('summary-total')) el('summary-total').textContent = formatPrice(total);
-  if (el('checkout-total')) el('checkout-total').textContent = formatPrice(total);
-  if (el('cart-count-text')) el('cart-count-text').textContent = getCartCount() + ' منتجات';
-}
-
-function showToast(message, duration = 3000) {
+function showToast(message, duration = 2800) {
   let container = document.querySelector('.toast-container');
   if (!container) {
     container = document.createElement('div');
@@ -138,14 +202,11 @@ function showToast(message, duration = 3000) {
   toast.className = 'toast';
   toast.innerHTML = message;
   container.appendChild(toast);
-  setTimeout(() => {
-    toast.style.animation = 'slideIn 0.3s ease reverse';
-    setTimeout(() => toast.remove(), 300);
-  }, duration);
+  setTimeout(() => toast.remove(), duration);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   updateCartBadge();
   renderCart();
-  updateSummary();
+  renderMiniCart();
 });

@@ -1,379 +1,178 @@
-document.addEventListener('DOMContentLoaded', function() {
-  // Mobile Menu
-  const menuToggle = document.querySelector('.menu-toggle');
-  const mobileMenu = document.querySelector('.mobile-menu');
-  const mobileOverlay = document.querySelector('.mobile-menu-overlay');
-  const mobileClose = document.querySelector('.mobile-menu-close');
-  if (menuToggle) {
-    menuToggle.addEventListener('click', () => {
-      mobileMenu && mobileMenu.classList.add('open');
-      mobileOverlay && mobileOverlay.classList.add('open');
-      mobileMenu && (mobileMenu.style.display = 'block');
-    });
-  }
-  function closeMenu() {
-    mobileMenu && mobileMenu.classList.remove('open');
-    mobileOverlay && mobileOverlay.classList.remove('open');
-  }
-  mobileClose && mobileClose.addEventListener('click', closeMenu);
-  mobileOverlay && mobileOverlay.addEventListener('click', closeMenu);
+// إعدادات عامة
+const DRIPLY_WHATSAPP_URL = 'https://wa.me/message/FAYCQLNKMCLCD1';
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbz2zuzyjpkHQtUc_-jSHu1WLaxb9txTqATGe_-eRVXTfEoWowcll7FALwx4di-w_gbF/exec';
 
-  // Active Nav
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.navbar-nav a, .mobile-menu nav a').forEach(link => {
-    if (link.getAttribute('href') === currentPage) link.classList.add('active');
-  });
+// ===== Drawers =====
+function openDrawer(id) {
+  document.querySelectorAll('.drawer.open').forEach(d => d.classList.remove('open'));
+  const d = document.getElementById(id);
+  if (!d) return;
+  d.classList.add('open');
+  document.querySelector('.scrim').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (id === 'cart-drawer') renderMiniCart();
+}
+function closeDrawers() {
+  document.querySelectorAll('.drawer.open').forEach(d => d.classList.remove('open'));
+  const s = document.querySelector('.scrim');
+  if (s) s.classList.remove('open');
+  document.body.style.overflow = '';
+}
 
-  // Payment methods
-  document.querySelectorAll('.payment-method').forEach(method => {
-    method.addEventListener('click', function() {
-      document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
-      this.classList.add('selected');
-      const radio = this.querySelector('input[type=radio]');
-      if (radio) radio.checked = true;
-    });
-  });
+// ===== Reveal on scroll =====
+function initReveal() {
+  const els = document.querySelectorAll('.rv:not(.in)');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+}
 
-
-
-  // Scroll to top button
-  const scrollBtn = document.createElement('button');
-  scrollBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-  scrollBtn.style.cssText = 'position:fixed;bottom:25px;right:25px;width:45px;height:45px;background:#111111;color:#ffffff;border:1px solid rgba(255,255,255,0.2);border-radius:50%;cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,0.25);transition:all 0.3s;';
-  document.body.appendChild(scrollBtn);
-  window.addEventListener('scroll', () => {
-    scrollBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
-  });
-  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-});
-
-// Shop page filtering
-function initShopFilters() {
+// ===== Shop =====
+function initShop() {
   const container = document.getElementById('products-container');
   if (!container) return;
-  let filtered = [...products];
-
-  // Update dynamic category counts
-  document.querySelectorAll('[data-cat-count]').forEach(el => {
-    const cat = el.dataset.catCount;
-    el.textContent = products.filter(p => p.category === cat).length;
-  });
-
-  // Read category from URL (?cat=...)
-  const urlParams = new URLSearchParams(window.location.search);
-  const initialCat = urlParams.get('cat');
-  if (initialCat) {
-    const cb = document.querySelector(`.filter-option input[data-cat="${initialCat}"]`);
-    if (cb) cb.checked = true;
-  }
-
+  const params = new URLSearchParams(location.search);
+  let cat = params.get('cat') || 'all';
+  let sort = 'default';
+  const chips = document.querySelectorAll('.chip[data-cat]');
+  const title = document.getElementById('shop-title');
   function render() {
-    const countEl = document.getElementById('products-count');
-    if (countEl) countEl.textContent = filtered.length;
-    if (filtered.length === 0) {
-      container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px 20px;color:#777">لا توجد منتجات مطابقة للتصفية الحالية.</div>';
-      return;
-    }
-    container.innerHTML = filtered.map(p => createProductCard(p)).join('');
+    let list = getProductsByCategory(cat).slice();
+    if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+    if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+    container.innerHTML = list.map(createProductCard).join('');
+    document.getElementById('products-count').textContent = list.length + (list.length === 1 ? ' منتج' : ' منتجات');
+    chips.forEach(c => c.classList.toggle('on', c.dataset.cat === cat));
+    if (title) title.textContent = cat === 'all' ? 'كل المنتجات' : CATEGORY_NAMES[cat];
+    initReveal();
   }
-
-  // Category filter checkboxes
-  document.querySelectorAll('.filter-option input[type=checkbox]').forEach(cb => {
-    cb.addEventListener('change', applyFilters);
-  });
-
-  // Price range slider
-  const priceSlider = document.getElementById('price-range');
-  const maxInput = document.getElementById('price-max');
-  const priceLabel = document.getElementById('price-label');
-  if (priceSlider) {
-    priceSlider.addEventListener('input', function() {
-      const val = parseInt(this.value, 10);
-      if (maxInput) maxInput.value = val;
-      if (priceLabel) priceLabel.textContent = '0 - ' + val.toLocaleString('ar-EG') + ' ج.م';
-      applyFilters();
-    });
-  }
-
-  // Sort
-  const sortSel = document.getElementById('sort-select');
-  if (sortSel) sortSel.addEventListener('change', applyFilters);
-
-  // Size buttons
-  document.querySelectorAll('.size-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      this.classList.toggle('active');
-      applyFilters();
-    });
-  });
-
-  // View toggle
-  document.querySelectorAll('.view-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      const view = this.dataset.view;
-      container.className = view === 'list' ? 'list-view' : '';
-      container.id = 'products-container';
-    });
-  });
-
-  // Filter clear
-  const clearBtn = document.querySelector('.filter-clear');
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
-      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-      if (priceSlider) {
-        priceSlider.value = priceSlider.max || 2000;
-        if (maxInput) maxInput.value = priceSlider.value;
-        if (priceLabel) priceLabel.textContent = '0 - ' + parseInt(priceSlider.value, 10).toLocaleString('ar-EG') + ' ج.م';
-      }
-      if (sortSel) sortSel.value = 'default';
-      applyFilters();
-    });
-  }
-
-  function applyFilters() {
-    const checkedCats = [...document.querySelectorAll('.filter-option input[data-cat]:checked')].map(c => c.dataset.cat);
-    const activeSizes = [...document.querySelectorAll('.size-btn.active')].map(b => b.textContent.trim());
-    const maxPrice = priceSlider ? parseInt(priceSlider.value, 10) : Infinity;
-
-    filtered = products.filter(p => {
-      if (checkedCats.length > 0 && !checkedCats.includes(p.category)) return false;
-      if (p.price > maxPrice) return false;
-      if (activeSizes.length > 0 && (!p.sizes || !activeSizes.some(s => p.sizes.includes(s)))) return false;
-      return true;
-    });
-
-    const sort = sortSel ? sortSel.value : 'default';
-    if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
-    else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
-    else if (sort === 'newest') filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+  chips.forEach(c => c.addEventListener('click', () => {
+    cat = c.dataset.cat;
+    history.replaceState(null, '', cat === 'all' ? 'shop.html' : 'shop.html?cat=' + cat);
     render();
-  }
-
-  applyFilters();
+  }));
+  const sel = document.getElementById('sort-select');
+  if (sel) sel.addEventListener('change', () => { sort = sel.value; render(); });
+  render();
 }
 
-const COLOR_SWATCH_MAP = {
-  'أسود': '#111111',
-  'رمادي': '#9ca3af',
-  'رمادي فاتح': '#cbd5e1',
-  'كحلي': '#13223b',
-  'أبيض': '#ffffff',
-  'أزرق داكن': '#1e3a5f',
-  'بيج': '#d6c7b2',
-  'كاكي': '#8f8362',
-  'نبيتي': '#6b1d2f'
-};
-
-// Product detail page
+// ===== Product page =====
 function initProductPage() {
-  const params = new URLSearchParams(window.location.search);
-  const product = getProductById(params.get('id')) || products[0];
-  if (!product) return;
+  if (!document.getElementById('product-detail-name')) return;
+  const product = getProductById(new URLSearchParams(location.search).get('id')) || products[0];
   window.currentProduct = product;
+  document.title = product.name + ' — Driply';
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', product.name + ' بـ' + formatPrice(product.price) + '. ' + product.description);
 
-  document.title = product.name + ' - Driply';
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', product.name + ' بسعر ' + formatPrice(product.price) + ' — ' + product.description);
+  const $ = id => document.getElementById(id);
+  $('product-detail-name').textContent = product.name;
+  $('product-detail-category').textContent = product.categoryName;
+  $('product-detail-price').textContent = formatPrice(product.price);
+  $('product-detail-desc').textContent = product.description;
+  $('sticky-price').textContent = formatPrice(product.price);
+  $('pdp-note').textContent = product.category === 'sets'
+    ? 'الشحن مجاني · بتوفّر 99 ج.م عن شرا القطعتين لوحدهم'
+    : 'الشحن 50 ج.م · أو خده في طقم بـ1,399 والشحن مجاني';
 
-  // Preload colorway images for instant color switching
-  if (product.colorImages) {
-    Object.values(product.colorImages).forEach(src => {
-      const preload = new Image();
-      preload.src = src;
-    });
+  const gallery = $('pdp-gallery');
+  function renderGallery(first) {
+    const imgs = [first].concat(product.images.filter(i => i !== first)).slice(0, 5);
+    gallery.innerHTML = imgs.map((src, i) => `<img src="${src}" alt="${product.name}" ${i ? 'loading="lazy"' : ''} onclick="openLightbox('${src}')">`).join('');
+    gallery.scrollLeft = 0;
+  }
+  renderGallery(product.image);
+
+  $('sizes-container').innerHTML = product.sizes.map((s, i) =>
+    `<button type="button" class="size-option${i === 1 ? ' selected' : ''}" data-v="${s}">${s}</button>`).join('');
+  $('colors-container').innerHTML = product.colors.map((c, i) =>
+    `<button type="button" class="color-option${i === 0 ? ' selected' : ''}" data-color="${c}">${swatchHtml(c)}<span>${c}</span></button>`).join('');
+  $('selected-size-label').textContent = product.sizes[1] || product.sizes[0];
+  $('selected-color-label').textContent = product.colors[0];
+
+  $('sizes-container').addEventListener('click', e => {
+    const b = e.target.closest('.size-option'); if (!b) return;
+    document.querySelectorAll('.size-option').forEach(o => o.classList.toggle('selected', o === b));
+    $('selected-size-label').textContent = b.dataset.v;
+  });
+  $('colors-container').addEventListener('click', e => {
+    const b = e.target.closest('.color-option'); if (!b) return;
+    document.querySelectorAll('.color-option').forEach(o => o.classList.toggle('selected', o === b));
+    $('selected-color-label').textContent = b.dataset.color;
+    const img = product.colorImages && product.colorImages[b.dataset.color];
+    if (img) renderGallery(img);
+  });
+
+  function sel() {
+    return {
+      size: document.querySelector('.size-option.selected').dataset.v,
+      color: document.querySelector('.color-option.selected').dataset.color,
+      qty: Math.max(1, parseInt($('qty-input').value, 10) || 1)
+    };
+  }
+  const add = () => { const o = sel(); addToCart(product.id, o.qty, o.size, o.color); };
+  $('add-to-cart-btn').addEventListener('click', add);
+  $('sticky-add').addEventListener('click', add);
+  $('buy-now-btn').addEventListener('click', () => {
+    const o = sel(); addToCart(product.id, o.qty, o.size, o.color, { silent: true }); location.href = 'checkout.html';
+  });
+
+  // Sticky buy bar on mobile
+  const bar = $('sticky-buy');
+  const target = $('add-to-cart-btn');
+  if ('IntersectionObserver' in window && bar) {
+    new IntersectionObserver(([en]) => bar.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0))
+      .observe(target);
   }
 
-  const mainImg = document.getElementById('main-product-img');
-  if (mainImg) mainImg.src = product.image;
-
-  const thumbsContainer = document.getElementById('product-thumbs');
-  if (thumbsContainer) {
-    thumbsContainer.innerHTML = product.images.map((img, i) =>
-      `<img src="${img}" data-src="${img}" alt="" class="${i === 0 ? 'active' : ''}" onclick="changeMainImg(this, '${img}')">`
-    ).join('');
-  }
-
-  document.getElementById('product-header-name') && (document.getElementById('product-header-name').textContent = product.name);
-  document.getElementById('product-detail-name') && (document.getElementById('product-detail-name').textContent = product.name);
-  document.getElementById('product-detail-category') && (document.getElementById('product-detail-category').textContent = product.categoryName);
-  document.getElementById('product-detail-price') && (document.getElementById('product-detail-price').textContent = formatPrice(product.price));
-  document.getElementById('product-detail-desc') && (document.getElementById('product-detail-desc').textContent = product.description);
-
-  const sizesContainer = document.getElementById('sizes-container');
-  if (sizesContainer) {
-    sizesContainer.innerHTML = product.sizes.map((s, i) =>
-      `<button type="button" class="size-option ${i === 0 ? 'selected' : ''}" onclick="selectOption(this, 'size')">${s}</button>`
-    ).join('');
-    const sizeLbl = document.getElementById('selected-size-label');
-    if (sizeLbl && product.sizes.length) sizeLbl.textContent = product.sizes[0];
-  }
-
-  const colorsContainer = document.getElementById('colors-container');
-  if (colorsContainer) {
-    colorsContainer.innerHTML = product.colors.map((c, i) => {
-      const hex = COLOR_SWATCH_MAP[c];
-      const swatch = hex ? `<span class="color-swatch" style="background:${hex}"></span>` : '';
-      return `<button type="button" class="color-option ${i === 0 ? 'selected' : ''}" data-color="${c}" onclick="selectOption(this, 'color')">${swatch}<span>${c}</span></button>`;
-    }).join('');
-    const colorLbl = document.getElementById('selected-color-label');
-    if (colorLbl && product.colors.length) colorLbl.textContent = product.colors[0];
-  }
-
-  function getSelectedOptions() {
-    const size = document.querySelector('.size-option.selected') ? document.querySelector('.size-option.selected').textContent.trim() : null;
-    const colorEl = document.querySelector('.color-option.selected');
-    const color = colorEl ? (colorEl.dataset.color || colorEl.textContent).trim() : null;
-    const qty = parseInt(document.getElementById('qty-input') ? document.getElementById('qty-input').value : 1, 10) || 1;
-    return { size, color, qty };
-  }
-
-  const addBtn = document.getElementById('add-to-cart-btn');
-  if (addBtn) {
-    addBtn.addEventListener('click', () => {
-      const { size, color, qty } = getSelectedOptions();
-      addToCart(product.id, qty, size, color);
-    });
-  }
-
-  const buyNowBtn = document.getElementById('buy-now-btn');
-  if (buyNowBtn) {
-    buyNowBtn.addEventListener('click', () => {
-      const { size, color, qty } = getSelectedOptions();
-      addToCart(product.id, qty, size, color);
-      window.location.href = 'checkout.html';
-    });
-  }
-}
-
-function changeMainImg(el, src) {
-  const mainImg = document.getElementById('main-product-img');
-  if (mainImg) mainImg.src = src;
-  document.querySelectorAll('#product-thumbs img').forEach(i => i.classList.remove('active'));
-  el.classList.add('active');
-
-  if (window.currentProduct && window.currentProduct.colorImages) {
-    const matchedColor = Object.keys(window.currentProduct.colorImages).find(
-      c => window.currentProduct.colorImages[c] === src
-    );
-    if (matchedColor) {
-      document.querySelectorAll('#colors-container .color-option').forEach(opt => {
-        const val = (opt.dataset.color || opt.textContent).trim();
-        opt.classList.toggle('selected', val === matchedColor);
-      });
-      const label = document.getElementById('selected-color-label');
-      if (label) label.textContent = matchedColor;
-    }
-  }
-}
-
-function selectOption(el, type) {
-  el.parentElement.querySelectorAll('.' + (type === 'size' ? 'size-option' : 'color-option')).forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  const value = (el.dataset.color || el.textContent).trim();
-  const label = document.getElementById(type === 'size' ? 'selected-size-label' : 'selected-color-label');
-  if (label) label.textContent = value;
-
-  if (type === 'color' && window.currentProduct && window.currentProduct.colorImages) {
-    const colorImg = window.currentProduct.colorImages[value];
-    if (colorImg) {
-      const mainImg = document.getElementById('main-product-img');
-      if (mainImg) mainImg.src = colorImg;
-      document.querySelectorAll('#product-thumbs img').forEach(thumb => {
-        thumb.classList.toggle('active', thumb.dataset.src === colorImg || thumb.getAttribute('src') === colorImg);
-      });
-    }
-  }
+  // Complete the look
+  const rel = $('related-grid');
+  if (rel) rel.innerHTML = products.filter(p => p.id !== product.id).map(createProductCard).join('');
 }
 
 function changeQty(delta) {
   const input = document.getElementById('qty-input');
-  if (input) {
-    const val = Math.max(1, parseInt(input.value) + delta);
-    input.value = val;
-  }
+  if (input) input.value = Math.max(1, Math.min(10, (parseInt(input.value, 10) || 1) + delta));
 }
 
-const DRIPLY_WHATSAPP_URL = 'https://wa.me/message/FAYCQLNKMCLCD1';
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  lb.querySelector('img').src = src;
+  lb.classList.add('open');
+}
 
-function initSupportWidget() {
-  if (document.getElementById('driply-support-widget')) return;
-  const widget = document.createElement('div');
-  widget.id = 'driply-support-widget';
-  widget.className = 'support-widget';
-  widget.innerHTML = `
-    <div class="support-card" id="support-card" role="dialog" aria-label="الدعم الفني Driply">
-      <div class="support-card-header">
-        <div class="support-card-title">
-          <div class="support-card-avatar"><i class="fas fa-headset"></i></div>
-          <div>
-            <strong>الدعم الفني — Driply</strong>
-            <span>رد سريع عبر واتساب لخدمتك</span>
-          </div>
-        </div>
-        <button type="button" class="support-card-close" id="support-close-btn" aria-label="إغلاق">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="support-card-body">
-        <div class="support-greeting">
-          أهلاً بيك في Driply! اختر موضوع استفسارك وهنحولك فوراً للدعم الفني على واتساب:
-        </div>
-        <div class="support-topics">
-          <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-topic-btn">
-            <span class="support-topic-main"><i class="fas fa-ruler-combined"></i><span>استفسار عن المقاسات والخامات</span></span>
-            <i class="fas fa-arrow-left"></i>
-          </a>
-          <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-topic-btn">
-            <span class="support-topic-main"><i class="fas fa-shipping-fast"></i><span>متابعة أو تعديل طلب حالي</span></span>
-            <i class="fas fa-arrow-left"></i>
-          </a>
-          <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-topic-btn">
-            <span class="support-topic-main"><i class="fas fa-exchange-alt"></i><span>الاستبدال أو المساعدة في الدفع</span></span>
-            <i class="fas fa-arrow-left"></i>
-          </a>
-        </div>
-        <a href="${DRIPLY_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="support-wa-cta">
-          <i class="fab fa-whatsapp"></i> تواصل مباشرة عبر واتساب
-        </a>
-      </div>
-    </div>
-    <button type="button" class="support-fab" id="support-fab" aria-expanded="false" aria-controls="support-card">
-      <span class="support-fab-dot" aria-hidden="true"></span>
-      <i class="fab fa-whatsapp"></i>
-      <span>الدعم الفني</span>
-    </button>
-  `;
-  document.body.appendChild(widget);
-
-  const fab = document.getElementById('support-fab');
-  const card = document.getElementById('support-card');
-  const closeBtn = document.getElementById('support-close-btn');
-
-  function setOpen(open) {
-    card.classList.toggle('open', open);
-    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  fab.addEventListener('click', () => setOpen(!card.classList.contains('open')));
-  closeBtn.addEventListener('click', () => setOpen(false));
-  document.addEventListener('click', (e) => {
-    if (card.classList.contains('open') && !widget.contains(e.target)) {
-      setOpen(false);
-    }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && card.classList.contains('open')) {
-      setOpen(false);
-    }
+// ===== New drop signup (بيتسجل في الشيت) =====
+function initSignup() {
+  const form = document.getElementById('signup-form');
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const phone = form.querySelector('input[name=phone]').value.trim();
+    if (!/^01[0125][0-9]{8}$/.test(phone)) { showToast('اكتب رقم موبايل مصري صح (11 رقم)'); return; }
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    try {
+      await fetch(SHEETS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'signup', phone, source: location.pathname }) });
+    } catch (err) {}
+    localStorage.setItem('driply-signed-up', '1');
+    form.innerHTML = '<p style="font-size:15px">تمام! هنبعتلك على واتساب أول ما الدروب الجاي ينزل.</p>';
   });
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-  initSupportWidget();
-  if (document.getElementById('products-container')) initShopFilters();
-  if (document.getElementById('product-detail-name')) initProductPage();
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDrawer(b.dataset.open)));
+  document.querySelectorAll('[data-close], .scrim').forEach(b => b.addEventListener('click', closeDrawers));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawers(); const lb = document.getElementById('lightbox'); if (lb) lb.classList.remove('open'); } });
+  const page = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.hdr-nav a').forEach(a => { if (a.getAttribute('href') === page + location.search) a.classList.add('active'); });
+  const featured = document.getElementById('featured-grid');
+  if (featured) featured.innerHTML = getFeaturedProducts().map(createProductCard).join('');
+  initShop();
+  initProductPage();
+  initSignup();
+  initReveal();
 });
