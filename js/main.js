@@ -24,41 +24,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (link.getAttribute('href') === currentPage) link.classList.add('active');
   });
 
-  // Countdown Timer
-  function updateCountdown() {
-    const now = new Date();
-    const end = new Date();
-    end.setHours(23, 59, 59, 999);
-    const diff = end - now;
-    const h = Math.floor(diff / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    const fmt = n => String(n).padStart(2, '0');
-    const elH = document.getElementById('countdown-h');
-    const elM = document.getElementById('countdown-m');
-    const elS = document.getElementById('countdown-s');
-    if (elH) elH.textContent = fmt(h);
-    if (elM) elM.textContent = fmt(m);
-    if (elS) elS.textContent = fmt(s);
-  }
-  if (document.getElementById('countdown-h')) {
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  }
-
-  // Coupon
-  const couponBtn = document.getElementById('apply-coupon');
-  if (couponBtn) {
-    couponBtn.addEventListener('click', () => {
-      const val = document.getElementById('coupon-input').value.trim().toUpperCase();
-      if (val === 'SALE20') {
-        showToast('<i class="fas fa-tag"></i> تم تطبيق كود الخصم! خصم 20%');
-      } else {
-        showToast('<i class="fas fa-times-circle"></i> كود الخصم غير صحيح');
-      }
-    });
-  }
-
   // Payment methods
   document.querySelectorAll('.payment-method').forEach(method => {
     method.addEventListener('click', function() {
@@ -185,7 +150,6 @@ function initShopFilters() {
     if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
     else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
     else if (sort === 'newest') filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
-    else if (sort === 'rating') filtered.sort((a, b) => b.rating - a.rating);
     render();
   }
 
@@ -207,12 +171,13 @@ const COLOR_SWATCH_MAP = {
 // Product detail page
 function initProductPage() {
   const params = new URLSearchParams(window.location.search);
-  const id = params.get('id') || 1;
-  const product = getProductById(id) || products[0];
+  const product = getProductById(params.get('id')) || products[0];
   if (!product) return;
   window.currentProduct = product;
 
   document.title = product.name + ' - Driply';
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', product.name + ' بسعر ' + formatPrice(product.price) + ' — ' + product.description);
 
   // Preload colorway images for instant color switching
   if (product.colorImages) {
@@ -235,17 +200,8 @@ function initProductPage() {
   document.getElementById('product-header-name') && (document.getElementById('product-header-name').textContent = product.name);
   document.getElementById('product-detail-name') && (document.getElementById('product-detail-name').textContent = product.name);
   document.getElementById('product-detail-category') && (document.getElementById('product-detail-category').textContent = product.categoryName);
-  document.getElementById('product-detail-rating-stars') && (document.getElementById('product-detail-rating-stars').innerHTML = generateStars(product.rating));
-  document.getElementById('product-detail-rating-count') && (document.getElementById('product-detail-rating-count').textContent = `(${product.reviews} تقييم)`);
   document.getElementById('product-detail-price') && (document.getElementById('product-detail-price').textContent = formatPrice(product.price));
   document.getElementById('product-detail-desc') && (document.getElementById('product-detail-desc').textContent = product.description);
-
-  const oldPriceEl = document.getElementById('product-detail-oldprice');
-  const discountEl = document.getElementById('product-detail-discount');
-  if (product.oldPrice) {
-    if (oldPriceEl) { oldPriceEl.textContent = formatPrice(product.oldPrice); oldPriceEl.style.display = 'inline'; }
-    if (discountEl) { const d = Math.round((1 - product.price / product.oldPrice) * 100); discountEl.textContent = 'خصم ' + d + '%'; discountEl.style.display = 'inline'; }
-  }
 
   const sizesContainer = document.getElementById('sizes-container');
   if (sizesContainer) {
@@ -269,7 +225,8 @@ function initProductPage() {
 
   function getSelectedOptions() {
     const size = document.querySelector('.size-option.selected') ? document.querySelector('.size-option.selected').textContent.trim() : null;
-    const color = document.querySelector('.color-option.selected') ? document.querySelector('.color-option.selected').textContent.trim() : null;
+    const colorEl = document.querySelector('.color-option.selected');
+    const color = colorEl ? (colorEl.dataset.color || colorEl.textContent).trim() : null;
     const qty = parseInt(document.getElementById('qty-input') ? document.getElementById('qty-input').value : 1, 10) || 1;
     return { size, color, qty };
   }
