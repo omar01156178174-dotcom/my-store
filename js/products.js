@@ -1,54 +1,54 @@
 // منتجات Driply — الأسعار الرسمية لأول دفعة
 // ملاحظة: الصور الحالية مؤقتة لحد ما تتصور القطع الحقيقية.
 const CATEGORY_NAMES = {
-  tops: 'كرو نيك',
-  pants: 'سويت بانتس',
-  sets: 'أطقم'
+  tops: 'Crewneck',
+  pants: 'Sweatpants',
+  sets: 'Sets'
 };
 
 const products = [
   {
-    id: 1, name: 'كرو نيك Driply', category: 'tops', categoryName: CATEGORY_NAMES.tops,
+    id: 1, name: 'Driply Crewneck', category: 'tops', categoryName: CATEGORY_NAMES.tops,
     price: 799,
     image: 'images/crew-black.jpg',
     images: ['images/crew-black.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg'],
     colorImages: {
-      'أسود': 'images/crew-black.jpg',
-      'رمادي': 'images/crew-gray.jpg',
-      'نبيتي': 'images/crew-burgundy.jpg'
+      'Black': 'images/crew-black.jpg',
+      'Gray': 'images/crew-gray.jpg',
+      'Burgundy': 'images/crew-burgundy.jpg'
     },
-    sizes: ['M','L','XL','XXL'], colors: ['أسود','رمادي','نبيتي'],
+    sizes: ['M','L','XL','XXL'], colors: ['Black','Gray','Burgundy'],
     description: 'كرو نيك (راوند) سادة بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
-    badge: 'جديد', featured: true, isNew: true
+    badge: 'New', featured: true, isNew: true
   },
   {
-    id: 2, name: 'سويت بانتس Driply', category: 'pants', categoryName: CATEGORY_NAMES.pants,
+    id: 2, name: 'Driply Sweatpants', category: 'pants', categoryName: CATEGORY_NAMES.pants,
     price: 699,
     image: 'images/pants-gray.jpg',
     images: ['images/pants-gray.jpg', 'images/pants-black.jpg'],
     colorImages: {
-      'رمادي': 'images/pants-gray.jpg',
-      'أسود': 'images/pants-black.jpg'
+      'Gray': 'images/pants-gray.jpg',
+      'Black': 'images/pants-black.jpg'
     },
-    sizes: ['M','L','XL','XXL'], colors: ['رمادي','أسود'],
+    sizes: ['M','L','XL','XXL'], colors: ['Gray','Black'],
     description: 'سويت بانتس سادة بقصة واسعة وخامة تقيلة، وسط أستك ورباط وجيوب جانبية.',
-    badge: 'جديد', featured: true, isNew: true
+    badge: 'New', featured: true, isNew: true
   },
   {
-    id: 3, name: 'طقم Driply (كرو نيك + سويت بانتس)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
+    id: 3, name: 'Driply Set (Crewneck + Sweatpants)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
     price: 1399,
     image: 'images/look-black-gray.jpg',
     images: ['images/look-black-gray.jpg', 'images/look-gray-gray.jpg', 'images/look-black-black.jpg', 'images/look-gray-black.jpg', 'images/look-burgundy-gray.jpg', 'images/look-burgundy-black.jpg'],
     colorImages: {
-      'أسود + رمادي': 'images/look-black-gray.jpg',
-      'رمادي + رمادي': 'images/look-gray-gray.jpg',
-      'أسود + أسود': 'images/look-black-black.jpg',
-      'رمادي + أسود': 'images/look-gray-black.jpg',
-      'نبيتي + رمادي': 'images/look-burgundy-gray.jpg',
-      'نبيتي + أسود': 'images/look-burgundy-black.jpg'
+      'Black + Gray': 'images/look-black-gray.jpg',
+      'Gray + Gray': 'images/look-gray-gray.jpg',
+      'Black + Black': 'images/look-black-black.jpg',
+      'Gray + Black': 'images/look-gray-black.jpg',
+      'Burgundy + Gray': 'images/look-burgundy-gray.jpg',
+      'Burgundy + Black': 'images/look-burgundy-black.jpg'
     },
     sizes: ['M','L','XL','XXL'],
-    colors: ['أسود + رمادي','رمادي + رمادي','أسود + أسود','رمادي + أسود','نبيتي + رمادي','نبيتي + أسود'],
+    colors: ['Black + Gray','Gray + Gray','Black + Black','Gray + Black','Burgundy + Gray','Burgundy + Black'],
     description: 'الطقم الكامل: كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
     badge: 'شحن مجاني · وفّر 99', featured: true, isNew: true
   }
@@ -71,7 +71,7 @@ function formatPrice(price) {
   return Number(price).toLocaleString('en-US') + ' ج.م';
 }
 
-const COLOR_HEX = { 'أسود': '#0a0a0a', 'رمادي': '#b9b9b9', 'نبيتي': '#5e1222' };
+const COLOR_HEX = { 'Black': '#0a0a0a', 'Gray': '#b9b9b9', 'Burgundy': '#5e1222' };
 
 function swatchHtml(color) {
   const parts = String(color).split('+').map(c => c.trim());
@@ -82,7 +82,7 @@ function swatchHtml(color) {
 function createProductCard(product) {
   const alt = product.images[1] || product.image;
   const sw = product.category === 'sets'
-    ? `<span style="font-size:12px;color:var(--mute)">${product.colors.length} تنسيقات ألوان</span>`
+    ? `<span style="font-size:12px;color:var(--mute)">${product.colors.length} color combos</span>`
     : product.colors.map(c => `<i style="background:${COLOR_HEX[c] || '#ddd'}" title="${c}"></i>`).join('');
   return `
     <a class="card rv" href="product.html?id=${product.id}">
