@@ -84,23 +84,35 @@ function sendTelegram_(text) {
 
 function notify_(d, proofUrl, codeStatus) {
   try {
-    sendTelegram_([
-      '🛒 طلب جديد ' + d.orderNum,
-      '💰 ' + d.total + ' · ' + d.payment,
-      '👤 ' + d.name + ' · ' + d.phone,
-      '📍 ' + d.city + ' - ' + d.address,
-      '',
+    const lines = [
+      '🛍️ أوردر جديد #' + d.orderNum,
+      '━━━━━━━━━━━━━━',
+      '👤 العميل: ' + d.name,
+      '📞 الموبايل: ' + d.phone,
+      '📍 العنوان: ' + d.city + ' - ' + d.address,
+      '📦 المنتجات:',
       d.products,
-      d.discountCode ? '🏷 كود: ' + d.discountCode + ' (' + codeStatus + ')' : '',
-      d.senderRef ? 'محوّل من: ' + d.senderRef : '',
-      proofUrl ? 'صورة التحويل: ' + proofUrl : '',
-      d.notes ? '📝 ' + d.notes : '',
-      '',
-      'واتساب العميل: https://wa.me/2' + String(d.phone)
-    ].filter(function (x, i, arr) { return x !== '' || (arr[i - 1] && arr[i - 1] !== ''); }).join('\n'));
+      '🚚 الشحن: ' + (Number(d.shipping) === 0 ? 'مجاني' : d.shipping + ' ج.م'),
+      d.discountCode ? '🏷️ كود الخصم: ' + d.discountCode + ' (' + codeStatus + ')' : '',
+      '💰 الإجمالي: ' + d.total,
+      '💳 الدفع: ' + d.payment + (d.senderRef ? ' (من: ' + d.senderRef + ')' : ''),
+      d.notes ? '📝 ملاحظات: ' + d.notes : '',
+      '💬 واتساب العميل: https://wa.me/2' + String(d.phone)
+    ];
+    sendTelegram_(lines.filter(function (x) { return x !== ''; }).join('\n'));
+    if (d.proofBase64) sendTelegramPhoto_(d, '🧾 إثبات دفع أوردر #' + d.orderNum + (d.senderRef ? ' (من: ' + d.senderRef + ')' : ''));
   } catch (err) {
     console.error('notify failed', err);
   }
+}
+
+function sendTelegramPhoto_(d, caption) {
+  if (!TELEGRAM_TOKEN) return;
+  const blob = Utilities.newBlob(Utilities.base64Decode(d.proofBase64), d.proofMime || 'image/jpeg', d.orderNum + '.jpg');
+  UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_TOKEN + '/sendPhoto', {
+    method: 'post', muteHttpExceptions: true,
+    payload: { chat_id: tgChatId_(), caption: caption, photo: blob }
+  });
 }
 
 // شغّل الدالة دي مرة من Apps Script عشان تجرب الإشعار
