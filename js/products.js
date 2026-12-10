@@ -1,14 +1,14 @@
 // منتجات Driply — الأسعار الرسمية لأول دفعة
 // ملاحظة: الصور الحالية مؤقتة لحد ما تتصور القطع الحقيقية.
 const CATEGORY_NAMES = {
-  tops: 'سويت شيرت',
+  tops: 'كرو نيك',
   pants: 'سويت بانتس',
   sets: 'أطقم'
 };
 
 const products = [
   {
-    id: 1, name: 'سويت شيرت Driply كرو نيك', category: 'tops', categoryName: CATEGORY_NAMES.tops,
+    id: 1, name: 'كرو نيك Driply', category: 'tops', categoryName: CATEGORY_NAMES.tops,
     price: 799,
     image: 'images/crew-black.jpg',
     images: ['images/crew-black.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg'],
@@ -18,7 +18,7 @@ const products = [
       'نبيتي': 'images/crew-burgundy.jpg'
     },
     sizes: ['M','L','XL','XXL'], colors: ['أسود','رمادي','نبيتي'],
-    description: 'سويت شيرت سادة رقبة كرو نيك بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
+    description: 'كرو نيك (راوند) سادة بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
     badge: 'جديد', featured: true, isNew: true
   },
   {
@@ -35,7 +35,7 @@ const products = [
     badge: 'جديد', featured: true, isNew: true
   },
   {
-    id: 3, name: 'طقم Driply (سويت شيرت + سويت بانتس)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
+    id: 3, name: 'طقم Driply (كرو نيك + سويت بانتس)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
     price: 1399,
     image: 'images/look-black-gray.jpg',
     images: ['images/look-black-gray.jpg', 'images/look-gray-gray.jpg', 'images/look-black-black.jpg', 'images/look-gray-black.jpg', 'images/look-burgundy-gray.jpg', 'images/look-burgundy-black.jpg'],
@@ -49,7 +49,7 @@ const products = [
     },
     sizes: ['M','L','XL','XXL'],
     colors: ['أسود + رمادي','رمادي + رمادي','أسود + أسود','رمادي + أسود','نبيتي + رمادي','نبيتي + أسود'],
-    description: 'الطقم الكامل: سويت شيرت كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
+    description: 'الطقم الكامل: كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
     badge: 'شحن مجاني · وفّر 99', featured: true, isNew: true
   }
 ];
