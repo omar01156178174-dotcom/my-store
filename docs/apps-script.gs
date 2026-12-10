@@ -57,8 +57,11 @@ function doPost(e) {
 // إشعار على الموبايل عن طريق بوت Telegram
 // حط هنا التوكن اللي BotFather بعتهولك (بين العلامتين '')
 const TELEGRAM_TOKEN = '';
+// ولو الكود القديم كان فيه chat id، حطه هنا (لو سبته فاضي هنجيبه لوحدنا)
+const TELEGRAM_CHAT_ID = '';
 
 function tgChatId_() {
+  if (TELEGRAM_CHAT_ID) return TELEGRAM_CHAT_ID;
   const props = PropertiesService.getScriptProperties();
   let id = props.getProperty('TG_CHAT_ID');
   if (id) return id;
