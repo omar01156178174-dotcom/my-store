@@ -11,12 +11,14 @@ const products = [
     id: 1, name: 'Driply Crewneck', category: 'tops', categoryName: CATEGORY_NAMES.tops,
     price: 749,
     image: 'images/crew-black.jpg',
-    images: ['images/crew-black.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg'],
+    images: ['images/crew-black.jpg', 'images/look-black-gray.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg', 'images/look-burgundy-black.jpg'],
     colorImages: {
       'Black': 'images/crew-black.jpg',
       'Gray': 'images/crew-gray.jpg',
       'Burgundy': 'images/crew-burgundy.jpg'
     },
+    // صور صفحة المنتج (1024px) لكل لون
+    looks: { 'Black': 'images/look-black-gray.jpg', 'Gray': 'images/look-gray-black.jpg', 'Burgundy': 'images/look-burgundy-black.jpg' },
     sizes: ['M','L','XL','XXL'], colors: ['Black','Gray','Burgundy'],
     description: 'كرو نيك (راوند) سادة بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
     badge: 'New', featured: true, isNew: true
@@ -25,11 +27,12 @@ const products = [
     id: 2, name: 'Driply Sweatpants', category: 'pants', categoryName: CATEGORY_NAMES.pants,
     price: 749,
     image: 'images/pants-gray.jpg',
-    images: ['images/pants-gray.jpg', 'images/pants-black.jpg'],
+    images: ['images/pants-gray.jpg', 'images/look-black-gray.jpg', 'images/pants-black.jpg', 'images/look-gray-black.jpg'],
     colorImages: {
       'Gray': 'images/pants-gray.jpg',
       'Black': 'images/pants-black.jpg'
     },
+    looks: { 'Gray': 'images/look-black-gray.jpg', 'Black': 'images/look-gray-black.jpg' },
     sizes: ['M','L','XL','XXL'], colors: ['Gray','Black'],
     description: 'سويت بانتس سادة بقصة واسعة وخامة تقيلة، وسط أستك ورباط وجيوب جانبية.',
     badge: 'New', featured: true, isNew: true
