@@ -326,3 +326,4 @@ button{cursor:pointer;background:none;border:0}
   .toolbar{flex-wrap:wrap;gap:10px}
   .chips{width:100%}
 }
+.pdp-detail{margin-top:14px}.pdp-detail img{width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;background:var(--paper-2)}.pdp-detail figcaption{font-size:13px;color:var(--muted,#666);margin-top:6px}

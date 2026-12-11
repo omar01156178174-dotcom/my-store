@@ -11,14 +11,17 @@ const products = [
     id: 1, name: 'Driply Crewneck', category: 'tops', categoryName: CATEGORY_NAMES.tops,
     price: 749,
     image: 'images/crew-black.jpg',
-    images: ['images/crew-black.jpg', 'images/look-black-gray.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg', 'images/look-burgundy-black.jpg'],
+    images: ['images/crew-black.jpg', 'images/look-black-gray.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy-real.jpg', 'images/real-bb-1.jpg'],
     colorImages: {
       'Black': 'images/crew-black.jpg',
       'Gray': 'images/crew-gray.jpg',
-      'Burgundy': 'images/crew-burgundy.jpg'
+      'Burgundy': 'images/crew-burgundy-real.jpg'
     },
     // صور صفحة المنتج (1024px) لكل لون
-    looks: { 'Black': 'images/look-black-gray.jpg', 'Gray': 'images/look-gray-black.jpg', 'Burgundy': 'images/look-burgundy-black.jpg' },
+    looks: { 'Black': 'images/look-black-gray.jpg', 'Gray': 'images/look-gray-black.jpg', 'Burgundy': 'images/real-bb-1.jpg' },
+    // صور حقيقية إضافية بتظهر بعد الصورة الأولى للون ده
+    extra: { 'Burgundy': ['images/crew-burgundy-fleece.jpg', 'images/real-bb-2.jpg', 'images/real-bb-3.jpg'] },
+    detail: { src: 'images/crew-burgundy-fleece.jpg', caption: 'من جوه: بطانة فليس تقيلة وخياطة أوفرلوك على الأطراف.' },
     sizes: ['M','L','XL','XXL'], colors: ['Black','Gray','Burgundy'],
     description: 'كرو نيك (راوند) سادة بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
     badge: 'New', featured: true, isNew: true
@@ -27,12 +30,13 @@ const products = [
     id: 2, name: 'Driply Sweatpants', category: 'pants', categoryName: CATEGORY_NAMES.pants,
     price: 749,
     image: 'images/pants-gray.jpg',
-    images: ['images/pants-gray.jpg', 'images/look-black-gray.jpg', 'images/pants-black.jpg', 'images/look-gray-black.jpg'],
+    images: ['images/pants-gray.jpg', 'images/look-black-gray.jpg', 'images/pants-black-real.jpg', 'images/real-bb-2.jpg'],
     colorImages: {
       'Gray': 'images/pants-gray.jpg',
-      'Black': 'images/pants-black.jpg'
+      'Black': 'images/pants-black-real.jpg'
     },
-    looks: { 'Gray': 'images/look-black-gray.jpg', 'Black': 'images/look-gray-black.jpg' },
+    looks: { 'Gray': 'images/look-black-gray.jpg', 'Black': 'images/real-bb-2.jpg' },
+    extra: { 'Black': ['images/real-bb-1.jpg', 'images/real-bb-3.jpg'] },
     sizes: ['M','L','XL','XXL'], colors: ['Gray','Black'],
     description: 'سويت بانتس سادة بقصة واسعة وخامة تقيلة، وسط أستك ورباط وجيوب جانبية.',
     badge: 'New', featured: true, isNew: true
@@ -41,15 +45,16 @@ const products = [
     id: 3, name: 'Driply Set (Crewneck + Sweatpants)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
     price: 1399,
     image: 'images/look-black-gray.jpg',
-    images: ['images/look-black-gray.jpg', 'images/look-gray-gray.jpg', 'images/look-black-black.jpg', 'images/look-gray-black.jpg', 'images/look-burgundy-gray.jpg', 'images/look-burgundy-black.jpg'],
+    images: ['images/look-black-gray.jpg', 'images/look-gray-gray.jpg', 'images/look-black-black.jpg', 'images/look-gray-black.jpg', 'images/look-burgundy-gray.jpg', 'images/real-bb-1.jpg'],
     colorImages: {
       'Black + Gray': 'images/look-black-gray.jpg',
       'Gray + Gray': 'images/look-gray-gray.jpg',
       'Black + Black': 'images/look-black-black.jpg',
       'Gray + Black': 'images/look-gray-black.jpg',
       'Burgundy + Gray': 'images/look-burgundy-gray.jpg',
-      'Burgundy + Black': 'images/look-burgundy-black.jpg'
+      'Burgundy + Black': 'images/real-bb-1.jpg'
     },
+    extra: { 'Burgundy + Black': ['images/real-bb-2.jpg', 'images/real-bb-3.jpg', 'images/crew-burgundy-fleece.jpg'] },
     sizes: ['M','L','XL','XXL'],
     colors: ['Black + Gray','Gray + Gray','Black + Black','Gray + Black','Burgundy + Gray','Burgundy + Black'],
     description: 'الطقم الكامل: كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',

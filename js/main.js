@@ -79,14 +79,21 @@ function initProductPage() {
 
   const gallery = $('pdp-gallery');
   // صفحة المنتج بتعرض الصور الكبيرة (1024px) بس، عشان متبانش مبكسلة
-  const pdpImages = product.looks ? Object.values(product.looks).concat(product.images.filter(i => i.indexOf('look-') > -1)) : product.images;
-  function renderGallery(first) {
-    if (product.looks) first = product.looks[Object.keys(product.colorImages).find(c => product.colorImages[c] === first) || product.colors[0]] || first;
-    const imgs = [...new Set([first].concat(pdpImages))].slice(0, 5);
+  const pdpImages = product.looks ? Object.values(product.looks).concat(product.images.filter(i => i.indexOf('look-') > -1 || i.indexOf('real-') > -1)) : product.images;
+  function renderGallery(color) {
+    const first = (product.looks && product.looks[color]) || (product.colorImages && product.colorImages[color]) || product.image;
+    const extra = (product.extra && product.extra[color]) || [];
+    const imgs = [...new Set([first].concat(extra, pdpImages))].slice(0, 6);
     gallery.innerHTML = imgs.map((src, i) => `<img src="${src}" alt="${product.name}" ${i ? 'loading="lazy"' : ''} onclick="openLightbox('${src}')">`).join('');
     gallery.scrollLeft = 0;
   }
-  renderGallery(product.looks ? product.looks[product.colors[0]] : product.image);
+  renderGallery(product.colors[0]);
+  if (product.detail) {
+    const fig = document.createElement('figure');
+    fig.className = 'pdp-detail';
+    fig.innerHTML = `<img src="${product.detail.src}" alt="تفاصيل الخامة" loading="lazy" onclick="openLightbox('${product.detail.src}')"><figcaption>${product.detail.caption}</figcaption>`;
+    $('product-detail-desc').after(fig);
+  }
 
   $('sizes-container').innerHTML = product.sizes.map((s, i) =>
     `<button type="button" class="size-option${i === 1 ? ' selected' : ''}" data-v="${s}">${s}</button>`).join('');
@@ -104,8 +111,7 @@ function initProductPage() {
     const b = e.target.closest('.color-option'); if (!b) return;
     document.querySelectorAll('.color-option').forEach(o => o.classList.toggle('selected', o === b));
     $('selected-color-label').textContent = b.dataset.color;
-    const img = (product.looks && product.looks[b.dataset.color]) || (product.colorImages && product.colorImages[b.dataset.color]);
-    if (img) renderGallery(img);
+    renderGallery(b.dataset.color);
   });
 
   function sel() {
