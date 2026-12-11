@@ -11,7 +11,7 @@ const products = [
     id: 1, name: 'Driply Crewneck', category: 'tops', categoryName: CATEGORY_NAMES.tops,
     price: 749,
     image: 'images/crew-black.jpg',
-    images: ['images/crew-black.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg'],
+    images: ['images/crew-black.jpg', 'images/look-black-gray.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg', 'images/look-burgundy-black.jpg'],
     colorImages: {
       'Black': 'images/crew-black.jpg',
       'Gray': 'images/crew-gray.jpg',
@@ -25,7 +25,7 @@ const products = [
     id: 2, name: 'Driply Sweatpants', category: 'pants', categoryName: CATEGORY_NAMES.pants,
     price: 749,
     image: 'images/pants-gray.jpg',
-    images: ['images/pants-gray.jpg', 'images/pants-black.jpg'],
+    images: ['images/pants-gray.jpg', 'images/look-black-gray.jpg', 'images/pants-black.jpg', 'images/look-gray-black.jpg'],
     colorImages: {
       'Gray': 'images/pants-gray.jpg',
       'Black': 'images/pants-black.jpg'
