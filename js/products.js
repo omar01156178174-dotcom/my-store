@@ -9,7 +9,7 @@ const CATEGORY_NAMES = {
 const products = [
   {
     id: 1, name: 'Driply Crewneck', category: 'tops', categoryName: CATEGORY_NAMES.tops,
-    price: 799,
+    price: 749,
     image: 'images/crew-black.jpg',
     images: ['images/crew-black.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg'],
     colorImages: {
@@ -23,7 +23,7 @@ const products = [
   },
   {
     id: 2, name: 'Driply Sweatpants', category: 'pants', categoryName: CATEGORY_NAMES.pants,
-    price: 699,
+    price: 749,
     image: 'images/pants-gray.jpg',
     images: ['images/pants-gray.jpg', 'images/pants-black.jpg'],
     colorImages: {
