@@ -78,12 +78,15 @@ function initProductPage() {
     : 'الشحن 50 ج.م · أو خده في طقم بـ1,399 والشحن مجاني';
 
   const gallery = $('pdp-gallery');
+  // صفحة المنتج بتعرض الصور الكبيرة (1024px) بس، عشان متبانش مبكسلة
+  const pdpImages = product.looks ? Object.values(product.looks).concat(product.images.filter(i => i.indexOf('look-') > -1)) : product.images;
   function renderGallery(first) {
-    const imgs = [first].concat(product.images.filter(i => i !== first)).slice(0, 5);
+    if (product.looks) first = product.looks[Object.keys(product.colorImages).find(c => product.colorImages[c] === first) || product.colors[0]] || first;
+    const imgs = [...new Set([first].concat(pdpImages))].slice(0, 5);
     gallery.innerHTML = imgs.map((src, i) => `<img src="${src}" alt="${product.name}" ${i ? 'loading="lazy"' : ''} onclick="openLightbox('${src}')">`).join('');
     gallery.scrollLeft = 0;
   }
-  renderGallery(product.image);
+  renderGallery(product.looks ? product.looks[product.colors[0]] : product.image);
 
   $('sizes-container').innerHTML = product.sizes.map((s, i) =>
     `<button type="button" class="size-option${i === 1 ? ' selected' : ''}" data-v="${s}">${s}</button>`).join('');
@@ -101,7 +104,7 @@ function initProductPage() {
     const b = e.target.closest('.color-option'); if (!b) return;
     document.querySelectorAll('.color-option').forEach(o => o.classList.toggle('selected', o === b));
     $('selected-color-label').textContent = b.dataset.color;
-    const img = product.colorImages && product.colorImages[b.dataset.color];
+    const img = (product.looks && product.looks[b.dataset.color]) || (product.colorImages && product.colorImages[b.dataset.color]);
     if (img) renderGallery(img);
   });
 

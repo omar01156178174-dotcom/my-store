@@ -17,6 +17,8 @@ const products = [
       'Gray': 'images/crew-gray.jpg',
       'Burgundy': 'images/crew-burgundy.jpg'
     },
+    // صور صفحة المنتج (1024px) لكل لون
+    looks: { 'Black': 'images/look-black-gray.jpg', 'Gray': 'images/look-gray-black.jpg', 'Burgundy': 'images/look-burgundy-black.jpg' },
     sizes: ['M','L','XL','XXL'], colors: ['Black','Gray','Burgundy'],
     description: 'كرو نيك (راوند) سادة بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
     badge: 'New', featured: true, isNew: true
@@ -30,6 +32,7 @@ const products = [
       'Gray': 'images/pants-gray.jpg',
       'Black': 'images/pants-black.jpg'
     },
+    looks: { 'Gray': 'images/look-black-gray.jpg', 'Black': 'images/look-gray-black.jpg' },
     sizes: ['M','L','XL','XXL'], colors: ['Gray','Black'],
     description: 'سويت بانتس سادة بقصة واسعة وخامة تقيلة، وسط أستك ورباط وجيوب جانبية.',
     badge: 'New', featured: true, isNew: true
