@@ -75,6 +75,7 @@ function addToCart(productId, qty = 1, size = null, color = null, opts = {}) {
     cart.push({ key, id: product.id, name: product.name, price: product.price, image, size: selectedSize, color: selectedColor, qty });
   }
   saveCart();
+  if (typeof dTrack === 'function') dTrack('AddToCart', { value: product.price * qty, content_ids: [String(product.id)], content_name: product.name, content_type: 'product' });
   if (opts.silent) return;
   if (typeof openDrawer === 'function' && document.getElementById('cart-drawer')) openDrawer('cart-drawer');
   else showToast(`اتضاف "${product.name}" للسلة`);
