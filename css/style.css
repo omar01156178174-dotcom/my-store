@@ -327,3 +327,5 @@ button{cursor:pointer;background:none;border:0}
   .chips{width:100%}
 }
 .ftr .social{display:flex;gap:10px;margin-top:18px}.ftr .social a{width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:grid;place-items:center;font-size:17px;color:#fff;transition:background .2s,color .2s}.ftr .social a:hover{background:#fff;color:#111}
+.pdp-dots{display:none}
+@media (max-width:820px){.pdp-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 2px}.pdp-dots span{width:6px;height:6px;border-radius:50%;background:#d0d0d0;transition:background .2s,width .2s}.pdp-dots span.on{background:#111;width:18px;border-radius:3px}}

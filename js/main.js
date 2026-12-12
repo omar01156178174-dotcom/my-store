@@ -79,14 +79,43 @@ function initProductPage() {
 
   const gallery = $('pdp-gallery');
   // صفحة المنتج بتعرض الصور الكبيرة (1024px) بس، عشان متبانش مبكسلة
-  const pdpImages = product.looks ? Object.values(product.looks).concat(product.images.filter(i => i.indexOf('look-') > -1)) : product.images;
-  function renderGallery(first) {
-    if (product.looks) first = product.looks[Object.keys(product.colorImages).find(c => product.colorImages[c] === first) || product.colors[0]] || first;
-    const imgs = [...new Set([first].concat(pdpImages))].slice(0, 5);
-    gallery.innerHTML = imgs.map((src, i) => `<img src="${src}" alt="${product.name}" ${i ? 'loading="lazy"' : ''} onclick="openLightbox('${src}')">`).join('');
-    gallery.scrollLeft = 0;
+  // كل التنسيقات الـ6 (لون التوب × لون البنطلون). صور اللون المختار تيجي الأول.
+  const ALL_LOOKS = ['black-gray', 'black-black', 'gray-gray', 'gray-black', 'burgundy-black', 'burgundy-gray'].map(k => 'images/look-' + k + '.jpg');
+  function looksFor(color) {
+    const c = String(color).toLowerCase();
+    if (product.category === 'tops') return ALL_LOOKS.filter(src => src.indexOf('look-' + c + '-') > -1);
+    if (product.category === 'pants') return ALL_LOOKS.filter(src => src.endsWith('-' + c + '.jpg'));
+    const img = product.colorImages && product.colorImages[color];
+    return img ? [img] : [];
   }
-  renderGallery(product.looks ? product.looks[product.colors[0]] : product.image);
+  // الصور بتتعمل مرة واحدة وبتتحمّل كلها، ولما تدوس على لون بنرتبها بس (من غير تحميل تاني)
+  const imgEls = {};
+  function imgEl(src) {
+    if (!imgEls[src]) {
+      const el = document.createElement('img');
+      el.src = src; el.decoding = 'async';
+      el.alt = product.name + ' ' + src.replace(/^.*look-|\.jpg$/g, '').replace('-', ' + ');
+      el.addEventListener('click', () => openLightbox(src));
+      imgEls[src] = el;
+    }
+    return imgEls[src];
+  }
+  function renderGallery(color) {
+    const first = (product.looks && product.looks[color]) || null;
+    const srcs = [...new Set([first].concat(looksFor(color), ALL_LOOKS).filter(Boolean))];
+    gallery.replaceChildren(...srcs.map(imgEl));
+    gallery.scrollLeft = 0;
+    let dots = document.getElementById('pdp-dots');
+    if (!dots) { dots = document.createElement('div'); dots.id = 'pdp-dots'; dots.className = 'pdp-dots'; gallery.after(dots); }
+    dots.innerHTML = srcs.map((_, i) => `<span${i ? '' : ' class="on"'}></span>`).join('');
+  }
+  gallery.addEventListener('scroll', () => {
+    const imgsEl = gallery.querySelectorAll('img'); if (!imgsEl.length) return;
+    const w = imgsEl[0].getBoundingClientRect().width || 1;
+    const i = Math.min(imgsEl.length - 1, Math.round(Math.abs(gallery.scrollLeft) / w));
+    document.querySelectorAll('#pdp-dots span').forEach((d, k) => d.classList.toggle('on', k === i));
+  }, { passive: true });
+  renderGallery(product.colors[0]);
 
   $('sizes-container').innerHTML = product.sizes.map((s, i) =>
     `<button type="button" class="size-option${i === 1 ? ' selected' : ''}" data-v="${s}">${s}</button>`).join('');
@@ -104,8 +133,7 @@ function initProductPage() {
     const b = e.target.closest('.color-option'); if (!b) return;
     document.querySelectorAll('.color-option').forEach(o => o.classList.toggle('selected', o === b));
     $('selected-color-label').textContent = b.dataset.color;
-    const img = (product.looks && product.looks[b.dataset.color]) || (product.colorImages && product.colorImages[b.dataset.color]);
-    if (img) renderGallery(img);
+    renderGallery(b.dataset.color);
   });
 
   function sel() {
