@@ -79,15 +79,8 @@ function initProductPage() {
 
   const gallery = $('pdp-gallery');
   // صفحة المنتج بتعرض الصور الكبيرة (1024px) بس، عشان متبانش مبكسلة
-  // كل التنسيقات الـ6 (لون التوب × لون البنطلون). صور اللون المختار تيجي الأول.
-  const ALL_LOOKS = ['black-gray', 'black-black', 'gray-gray', 'gray-black', 'burgundy-black', 'burgundy-gray'].map(k => 'images/look-' + k + '.jpg');
-  function looksFor(color) {
-    const c = String(color).toLowerCase();
-    if (product.category === 'tops') return ALL_LOOKS.filter(src => src.indexOf('look-' + c + '-') > -1);
-    if (product.category === 'pants') return ALL_LOOKS.filter(src => src.endsWith('-' + c + '.jpg'));
-    const img = product.colorImages && product.colorImages[color];
-    return img ? [img] : [];
-  }
+  // صفحة المنتج بتعرض الصور الكبيرة (1024px) بس، عشان متبانش مبكسلة
+  const pdpImages = product.looks ? Object.values(product.looks).concat(product.images.filter(i => i.indexOf('look-') > -1)) : product.images;
   // الصور بتتعمل مرة واحدة وبتتحمّل كلها، ولما تدوس على لون بنرتبها بس (من غير تحميل تاني)
   const imgEls = {};
   function imgEl(src) {
@@ -101,8 +94,9 @@ function initProductPage() {
     return imgEls[src];
   }
   function renderGallery(color) {
-    const first = (product.looks && product.looks[color]) || null;
-    const srcs = [...new Set([first].concat(looksFor(color), ALL_LOOKS).filter(Boolean))];
+    // صورة اللون اللي اخترته تيجي قدامك على طول
+    const first = (product.looks && product.looks[color]) || (product.colorImages && product.colorImages[color]) || product.image;
+    const srcs = [...new Set([first].concat(pdpImages))].slice(0, 6);
     gallery.replaceChildren(...srcs.map(imgEl));
     gallery.scrollLeft = 0;
     let dots = document.getElementById('pdp-dots');
