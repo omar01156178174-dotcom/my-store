@@ -72,6 +72,7 @@ function initProductPage() {
   $('product-detail-category').textContent = product.categoryName;
   $('product-detail-price').textContent = formatPrice(product.price);
   $('product-detail-desc').textContent = product.description;
+  if (typeof dTrack === 'function') dTrack('ViewContent', { value: product.price, content_ids: [String(product.id)], content_name: product.name, content_type: 'product' });
   $('sticky-price').textContent = formatPrice(product.price);
   $('pdp-note').textContent = product.category === 'sets'
     ? 'الشحن مجاني · بتوفّر 99 ج.م عن شرا القطعتين لوحدهم'
@@ -186,6 +187,7 @@ function initSignup() {
           products: '(مش طلب) عايز يعرف لما الدروب الجاي ينزل', total: '-', payment: '-', notes: 'ابعتله واتساب أول ما الدروب ينزل', senderRef: '', proofBase64: '', proofMime: '' }) });
     } catch (err) {}
     localStorage.setItem('driply-signed-up', '1');
+    if (typeof dTrack === 'function') dTrack('Lead');
     form.innerHTML = '<p style="font-size:15px">تمام! هنبعتلك على واتساب أول ما الدروب الجاي ينزل.</p>';
   });
 }

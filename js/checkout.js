@@ -238,6 +238,7 @@ async function submitOrder(e) {
   $('next-code').textContent = nextCode;
   $('success-wa-btn').href = 'https://wa.me/' + ORDER_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waText);
   $('success-modal').classList.add('active');
+  if (typeof dTrack === 'function') dTrack('Purchase', { value: t.total, content_ids: items.map(i => String(i.id)), num_items: items.reduce((n, i) => n + i.qty, 0), content_type: 'product' });
   localStorage.setItem('driply-next-code', JSON.stringify({ code: nextCode, at: Date.now() }));
   localStorage.removeItem('store-cart');
   localStorage.removeItem('driply-discount');
@@ -248,6 +249,7 @@ async function submitOrder(e) {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCheckoutSummary();
+  try { const its = readCart(); if (its.length && typeof dTrack === 'function') dTrack('InitiateCheckout', { value: totals(its).total, num_items: its.reduce((n, i) => n + i.qty, 0) }); } catch (e) {}
   initPayment();
   // لو عنده كود من طلب قبل كده نكتبهوله
   try {
