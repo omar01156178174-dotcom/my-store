@@ -3,8 +3,32 @@ const SHIPPING_FEE = 50;
 const DISCOUNT_MIN = 1200;   // أقل إجمالي لاستخدام كود "الطلب الجاي"
 const DISCOUNT_VALUE = 100;  // قيمة الخصم
 
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem('store-cart')) || []; } catch (e) { cart = []; }
+// تخزين السلة: localStorage + نسخة احتياطية في كوكي (لو Safari مسح واحدة أو منعها)
+const CART_KEY = 'store-cart';
+function storeGet(key) {
+  let v = null;
+  try { v = localStorage.getItem(key); } catch (e) {}
+  if (v === null || v === '[]') {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + key + '=([^;]*)'));
+    if (m) { try { const c = decodeURIComponent(m[1]); if (c && c !== '[]') v = c; } catch (e) {} }
+  }
+  return v;
+}
+function storeSet(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+  try { document.cookie = key + '=' + encodeURIComponent(value) + '; max-age=' + (60 * 864e2) + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : ''); } catch (e) {}
+}
+function storeRemove(key) {
+  try { localStorage.removeItem(key); } catch (e) {}
+  try { document.cookie = key + '=; max-age=0; path=/'; } catch (e) {}
+}
+function loadCart() {
+  let c = [];
+  try { c = JSON.parse(storeGet(CART_KEY)) || []; } catch (e) { c = []; }
+  return Array.isArray(c) ? c : [];
+}
+
+let cart = loadCart();
 // نشيل المنتجات اللي مبقتش موجودة ونحدّث الأسعار من الكتالوج
 const OLD_COLORS = { 'أسود': 'Black', 'رمادي': 'Gray', 'نبيتي': 'Burgundy' };
 cart = cart.filter(item => getProductById(item.id)).map(item => {
@@ -15,10 +39,10 @@ cart = cart.filter(item => getProductById(item.id)).map(item => {
   const image = (p.colorImages && p.colorImages[item.color]) || p.image;
   return Object.assign({}, item, { name: p.name, price: p.price, image });
 });
-localStorage.setItem('store-cart', JSON.stringify(cart));
+if (cart.length) storeSet(CART_KEY, JSON.stringify(cart));
 
 function saveCart() {
-  localStorage.setItem('store-cart', JSON.stringify(cart));
+  storeSet(CART_KEY, JSON.stringify(cart));
   updateCartBadge();
   renderCart();
   renderMiniCart();
@@ -215,3 +239,14 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCart();
   renderMiniCart();
 });
+
+// لما الصفحة ترجع من الخلفية (Safari بيرجّع التاب من الذاكرة) أو تتغير السلة في تاب تاني، نقرا السلة من جديد
+function refreshCartFromStore() {
+  const fresh = loadCart();
+  if (JSON.stringify(fresh) === JSON.stringify(cart)) return;
+  cart = fresh;
+  updateCartBadge(); renderCart(); renderMiniCart();
+}
+window.addEventListener('pageshow', e => { if (e.persisted) refreshCartFromStore(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshCartFromStore(); });
+window.addEventListener('storage', e => { if (e.key === CART_KEY) refreshCartFromStore(); });
