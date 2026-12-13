@@ -8,7 +8,7 @@ let verifiedDiscount = null; // {code, amount}
 const $ = id => document.getElementById(id);
 
 function readCart() {
-  try { return JSON.parse(localStorage.getItem('store-cart')) || []; } catch (e) { return []; }
+  return loadCart();
 }
 
 function totals(items) {
@@ -239,9 +239,10 @@ async function submitOrder(e) {
   $('success-wa-btn').href = 'https://wa.me/' + ORDER_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waText);
   $('success-modal').classList.add('active');
   if (typeof dTrack === 'function') dTrack('Purchase', { value: t.total, content_ids: items.map(i => String(i.id)), num_items: items.reduce((n, i) => n + i.qty, 0), content_type: 'product' });
-  localStorage.setItem('driply-next-code', JSON.stringify({ code: nextCode, at: Date.now() }));
-  localStorage.removeItem('store-cart');
-  localStorage.removeItem('driply-discount');
+  try { localStorage.setItem('driply-next-code', JSON.stringify({ code: nextCode, at: Date.now() })); } catch (e) {}
+  storeRemove(CART_KEY);
+  cart = [];
+  try { localStorage.removeItem('driply-discount'); } catch (e) {}
   updateCartBadge();
   btn.disabled = false;
   btn.textContent = 'تأكيد الطلب';
