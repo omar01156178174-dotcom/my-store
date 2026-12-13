@@ -43,6 +43,7 @@ button{cursor:pointer;background:none;border:0}
 .drawer-b{flex:1;overflow:auto;padding:8px 22px}
 .drawer-f{padding:18px 22px;border-top:1px solid var(--line)}
 .menu-links a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:20px;font-weight:500}
+.menu-links .menu-social{display:flex;gap:14px;padding:26px 0 8px}.menu-links .menu-social a{width:46px;height:46px;padding:0;border:1px solid #0D0D0D;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#0D0D0D;transition:background .2s,color .2s}.menu-links .menu-social a:hover{background:#0D0D0D;color:#fff}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 30px;font-size:14px;font-weight:600;letter-spacing:.02em;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:background .25s,color .25s,opacity .25s}
