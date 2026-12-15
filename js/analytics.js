@@ -1,6 +1,6 @@
 // Driply: توحيد الدومين + الإحصائيات (Microsoft Clarity + Meta Pixel)
 // عشان تشغّل الإحصائيات: حط الـ ID في السطرين دول بس.
-const CLARITY_ID = '';      // من clarity.microsoft.com → Settings → Overview → Project ID
+const CLARITY_ID = 'ztivm8us42';      // من clarity.microsoft.com → Settings → Overview → Project ID
 const META_PIXEL_ID = '';   // من Meta Events Manager → Data sources → Pixel ID (رقم)
 
 // www.driplyeg.com و driplyeg.com كانوا بيتعاملوا كموقعين مختلفين، فالسلة كانت بتضيع لما تتنقل بينهم.
