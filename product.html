@@ -27,13 +27,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="css/style.css?v=66">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<link rel="stylesheet" href="css/style.css?v=67">
 
-<script src="js/analytics.js?v=66"></script>
+<script src="js/analytics.js?v=67"></script>
 </head>
 <body>
-<div class="announce">شحن مجاني على أي طقم · الدفع عند الاستلام لكل المحافظات · استبدال المقاس خلال 7 أيام</div>
+<a class="announce" href="product.html?id=3">شحن مجاني على أي طقم · الدفع عند الاستلام<span class="announce-x"> لكل المحافظات · استبدال المقاس خلال 7 أيام</span> <span aria-hidden="true">←</span></a>
 <header class="hdr">
   <div class="wrap hdr-in">
     <nav class="hdr-nav" aria-label="القائمة">
@@ -72,12 +72,13 @@
 
 <main class="wrap">
   <div class="pdp">
-    <div class="pdp-gallery" id="pdp-gallery"><img src="images/crew-black.jpg" alt="منتج Driply"></div>
+    <div class="pdp-gallery" id="pdp-gallery"></div>
     <div class="pdp-info">
       <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="shop.html">تسوق</a></div>
       <div class="cat" id="product-detail-category">كرو نيك</div>
       <h1 id="product-detail-name">كرو نيك Driply</h1>
       <div class="pdp-price" id="product-detail-price">749 ج.م</div>
+      <div class="pdp-fabric" id="pdp-fabric"></div>
       <div class="pdp-note" id="pdp-note"></div>
 
       <div class="opt">
@@ -104,7 +105,7 @@
       </div>
       <div class="acc">
         <details open><summary>الوصف</summary><div class="body"><p id="product-detail-desc"></p></div></details>
-        <details><summary>الخامة والعناية</summary><div class="body"><ul><li>اغسله مقلوب على مياه باردة، ومتحطوش في النشافة عشان يحافظ على مقاسه.</li><li>متكويش على الطباعة أو التيكيت.</li></ul></div></details>
+        <details><summary>الخامة والعناية</summary><div class="body"><ul><li id="pdp-fabric-li" style="font-weight:600"></li><li>اغسله مقلوب على مياه باردة، ومتحطوش في النشافة عشان يحافظ على مقاسه.</li><li>متكويش على الطباعة أو التيكيت.</li></ul></div></details>
         <details><summary>الشحن والاستبدال</summary><div class="body"><ul><li>الشحن 50 ج.م لأي محافظة، ومجاني على الأطقم.</li><li>بنكلمك نأكد الطلب وميعاد التوصيل.</li><li>استبدال المقاس خلال 7 أيام لو القطعة بحالتها والتيكيت عليها. <a class="link" href="policy.html">التفاصيل</a></li></ul></div></details>
       </div>
     </div>
@@ -114,7 +115,11 @@
     <div class="grid" id="related-grid"></div>
   </section>
 </main>
-<div class="sticky-buy" id="sticky-buy"><span class="p" id="sticky-price"></span><button class="btn" id="sticky-add">أضف للسلة</button></div>
+<div class="sticky-buy" id="sticky-buy">
+  <div class="sb-info"><span class="p" id="sticky-price"></span><span class="sb-sel" id="sticky-sel"></span></div>
+  <button class="btn ghost" id="sticky-add">أضف للسلة</button>
+  <button class="btn" id="sticky-now">اشتري دلوقتي</button>
+</div>
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><button class="icon-btn" aria-label="إغلاق"><i class="fas fa-xmark"></i></button><img src="" alt=""></div>
 
 <div class="success-modal" id="size-calc" role="dialog" aria-modal="true" aria-label="احسب مقاسك" onclick="if(event.target===this)this.classList.remove('active')">
@@ -155,9 +160,9 @@
     </div>
   </div>
 </footer>
-<script src="js/products.js?v=66"></script>
-<script src="js/cart.js?v=66"></script>
-<script src="js/main.js?v=66"></script>
+<script src="js/products.js?v=67"></script>
+<script src="js/cart.js?v=67"></script>
+<script src="js/main.js?v=67"></script>
 
 </body>
 </html>
