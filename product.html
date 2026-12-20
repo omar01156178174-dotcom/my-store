@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-<link rel="stylesheet" href="css/style.css?v=67">
+<link rel="stylesheet" href="css/style.css?v=68">
 
-<script src="js/analytics.js?v=67"></script>
+<script src="js/analytics.js?v=68"></script>
 </head>
 <body>
 <a class="announce" href="product.html?id=3">شحن مجاني على أي طقم · الدفع عند الاستلام<span class="announce-x"> لكل المحافظات · استبدال المقاس خلال 7 أيام</span> <span aria-hidden="true">←</span></a>
@@ -119,11 +119,11 @@
   <button class="btn ghost" id="sticky-add">أضف للسلة</button>
   <button class="btn" id="sticky-now">اشتري دلوقتي</button>
 </div>
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><button class="icon-btn" aria-label="إغلاق"><i class="fas fa-xmark"></i></button><img src="" alt=""></div>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="icon-btn" aria-label="إغلاق"><i class="fas fa-xmark"></i></button><img src="" alt=""></div>
 
-<div class="success-modal" id="size-calc" role="dialog" aria-modal="true" aria-label="احسب مقاسك" onclick="if(event.target===this)this.classList.remove('active')">
+<div class="success-modal" id="size-calc" role="dialog" aria-modal="true" aria-label="احسب مقاسك" onclick="if(event.target===this)closeOverlay('size-calc')">
   <div class="success-modal-content" style="text-align:right">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">احسب مقاسك</h2><button type="button" class="icon-btn" aria-label="إغلاق" onclick="document.getElementById('size-calc').classList.remove('active')">✕</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">احسب مقاسك</h2><button type="button" class="icon-btn" aria-label="إغلاق" onclick="closeOverlay('size-calc')">✕</button></div>
     <p style="margin:8px 0 16px">اكتب طولك ووزنك ونقولك المقاس المناسب.</p>
     <form id="size-calc-form">
       <div class="form-grid">
@@ -159,9 +159,9 @@
     </div>
   </div>
 </footer>
-<script src="js/products.js?v=67"></script>
-<script src="js/cart.js?v=67"></script>
-<script src="js/main.js?v=67"></script>
+<script src="js/products.js?v=68"></script>
+<script src="js/cart.js?v=68"></script>
+<script src="js/main.js?v=68"></script>
 
 </body>
 </html>
