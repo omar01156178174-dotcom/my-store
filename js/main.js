@@ -88,6 +88,7 @@ function initProductPage() {
     if (!imgEls[src]) {
       const el = document.createElement('img');
       el.src = src; el.decoding = 'async';
+      if (!Object.keys(imgEls).length) el.setAttribute('fetchpriority', 'high');
       el.alt = product.name + ' ' + src.replace(/^.*look-|\.jpg$/g, '').replace('-', ' + ');
       el.addEventListener('click', () => openLightbox(src));
       imgEls[src] = el;
@@ -110,25 +111,34 @@ function initProductPage() {
     const i = Math.min(imgsEl.length - 1, Math.round(Math.abs(gallery.scrollLeft) / w));
     document.querySelectorAll('#pdp-dots span').forEach((d, k) => d.classList.toggle('on', k === i));
   }, { passive: true });
-  renderGallery(product.colors[0]);
+  const urlColor = new URLSearchParams(location.search).get('color');
+  const startColor = product.colors.indexOf(urlColor) > -1 ? urlColor : product.colors[0];
+  renderGallery(startColor);
 
   $('sizes-container').innerHTML = product.sizes.map((s, i) =>
     `<button type="button" class="size-option${i === 1 ? ' selected' : ''}" data-v="${s}">${s}</button>`).join('');
   $('colors-container').innerHTML = product.colors.map((c, i) =>
-    `<button type="button" class="color-option${i === 0 ? ' selected' : ''}" data-color="${c}">${swatchHtml(c)}<span>${c}</span></button>`).join('');
+    `<button type="button" class="color-option${c === startColor ? ' selected' : ''}" data-color="${c}">${swatchHtml(c)}<span>${c}</span></button>`).join('');
   $('selected-size-label').textContent = product.sizes[1] || product.sizes[0];
-  $('selected-color-label').textContent = product.colors[0];
+  $('selected-color-label').textContent = startColor;
+  // شريط الشراء تحت بيوضح اللون والمقاس المختارين
+  function syncSticky() {
+    $('sticky-sel').textContent = $('selected-color-label').textContent + ' · ' + $('selected-size-label').textContent;
+  }
+  syncSticky();
 
   $('sizes-container').addEventListener('click', e => {
     const b = e.target.closest('.size-option'); if (!b) return;
     document.querySelectorAll('.size-option').forEach(o => o.classList.toggle('selected', o === b));
     $('selected-size-label').textContent = b.dataset.v;
+    syncSticky();
   });
   $('colors-container').addEventListener('click', e => {
     const b = e.target.closest('.color-option'); if (!b) return;
     document.querySelectorAll('.color-option').forEach(o => o.classList.toggle('selected', o === b));
     $('selected-color-label').textContent = b.dataset.color;
     renderGallery(b.dataset.color);
+    syncSticky();
   });
 
   function sel() {
@@ -141,17 +151,15 @@ function initProductPage() {
   const add = () => { const o = sel(); addToCart(product.id, o.qty, o.size, o.color); };
   $('add-to-cart-btn').addEventListener('click', add);
   $('sticky-add').addEventListener('click', add);
-  $('buy-now-btn').addEventListener('click', () => {
+  const buyNow = () => {
     const o = sel(); addToCart(product.id, o.qty, o.size, o.color, { silent: true }); location.href = 'checkout.html';
-  });
+  };
+  $('buy-now-btn').addEventListener('click', buyNow);
+  $('sticky-now').addEventListener('click', buyNow);
 
-  // Sticky buy bar on mobile
+  // شريط الشراء ظاهر على الموبايل من أول ما الصفحة تفتح (الزوار مكانوش بينزلوا لحد الزرار)
   const bar = $('sticky-buy');
-  const target = $('add-to-cart-btn');
-  if ('IntersectionObserver' in window && bar) {
-    new IntersectionObserver(([en]) => bar.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0))
-      .observe(target);
-  }
+  if (bar) { bar.classList.add('show'); document.body.classList.add('has-sticky'); }
 
   // Complete the look
   const rel = $('related-grid');
