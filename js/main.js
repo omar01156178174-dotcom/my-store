@@ -149,6 +149,8 @@ function initProductPage() {
     };
   }
   const add = () => { const o = sel(); addToCart(product.id, o.qty, o.size, o.color); };
+  window.pdpAdd = add;
+  window.pdpColor = () => sel().color;
   $('add-to-cart-btn').addEventListener('click', add);
   $('sticky-add').addEventListener('click', add);
   const buyNow = () => {
@@ -171,12 +173,35 @@ function changeQty(delta) {
   if (input) input.value = Math.max(1, Math.min(10, (parseInt(input.value, 10) || 1) + delta));
 }
 
+// ===== النوافذ اللي بتفتح فوق الصفحة (الصورة المكبّرة + حاسبة المقاس) =====
+// بنضيف خطوة في الـ history، فزرار Back في الموبايل يقفل النافذة بس ومايخرجش من الصفحة
+const OVERLAYS = { lightbox: 'open', 'size-calc': 'active' };
+function openOverlay(id) {
+  const el = document.getElementById(id);
+  if (!el || el.classList.contains(OVERLAYS[id])) return;
+  el.classList.add(OVERLAYS[id]);
+  try { history.pushState({ overlay: id }, ''); } catch (e) {}
+}
+function closeOverlay(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.classList.contains(OVERLAYS[id])) return;
+  if (history.state && history.state.overlay === id) history.back(); // popstate هيقفلها
+  else el.classList.remove(OVERLAYS[id]);
+}
+window.addEventListener('popstate', () => {
+  Object.keys(OVERLAYS).forEach(id => {
+    const el = document.getElementById(id);
+    if (el && (!history.state || history.state.overlay !== id)) el.classList.remove(OVERLAYS[id]);
+  });
+});
+
 function openLightbox(src) {
   const lb = document.getElementById('lightbox');
   if (!lb) return;
   lb.querySelector('img').src = src;
-  lb.classList.add('open');
+  openOverlay('lightbox');
 }
+function closeLightbox() { closeOverlay('lightbox'); }
 
 // ===== New drop signup (بيتسجل في الشيت) =====
 function initSignup() {
@@ -203,7 +228,7 @@ function initSignup() {
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDrawer(b.dataset.open)));
   document.querySelectorAll('[data-close], .scrim').forEach(b => b.addEventListener('click', closeDrawers));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawers(); const lb = document.getElementById('lightbox'); if (lb) lb.classList.remove('open'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawers(); closeOverlay('lightbox'); closeOverlay('size-calc'); } });
   const page = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.hdr-nav a').forEach(a => { if (a.getAttribute('href') === page + location.search) a.classList.add('active'); });
   const featured = document.getElementById('featured-grid');
@@ -237,7 +262,7 @@ function recommendSize(height, weight, fit) {
 
 function initSizeCalc() {
   document.querySelectorAll('[data-size-calc]').forEach(b => b.addEventListener('click', () => {
-    document.getElementById('size-calc').classList.add('active');
+    openOverlay('size-calc');
   }));
   const form = document.getElementById('size-calc-form');
   if (!form) return;
@@ -252,13 +277,24 @@ function initSizeCalc() {
         <div><div style="font-size:12px;color:var(--mute)">المقاس المقترح</div><div style="font-size:13px;margin-top:4px">${r.edge ? 'إنت على الحد بين مقاسين، فلو شاكك كلمنا واتساب.' : 'بالقصة الواسعة زي الصور.'}</div></div>
         <strong class="lat" style="font-size:34px">${r.size}</strong>
       </div>
-      ${document.getElementById('sizes-container') ? `<button type="button" class="btn block" style="margin-top:10px" id="use-size">اختار ${r.size}</button>` : ''}
+      ${document.getElementById('sizes-container') ? `<button type="button" class="btn block" style="margin-top:10px" id="calc-add">أضف مقاس ${r.size} للسلة</button>
+      <div style="font-size:12px;color:var(--mute);margin-top:6px;text-align:center">اللون: ${window.pdpColor ? window.pdpColor() : ''} · <button type="button" class="link" id="use-size" style="font-size:12px">اختار المقاس بس</button></div>` : ''}
       <p style="font-size:12px;color:var(--mute);margin-top:10px">ده اقتراح تقريبي حسب الطول والوزن. ولو المقاس طلع مش مظبوط، بنستبدله خلال 7 أيام.</p>`;
-    const use = document.getElementById('use-size');
-    if (use) use.addEventListener('click', () => {
+    const pick = () => {
       const btn = document.querySelector(`.size-option[data-v="${r.size}"]`);
       if (btn) btn.click();
-      document.getElementById('size-calc').classList.remove('active');
+    };
+    const use = document.getElementById('use-size');
+    if (use) use.addEventListener('click', () => { pick(); closeOverlay('size-calc'); });
+    const addBtn = document.getElementById('calc-add');
+    if (addBtn) addBtn.addEventListener('click', () => {
+      pick();
+      // نقفل الحاسبة الأول وبعدين نضيف، عشان درج السلة يفتح فوق الصفحة
+      const done = () => { if (window.pdpAdd) window.pdpAdd(); };
+      if (history.state && history.state.overlay === 'size-calc') {
+        window.addEventListener('popstate', done, { once: true });
+        history.back();
+      } else { document.getElementById('size-calc').classList.remove('active'); done(); }
     });
   });
 }
