@@ -160,7 +160,6 @@ button{cursor:pointer;background:none;border:0}
 .pdp-info h1{font-size:clamp(24px,2.4vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
 .pdp-price{font-family:var(--f-lat);font-size:20px;font-weight:500;margin:10px 0 4px}
 .pdp-note{font-size:13px;color:var(--mute)}
-.pdp-fabric{font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:4px}
 .opt{margin-top:28px}
 .opt-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:10px}
 .opt-h b{font-weight:600}

@@ -74,7 +74,6 @@ function initProductPage() {
   $('product-detail-desc').textContent = product.description;
   if (typeof dTrack === 'function') dTrack('ViewContent', { value: product.price, content_ids: [String(product.id)], content_name: product.name, content_type: 'product' });
   $('sticky-price').textContent = formatPrice(product.price);
-  if (product.fabric) { $('pdp-fabric').textContent = product.fabric; const li = $('pdp-fabric-li'); if (li) li.textContent = product.fabric; }
   $('pdp-note').textContent = product.category === 'sets'
     ? 'الشحن مجاني · بتوفّر 99 ج.م عن شرا القطعتين لوحدهم'
     : 'الشحن 50 ج.م · أو خده في طقم بـ1,399 والشحن مجاني';

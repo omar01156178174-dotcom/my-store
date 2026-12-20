@@ -20,7 +20,6 @@ const products = [
     // صور صفحة المنتج (1024px) لكل لون
     looks: { 'Black': 'images/look-black-gray.jpg', 'Gray': 'images/look-gray-black.jpg', 'Burgundy': 'images/look-burgundy-black.jpg' },
     sizes: ['M','L','XL','XXL'], colors: ['Black','Gray','Burgundy'],
-    fabric: 'فليس تقيل من جوه · كتف ساقط (Drop shoulder) · قصة أوفرسايز',
     description: 'كرو نيك (راوند) سادة بقصة أوفرسايز وخامة تقيلة للشتا. البراند على التيكيت والتغليف.',
     badge: 'New', featured: true, isNew: true
   },
@@ -35,7 +34,6 @@ const products = [
     },
     looks: { 'Gray': 'images/look-black-gray.jpg', 'Black': 'images/look-gray-black.jpg' },
     sizes: ['M','L','XL','XXL'], colors: ['Gray','Black'],
-    fabric: 'فليس تقيل من جوه · قصة واسعة · وسط أستك ورباط',
     description: 'سويت بانتس سادة بقصة واسعة وخامة تقيلة، وسط أستك ورباط وجيوب جانبية.',
     badge: 'New', featured: true, isNew: true
   },
@@ -54,7 +52,6 @@ const products = [
     },
     sizes: ['M','L','XL','XXL'],
     colors: ['Black + Gray','Gray + Gray','Black + Black','Gray + Black','Burgundy + Gray','Burgundy + Black'],
-    fabric: 'فليس تقيل من جوه · كرو نيك بكتف ساقط وقصة أوفرسايز · بانتس واسع',
     description: 'الطقم الكامل: كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
     badge: 'شحن مجاني · وفّر 99', featured: true, isNew: true
   }
