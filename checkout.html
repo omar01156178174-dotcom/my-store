@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-<link rel="stylesheet" href="css/style.css?v=68">
+<link rel="stylesheet" href="css/style.css?v=69">
 
-<script src="js/analytics.js?v=68"></script>
+<script src="js/analytics.js?v=69"></script>
 </head>
 <body>
 <a class="announce" href="product.html?id=3">شحن مجاني على أي طقم · الدفع عند الاستلام<span class="announce-x"> لكل المحافظات · استبدال المقاس خلال 7 أيام</span> <span aria-hidden="true">←</span></a>
@@ -77,11 +77,9 @@
       <div class="co-step">
         <h3><span>1</span> بيانات التوصيل</h3>
         <div class="form-grid">
-          <div class="form-group"><label for="inp-firstname">الاسم الأول *</label><input id="inp-firstname" autocomplete="given-name" required></div>
-          <div class="form-group"><label for="inp-lastname">الاسم الأخير *</label><input id="inp-lastname" autocomplete="family-name" required></div>
-          <div class="form-group"><label for="inp-phone">رقم الموبايل *</label><input id="inp-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right" required></div>
-          <div class="form-group"><label for="inp-email">الإيميل (اختياري)</label><input id="inp-email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
-          <div class="form-group"><label for="inp-gov">المحافظة *</label><select id="inp-gov" required><option value="">اختر المحافظة</option>
+          <div class="form-group full"><label for="inp-name">الاسم *</label><input id="inp-name" autocomplete="name" required></div>
+          <div class="form-group full"><label for="inp-phone">رقم الموبايل *</label><input id="inp-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right" required></div>
+          <div class="form-group full"><label for="inp-gov">المحافظة *</label><select id="inp-gov" required><option value="">اختر المحافظة</option>
                   <option>القاهرة</option>
                   <option>الجيزة</option>
                   <option>الإسكندرية</option>
@@ -110,9 +108,7 @@
                   <option>مطروح</option>
                   <option>الوادي الجديد</option>
                 </select></div>
-          <div class="form-group"><label for="inp-city">المدينة / المنطقة *</label><input id="inp-city" autocomplete="address-level2" required></div>
-          <div class="form-group full"><label for="inp-address">العنوان بالتفصيل *</label><input id="inp-address" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، الشقة" required></div>
-          <div class="form-group full"><label for="inp-notes">ملاحظات (اختياري)</label><textarea id="inp-notes" rows="2" placeholder="علامة مميزة، ميعاد مناسب للتوصيل..."></textarea></div>
+          <div class="form-group full"><label for="inp-address">العنوان بالتفصيل *</label><input id="inp-address" autocomplete="street-address" placeholder="المنطقة، الشارع، رقم العمارة، الشقة" required></div>
         </div>
       </div>
       <div class="co-step">
@@ -134,18 +130,21 @@
       </div>
       <div class="co-step" style="border-bottom:0">
         <button type="submit" class="btn block" id="place-order-btn">تأكيد الطلب</button>
+        <button type="button" class="btn ghost block" id="wa-order-btn" style="margin-top:8px"><i class="fab fa-whatsapp"></i> أو اطلب على واتساب</button>
         <p class="co-note">مش هتدفع حاجة دلوقتي لو اخترت الدفع عند الاستلام. هنكلمك نأكد الطلب قبل الشحن. بياناتك بنستخدمها للتوصيل بس (<a class="link" href="policy.html">الخصوصية والاستبدال</a>).</p>
       </div>
     </div>
     <aside class="panel co-summary">
       <h3>طلبك</h3>
       <div class="co-items" id="checkout-items-list"></div>
-      <div style="display:flex;gap:6px;margin:16px 0 4px">
-        <input id="inp-code" placeholder="كود خصم" aria-label="كود خصم" dir="ltr" style="flex:1;height:44px;border:1px solid #cfcfcf;padding:0 12px;text-transform:uppercase;background:#fff">
-        <button type="button" id="apply-code" class="btn" style="height:44px;padding:0 18px">طبّق</button>
-      </div>
-      <div id="code-msg" style="font-size:12px;color:var(--mute);min-height:18px;margin-bottom:8px"></div>
       <div id="summary-rows"></div>
+      <details class="code-box" id="code-box"><summary>عندك كود خصم؟</summary>
+        <div style="display:flex;gap:6px;margin-top:10px">
+          <input id="inp-code" placeholder="كود خصم" aria-label="كود خصم" dir="ltr" style="flex:1;min-width:0;height:44px;border:1px solid #cfcfcf;padding:0 12px;text-transform:uppercase;background:#fff">
+          <button type="button" id="apply-code" class="btn" style="height:44px;padding:0 18px">طبّق</button>
+        </div>
+        <div id="code-msg" style="font-size:12px;color:var(--mute);min-height:18px;margin-top:6px"></div>
+      </details>
       <div style="display:none" id="mobile-total"></div>
     </aside>
   </form>
@@ -189,9 +188,9 @@
     </div>
   </div>
 </footer>
-<script src="js/products.js?v=68"></script>
-<script src="js/cart.js?v=68"></script>
-<script src="js/main.js?v=68"></script>
-<script src="js/checkout.js?v=68"></script>
+<script src="js/products.js?v=69"></script>
+<script src="js/cart.js?v=69"></script>
+<script src="js/main.js?v=69"></script>
+<script src="js/checkout.js?v=69"></script>
 </body>
 </html>

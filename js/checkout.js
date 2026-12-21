@@ -34,11 +34,13 @@ function renderCheckoutSummary() {
     </div>`).join('');
   const t = totals(items);
   $('summary-rows').innerHTML = `
-    <div class="sum-row"><span>المجموع</span><span>${formatPrice(t.subtotal)}</span></div>
-    <div class="sum-row"><span>الشحن</span><span>${t.shipping === 0 ? 'مجاني' : formatPrice(t.shipping)}</span></div>
+    <div class="sum-row"><span>المنتجات</span><span>${formatPrice(t.subtotal)}</span></div>
+    <div class="sum-row"><span>الشحن${t.shipping === 0 ? '<span class="hint">مجاني لأن طلبك فيه طقم</span>' : '<span class="hint">مجاني لو طلبت طقم</span>'}</span><span>${t.shipping === 0 ? 'مجاني' : formatPrice(t.shipping)}</span></div>
     ${t.discount ? `<div class="sum-row"><span>خصم (${verifiedDiscount.code})</span><span>−${formatPrice(t.discount)}</span></div>` : ''}
     <div class="sum-row total"><span>الإجمالي</span><span>${formatPrice(t.total)}</span></div>`;
   $('mobile-total').textContent = formatPrice(t.total);
+  const btn = $('place-order-btn');
+  if (btn && !btn.disabled) btn.textContent = 'تأكيد الطلب · ' + formatPrice(t.total);
 }
 
 // ===== كود الخصم: بيتأكد منه الشيت (JSONP عشان الموقع static) =====
@@ -174,8 +176,11 @@ async function submitOrder(e) {
   const items = readCart();
   if (!items.length) { location.href = 'shop.html'; return; }
   const v = id => $(id).value.trim();
-  const phone = v('inp-phone').replace(/\s|-/g, '');
+  const phone = toLatinDigits(v('inp-phone')).replace(/\s|-/g, '');
+  if (v('inp-name').length < 2) return fail('اكتب اسمك', $('inp-name'));
   if (!/^01[0125][0-9]{8}$/.test(phone)) return fail('اكتب رقم موبايل مصري صح (11 رقم يبدأ بـ01)', $('inp-phone'));
+  if (!$('inp-gov').value) return fail('اختار المحافظة', $('inp-gov'));
+  if (v('inp-address').length < 5) return fail('اكتب العنوان بالتفصيل', $('inp-address'));
   const payment = document.querySelector('input[name="payment"]:checked').value;
   const senderRef = v('inp-sender-ref');
   if (payment !== 'الدفع عند الاستلام') {
@@ -194,16 +199,15 @@ async function submitOrder(e) {
   const gov = $('inp-gov').value;
   const payload = {
     type: 'order',
-    name: v('inp-firstname') + ' ' + v('inp-lastname'),
-    phone, email: v('inp-email'), address: v('inp-address'),
-    city: gov + (v('inp-city') ? ' - ' + v('inp-city') : ''),
+    name: v('inp-name'),
+    phone, email: '', address: v('inp-address'),
+    city: gov,
     products: productsStr,
     subtotal: t.subtotal, shipping: t.shipping, discount: t.discount,
     discountCode: typedCode, discountVerified: !!verifiedDiscount,
     total: formatPrice(t.total), payment, orderNum, senderRef,
     // بيانات الكود بتتكتب في الملاحظات عشان تظهر في الشيت والبوت مع الـ Apps Script الحالي
     notes: [
-      v('inp-notes'),
       t.shipping === 0 ? 'الشحن: مجاني' : 'الشحن: ' + formatPrice(t.shipping),
       typedCode ? `كود خصم: ${typedCode}${t.discount ? ' (−' + formatPrice(t.discount) + (verifiedDiscount && verifiedDiscount.manual ? '، راجع إنه متستخدمش قبل كده' : '') + ')' : ' (مش متطبق)'}` : '',
       'كود الطلب الجاي اللي اتدى للعميل: ' + nextCode
@@ -248,6 +252,30 @@ async function submitOrder(e) {
   btn.textContent = 'تأكيد الطلب';
 }
 
+// أرقام عربي (٠١٢) → إنجليزي، عشان الموبايلات اللي كيبوردها عربي
+function toLatinDigits(s) {
+  return String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+}
+
+// "اطلب على واتساب": بيفتح واتساب برسالة فيها الطلب (ومن غير ما يملا الفورم)
+function orderOnWhatsApp() {
+  const items = readCart();
+  if (!items.length) return;
+  const t = totals(items);
+  const v = id => $(id).value.trim();
+  const lines = [
+    'أهلاً Driply، عايز أطلب:',
+    ...items.map(i => `- ${i.name} (${i.color} · مقاس ${i.size}) ×${i.qty} = ${formatPrice(i.price * i.qty)}`),
+    'الشحن: ' + (t.shipping === 0 ? 'مجاني' : formatPrice(t.shipping)),
+    'الإجمالي: ' + formatPrice(t.total),
+    v('inp-name') ? 'الاسم: ' + v('inp-name') : '',
+    v('inp-phone') ? 'الموبايل: ' + toLatinDigits(v('inp-phone')) : '',
+    ($('inp-gov').value || v('inp-address')) ? 'العنوان: ' + [$('inp-gov').value, v('inp-address')].filter(Boolean).join(' - ') : ''
+  ].filter(Boolean).join('\n');
+  if (typeof dTrack === 'function') dTrack('Contact', { value: t.total });
+  window.open('https://wa.me/' + ORDER_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines), '_blank');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderCheckoutSummary();
   try { const its = readCart(); if (its.length && typeof dTrack === 'function') dTrack('InitiateCheckout', { value: totals(its).total, num_items: its.reduce((n, i) => n + i.qty, 0) }); } catch (e) {}
@@ -255,10 +283,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // لو عنده كود من طلب قبل كده نكتبهوله
   try {
     const saved = JSON.parse(localStorage.getItem('driply-next-code'));
-    if (saved && saved.code && Date.now() - saved.at < 30 * 864e5) $('inp-code').value = saved.code;
+    if (saved && saved.code && Date.now() - saved.at < 30 * 864e5) { $('inp-code').value = saved.code; $('code-box').open = true; }
   } catch (e) {}
   $('apply-code').addEventListener('click', applyCode);
   $('checkout-form').addEventListener('submit', submitOrder);
+  $('wa-order-btn').addEventListener('click', orderOnWhatsApp);
   $('success-btn').addEventListener('click', () => { location.href = 'index.html'; });
   $('copy-next').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('next-code').textContent); } catch (e) {}
