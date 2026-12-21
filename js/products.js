@@ -6,6 +6,16 @@ const CATEGORY_NAMES = {
   sets: 'Sets'
 };
 
+// قياسات الكرو نيك الحقيقية بالسنتي، والقطعة مفرودة (من غير شد):
+// width = من الباط للباط · length = من الكتف جنب الرقبة لآخر الأستك · sleeve = من تحت الباط لآخر الكم
+// height / weight = اقتراح تقريبي للي بيلبس المقاس. قياسات البنطلون لسه متاخدتش.
+const CREW_SIZES = [
+  { size: 'M',   width: 56, length: 64, sleeve: 50,   height: 'لحد 175', weight: 'لحد 72' },
+  { size: 'L',   width: 61, length: 65, sleeve: 52.5, height: '170–181', weight: '72–84' },
+  { size: 'XL',  width: 63, length: 67, sleeve: 53.5, height: '175–188', weight: '84–95' },
+  { size: 'XXL', width: 70, length: 66, sleeve: 56,   height: '175–190', weight: '95–118' }
+];
+
 const products = [
   {
     id: 1, name: 'Driply Crewneck', category: 'tops', categoryName: CATEGORY_NAMES.tops,
