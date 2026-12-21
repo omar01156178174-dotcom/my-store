@@ -255,6 +255,19 @@ button{cursor:pointer;background:none;border:0}
 .code-box summary{cursor:pointer;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px;list-style:none}
 .code-box summary::-webkit-details-marker{display:none}
 
+/* Size chart */
+.size-cm{font-size:14px;font-weight:600;margin-top:10px}
+.size-cm:empty{display:none}
+.size-chart{margin-top:10px;border:1px solid var(--line)}
+.size-chart summary{cursor:pointer;padding:12px 14px;font-size:14px;font-weight:600}
+.size-chart>div{padding:0 14px 14px}
+.size-fig{display:block;width:100%;max-width:340px;height:auto;margin:8px auto 14px}
+.size-table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px;text-align:center;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.size-table th,.size-table td{padding:10px 4px;border-bottom:1px solid var(--line)}
+.size-table thead th{font-size:13px;font-weight:600;background:var(--paper-2)}
+.size-table tbody tr.on{background:var(--ink);color:var(--paper)}
+.size-note{font-size:12px;color:var(--mute);margin:0}
+
 /* Modal */
 .success-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;display:none;align-items:center;justify-content:center;padding:16px}
 .success-modal.active{display:flex}
@@ -264,6 +277,8 @@ button{cursor:pointer;background:none;border:0}
 .order-number{background:var(--paper-2);padding:12px;margin-bottom:18px;font-size:14px}
 .order-number span{font-family:var(--f-lat);font-weight:600}
 .success-modal-content .btn{margin-top:8px}
+#size-calc .form-group{min-width:0}
+#size-calc .form-group input,#size-calc .form-group select{width:100%;min-width:0;box-sizing:border-box}
 
 /* Toast */
 .toast-container{position:fixed;bottom:20px;inset-inline:0;display:flex;justify-content:center;z-index:200;pointer-events:none}

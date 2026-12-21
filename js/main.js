@@ -126,12 +126,23 @@ function initProductPage() {
     $('sticky-sel').textContent = $('selected-color-label').textContent + ' · ' + $('selected-size-label').textContent;
   }
   syncSticky();
+  // قياسات المقاس المختار بالسنتي تحت الزراير على طول (البنطلون لسه من غير قياسات)
+  const isPants = product.category === 'pants';
+  $('size-chart').hidden = isPants;
+  function syncSize() {
+    const size = $('selected-size-label').textContent, c = crewSize(size);
+    $('size-cm').textContent = isPants || !c ? ''
+      : `${product.category === 'sets' ? 'الكرو نيك ' : ''}${size}: عرض ${c.width} · طول ${c.length} · كم ${c.sleeve} سم`;
+    document.querySelectorAll('.size-table tr[data-size]').forEach(t => t.classList.toggle('on', t.dataset.size === size));
+  }
+  syncSize();
 
   $('sizes-container').addEventListener('click', e => {
     const b = e.target.closest('.size-option'); if (!b) return;
     document.querySelectorAll('.size-option').forEach(o => o.classList.toggle('selected', o === b));
     $('selected-size-label').textContent = b.dataset.v;
     syncSticky();
+    syncSize();
   });
   $('colors-container').addEventListener('click', e => {
     const b = e.target.closest('.color-option'); if (!b) return;
@@ -234,30 +245,55 @@ document.addEventListener('DOMContentLoaded', () => {
   const featured = document.getElementById('featured-grid');
   if (featured) featured.innerHTML = getFeaturedProducts().map(createProductCard).join('');
   initShop();
+  renderSizeTables();
   initProductPage();
   initSignup();
   initReveal();
 });
 
+// ===== جدول المقاسات (الأرقام في CREW_SIZES جوه products.js) =====
+function crewSize(size) { return CREW_SIZES.find(r => r.size === size); }
+
+function renderSizeTables() {
+  document.querySelectorAll('[data-size-table]').forEach(box => {
+    box.innerHTML = `
+      <img class="size-fig" src="images/crew-measure.svg" alt="مكان قياس العرض والطول والكم" width="660" height="410" loading="lazy">
+      <table class="size-table">
+        <thead><tr><th>المقاس</th><th><b class="lat">A</b> العرض</th><th><b class="lat">B</b> الطول</th><th><b class="lat">C</b> الكم</th></tr></thead>
+        <tbody>${CREW_SIZES.map(r => `<tr data-size="${r.size}"><th class="lat">${r.size}</th><td>${r.width}</td><td>${r.length}</td><td>${r.sleeve}</td></tr>`).join('')}</tbody>
+      </table>
+      <table class="size-table">
+        <thead><tr><th>المقاس</th><th>طولك (سم)</th><th>وزنك (كجم)</th></tr></thead>
+        <tbody>${CREW_SIZES.map(r => `<tr data-size="${r.size}"><th class="lat">${r.size}</th><td><bdi>${r.height}</bdi></td><td><bdi>${r.weight}</bdi></td></tr>`).join('')}</tbody>
+      </table>
+      <p class="size-note">قياسات الكرو نيك بالسنتي والقطعة مفرودة، وممكن تفرق لحد 2 سم. العرض من الباط للباط، والكم من تحت الباط. الطول والوزن اقتراح تقريبي.</p>`;
+  });
+}
+
 // ===== حاسبة المقاس (تقريبية، من غير AI) =====
-// عدّل الأرقام دي لما تبقى معاك قياسات القطع الحقيقية.
-// كل مقاس: أقصى وزن (كجم) وأقصى طول (سم) بيناسبه بالقصة الواسعة.
+// الوزن محسوب على عرض القطعة الحقيقي مع سايب وسعة للأوفرسايز.
+// الطول بيرفع المقاس لحد XL بس، عشان XL هو أطول قطعة (67 سم) وXXL أوسع مش أطول.
 const SIZE_RULES = [
-  { size: 'M',   maxWeight: 70,  maxHeight: 175 },
-  { size: 'L',   maxWeight: 82,  maxHeight: 181 },
-  { size: 'XL',  maxWeight: 95,  maxHeight: 188 },
-  { size: 'XXL', maxWeight: 999, maxHeight: 999 }
+  { size: 'M',   maxWeight: 72,  maxHeight: 175 },
+  { size: 'L',   maxWeight: 84,  maxHeight: 181 },
+  { size: 'XL',  maxWeight: 95,  maxHeight: 999 },
+  { size: 'XXL', maxWeight: 118, maxHeight: 999 }
 ];
+const TALL_FROM = 189; // من أول الطول ده بننبه إن القطعة ممكن تطلع قصيرة
 
 function recommendSize(height, weight, fit) {
-  const byW = SIZE_RULES.findIndex(r => weight <= r.maxWeight);
+  const last = SIZE_RULES.length - 1;
+  const tooBig = weight > SIZE_RULES[last].maxWeight;
+  const byW = tooBig ? last : SIZE_RULES.findIndex(r => weight <= r.maxWeight);
   const byH = SIZE_RULES.findIndex(r => height <= r.maxHeight);
-  let i = Math.max(byW, byH);
+  const base = Math.max(byW, byH);
+  let i = base;
   if (fit === 'bigger') i += 1;
-  if (fit === 'closer') i -= 1;
-  i = Math.max(0, Math.min(SIZE_RULES.length - 1, i));
-  const edge = (weight > SIZE_RULES[Math.max(byW, 0)].maxWeight - 3) || (height > SIZE_RULES[Math.max(byH, 0)].maxHeight - 2);
-  return { size: SIZE_RULES[i].size, edge };
+  // «أظبط» بينزل مقاس، بس مش لو الوزن أعلى بكتير من المقاس الأصغر
+  if (fit === 'closer' && i > 0 && weight <= SIZE_RULES[i - 1].maxWeight + 8) i -= 1;
+  i = Math.max(0, Math.min(last, i));
+  const edge = (byW === base && byW < last && weight > SIZE_RULES[byW].maxWeight - 3) || (byH === base && byH < 2 && height > SIZE_RULES[byH].maxHeight - 2);
+  return { size: SIZE_RULES[i].size, edge, tooBig, tall: height >= TALL_FROM };
 }
 
 function initSizeCalc() {
@@ -272,11 +308,17 @@ function initSizeCalc() {
     const h = parseInt(form.height.value, 10), w = parseInt(form.weight.value, 10);
     if (!(h >= 140 && h <= 215) || !(w >= 40 && w <= 180)) { out.innerHTML = '<p style="color:var(--err)">اكتب طولك بالسنتي (140–215) ووزنك بالكيلو (40–180).</p>'; return; }
     const r = recommendSize(h, w, form.fit.value);
+    const c = crewSize(r.size);
+    const isPants = window.currentProduct && window.currentProduct.category === 'pants';
+    const msg = r.tooBig ? 'ده أكبر مقاس عندنا وممكن ميبقاش واسع عليك. كلمنا واتساب قبل ما تطلب.'
+      : r.tall ? `القطعة طولها ${c.length} سم، فممكن تبقى قصيرة عليك. قارنها بقطعة عندك.`
+      : r.edge ? 'إنت على الحد بين مقاسين، فلو شاكك كلمنا واتساب.' : 'بالقصة الواسعة زي الصور.';
     out.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ink);padding:16px;margin-top:16px">
-        <div><div style="font-size:12px;color:var(--mute)">المقاس المقترح</div><div style="font-size:13px;margin-top:4px">${r.edge ? 'إنت على الحد بين مقاسين، فلو شاكك كلمنا واتساب.' : 'بالقصة الواسعة زي الصور.'}</div></div>
+        <div><div style="font-size:12px;color:var(--mute)">المقاس المقترح</div><div style="font-size:13px;margin-top:4px">${msg}</div></div>
         <strong class="lat" style="font-size:34px">${r.size}</strong>
       </div>
+      <p style="font-size:13px;margin-top:8px">${isPants ? 'الاقتراح ده محسوب على قياسات الكرو نيك. قياسات البنطلون لسه هتتضاف.' : `الكرو نيك ${r.size}: عرض ${c.width} · طول ${c.length} · كم ${c.sleeve} سم`}</p>
       ${document.getElementById('sizes-container') ? `<button type="button" class="btn block" style="margin-top:10px" id="calc-add">أضف مقاس ${r.size} للسلة</button>
       <div style="font-size:12px;color:var(--mute);margin-top:6px;text-align:center">اللون: ${window.pdpColor ? window.pdpColor() : ''} · <button type="button" class="link" id="use-size" style="font-size:12px">اختار المقاس بس</button></div>` : ''}
       <p style="font-size:12px;color:var(--mute);margin-top:10px">ده اقتراح تقريبي حسب الطول والوزن. ولو المقاس طلع مش مظبوط، بنستبدله خلال 7 أيام.</p>`;
