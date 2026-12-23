@@ -1,7 +1,7 @@
 // صفحة الدفع: الطلب بيتبعت للـ Google Sheet + نسخة على واتساب
 const WALLET_NUMBER = '01017535072';
 const INSTAPAY_ADDRESS = 'omar5072mohamed@instapay';
-const ORDER_WHATSAPP_NUMBER = '201017535072'; // بصيغة دولية من غير +
+const ORDER_WHATSAPP_NUMBER = '201130816332'; // بصيغة دولية من غير +
 let uploadedProof = null;
 let verifiedDiscount = null; // {code, amount}
 
@@ -288,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('apply-code').addEventListener('click', applyCode);
   $('checkout-form').addEventListener('submit', submitOrder);
   $('wa-order-btn').addEventListener('click', orderOnWhatsApp);
+  $('wa-order-top').addEventListener('click', orderOnWhatsApp);
   $('success-btn').addEventListener('click', () => { location.href = 'index.html'; });
   $('copy-next').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('next-code').textContent); } catch (e) {}
