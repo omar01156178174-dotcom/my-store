@@ -123,10 +123,10 @@ function getUpsell() {
   const hasPants = cart.find(i => (getProductById(i.id) || {}).category === 'pants');
   if (cartHasSet() || (!hasTop && !hasPants)) return null;
   if (hasTop && hasPants && hasTop.qty === 1 && hasPants.qty === 1 && hasTop.size === hasPants.size) {
-    return { text: 'معاك Crewneck و Sweatpants، يعني Set! حوّلهم لطقم بـ1,399 ووفّر 99 ج.م والشحن مجاني.', action: 'merge', top: hasTop, pants: hasPants };
+    return { text: 'معاك Crewneck و Sweatpants، يعني Set! حوّلهم لطقم بـ1,299 ووفّر 100 ج.م والشحن مجاني.', action: 'merge', top: hasTop, pants: hasPants };
   }
   if (hasTop && hasPants) return null;
-  return { text: hasTop ? 'كمّل الطقم بـ Sweatpants: الطقم بـ1,399 بدل 1,498 والشحن مجاني.' : 'كمّل الطقم بـ Crewneck: الطقم بـ1,399 بدل 1,498 والشحن مجاني.', action: 'link' };
+  return { text: hasTop ? 'كمّل الطقم بـ Sweatpants: الطقم بـ1,299 بدل 1,399 والشحن مجاني.' : 'كمّل الطقم بـ Crewneck: الطقم بـ1,299 بدل 1,399 والشحن مجاني.', action: 'link' };
 }
 
 function applyUpsell() {
@@ -137,7 +137,7 @@ function applyUpsell() {
   let combo = `${u.top.color} + ${u.pants.color}`;
   if (!set.colors.includes(combo)) combo = set.colors[0];
   addToCart(3, 1, u.top.size, combo, { silent: true });
-  showToast('اتحولوا لطقم: وفّرت 99 ج.م والشحن مجاني');
+  showToast('اتحولوا لطقم: وفّرت 100 ج.م والشحن مجاني');
 }
 
 function lineHtml(item) {

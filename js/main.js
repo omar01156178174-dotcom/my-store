@@ -75,8 +75,8 @@ function initProductPage() {
   if (typeof dTrack === 'function') dTrack('ViewContent', { value: product.price, content_ids: [String(product.id)], content_name: product.name, content_type: 'product' });
   $('sticky-price').textContent = formatPrice(product.price);
   $('pdp-note').textContent = product.category === 'sets'
-    ? 'الشحن مجاني · بتوفّر 99 ج.م عن شرا القطعتين لوحدهم'
-    : 'الشحن 50 ج.م · أو خده في طقم بـ1,399 والشحن مجاني';
+    ? 'الشحن مجاني · بتوفّر 100 ج.م عن شرا القطعتين لوحدهم'
+    : 'الشحن 50 ج.م · أو خده في طقم بـ1,299 والشحن مجاني';
 
   const gallery = $('pdp-gallery');
   // صفحة المنتج بتعرض الصور الكبيرة (1024px) بس، عشان متبانش مبكسلة
