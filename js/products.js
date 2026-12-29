@@ -19,7 +19,7 @@ const CREW_SIZES = [
 const products = [
   {
     id: 1, name: 'Driply Crewneck', category: 'tops', categoryName: CATEGORY_NAMES.tops,
-    price: 749,
+    price: 700,
     image: 'images/crew-black.jpg',
     images: ['images/crew-black.jpg', 'images/look-black-gray.jpg', 'images/crew-gray.jpg', 'images/crew-burgundy.jpg', 'images/look-burgundy-black.jpg'],
     colorImages: {
@@ -35,7 +35,7 @@ const products = [
   },
   {
     id: 2, name: 'Driply Sweatpants', category: 'pants', categoryName: CATEGORY_NAMES.pants,
-    price: 749,
+    price: 699,
     image: 'images/pants-gray.jpg',
     images: ['images/pants-gray.jpg', 'images/look-black-gray.jpg', 'images/pants-black.jpg', 'images/look-gray-black.jpg'],
     colorImages: {
@@ -49,7 +49,7 @@ const products = [
   },
   {
     id: 3, name: 'Driply Set (Crewneck + Sweatpants)', category: 'sets', categoryName: CATEGORY_NAMES.sets,
-    price: 1399,
+    price: 1299,
     image: 'images/look-black-gray.jpg',
     images: ['images/look-black-gray.jpg', 'images/look-gray-gray.jpg', 'images/look-black-black.jpg', 'images/look-gray-black.jpg', 'images/look-burgundy-gray.jpg', 'images/look-burgundy-black.jpg'],
     colorImages: {
@@ -62,8 +62,8 @@ const products = [
     },
     sizes: ['M','L','XL','XXL'],
     colors: ['Black + Gray','Gray + Gray','Black + Black','Gray + Black','Burgundy + Gray','Burgundy + Black'],
-    description: 'الطقم الكامل: كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,498 ج.م) والشحن عليه مجاني.',
-    badge: 'شحن مجاني · وفّر 99', featured: true, isNew: true
+    description: 'الطقم الكامل: كرو نيك + سويت بانتس، اختار لون التوب + لون البنطلون. أوفر من شرا القطعتين لوحدهم (1,399 ج.م) والشحن عليه مجاني.',
+    badge: 'شحن مجاني · وفّر 100', featured: true, isNew: true
   }
 ];
 
